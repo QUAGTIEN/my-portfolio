@@ -77,8 +77,10 @@ create table if not exists public.skills (
   id         uuid primary key default gen_random_uuid(),
   group_id   uuid not null references public.skill_groups(id) on delete cascade,
   name       text not null,
+  detail     text not null default '',   -- 1 câu: đã dùng kỹ năng này để làm gì
   sort_order int  not null default 0
 );
+alter table public.skills add column if not exists detail text not null default '';
 create index if not exists skills_group_idx on public.skills(group_id, sort_order);
 
 -- ---------- projects -------------------------------------------------

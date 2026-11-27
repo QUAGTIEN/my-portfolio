@@ -9,7 +9,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex h-full flex-col rounded-3xl bg-surface p-2 transition motion-safe:hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight"
+      className="shadow-soft group flex h-full flex-col rounded-3xl border border-line bg-surface p-2 transition duration-300 hover:shadow-lift motion-safe:hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight"
     >
       <div className="flex justify-between gap-3 px-3 py-3 text-xs font-medium tracking-wide">
         <span className="text-muted uppercase">{project.category}</span>

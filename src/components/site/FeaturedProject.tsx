@@ -9,9 +9,12 @@ export function FeaturedProject({ project }: { project: Project }) {
   const metric = project.metrics[0];
   return (
     <section className="py-6">
-      <p className="mb-3 text-sm font-semibold text-accent">Dự án nổi bật</p>
+      <p className="mb-3 flex items-center gap-2.5 font-mono text-[12px] font-medium tracking-[0.16em] text-accent uppercase">
+        <span className="size-2 bg-highlight" aria-hidden />
+        Dự án nổi bật
+      </p>
       <Reveal>
-        <article className="grid overflow-hidden rounded-[30px] bg-surface lg:grid-cols-[1.15fr_0.85fr]">
+        <article className="shadow-lift grid overflow-hidden rounded-[30px] border border-line bg-surface lg:grid-cols-[1.15fr_0.85fr]">
           <div className="relative">
             <ProjectMedia project={project} variant="featured" className="h-[340px] lg:h-full lg:min-h-[540px]" />
             {metric ? (

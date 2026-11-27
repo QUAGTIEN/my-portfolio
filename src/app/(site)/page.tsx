@@ -35,7 +35,7 @@ export default async function HomePage() {
       <About profile={profile} />
       <Skills groups={groups} />
 
-      <section id="projects" className="scroll-mt-24 py-16 md:py-20">
+      <section id="projects" className="scroll-mt-28 py-16 md:py-20">
         <SectionHeader
           label="03 · Dự án"
           title="Mọi thứ khác, mới nhất trước"

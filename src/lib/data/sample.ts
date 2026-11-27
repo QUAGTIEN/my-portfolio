@@ -40,7 +40,7 @@ function group(
   description: string,
   icon: string,
   sort_order: number,
-  skills: string[],
+  skills: [name: string, detail: string][],
 ): SkillGroupWithSkills {
   return {
     id,
@@ -49,40 +49,34 @@ function group(
     icon,
     sort_order,
     updated_at: NOW,
-    skills: skills.map((s, i) => ({ id: `${id}-${i}`, group_id: id, name: s, sort_order: i })),
+    skills: skills.map(([s, detail], i) => ({ id: `${id}-${i}`, group_id: id, name: s, detail, sort_order: i })),
   };
 }
 
 export const SAMPLE_SKILL_GROUPS: SkillGroupWithSkills[] = [
-  group("sg-embedded", "Embedded", "Firmware cho vi điều khiển, giao tiếp ngoại vi và web server trên chip.", "cpu", 0, [
-    "C/C++",
-    "ESP32",
-    "PlatformIO",
-    "FreeRTOS",
-    "I2C · SPI · UART",
-    "Raspberry Pi",
+  group("sg-embedded", "Embedded", "Firmware cho vi điều khiển và phần cứng cảnh báo tại chỗ.", "cpu", 0, [
+    ["C/C++ · ESP32", "Firmware có web server và WiFi riêng, quản lý RAM để chạy model AI trên chip."],
+    ["PlatformIO", "Build, nạp, đọc Serial và tự động đánh giá model qua cổng USB."],
+    ["Ngoại vi", "Còi, LED, màn hình TFT ST7735 cho hộp cảnh báo té ngã."],
+    ["Raspberry Pi · Linux", "Chạy nhận diện realtime với camera, Flask và agent tự khởi động bằng systemd."],
   ]),
-  group("sg-edge-ai", "Edge AI", "Huấn luyện, lượng tử hoá int8 và triển khai model lên thiết bị nhỏ.", "brain", 1, [
-    "TensorFlow / Keras",
-    "TFLite Micro",
-    "PyTorch",
-    "Quantization int8",
-    "MobileNetV2",
+  group("sg-edge-ai", "Edge AI", "Đưa model từ notebook xuống thiết bị có vài trăm KB RAM.", "brain", 1, [
+    ["TensorFlow / Keras", "Train MobileNetV2 phân loại ảnh X-quang 64×64."],
+    ["Quantization int8", "Nén model còn 630 KB, chọn ngưỡng trên tập val, 99.2% khớp nhãn với laptop."],
+    ["TFLite Micro", "Suy luận trên ESP32-WROOM khoảng 346 ms/ảnh, chia RAM tĩnh và heap."],
+    ["PyTorch", "Huấn luyện BiLSTM (FallNet) phân loại chuỗi tư thế."],
   ]),
-  group("sg-vision", "Computer Vision", "Nhận diện tư thế, theo dõi nhiều người và phân loại chuỗi thời gian.", "eye", 2, [
-    "OpenCV",
-    "YOLOv8-Pose",
-    "BiLSTM",
-    "Pose tracking",
-    "Python",
+  group("sg-vision", "Computer Vision", "Hiểu chuyển động của con người từ video theo thời gian thực.", "eye", 2, [
+    ["YOLOv8-Pose", "Trích khung xương cho nhiều người cùng lúc từ camera."],
+    ["Pose tracking", "Theo dõi từng người độc lập, 66 đặc trưng mỗi bước thời gian."],
+    ["BiLSTM", "Phân loại 4 trạng thái từ cửa sổ 2 giây, chia tập tránh rò rỉ dữ liệu."],
+    ["OpenCV · Python", "Đọc camera và video, vẽ kết quả, chụp ảnh hiện trường gửi Telegram."],
   ]),
-  group("sg-web", "Web & Cloud", "Dashboard, web app và hạ tầng dữ liệu cho hệ thống IoT.", "cloud", 3, [
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Supabase",
-    "Firebase",
-    "Vercel",
+  group("sg-web", "Web & Cloud", "Dashboard và web app để đưa dữ liệu thiết bị tới người dùng.", "cloud", 3, [
+    ["React · Next.js · TypeScript", "Dashboard giám sát té ngã, ERP 16 phân hệ và chính portfolio này."],
+    ["Supabase", "Postgres, Auth, Storage, RLS cho dashboard thiết bị và portfolio."],
+    ["Firebase", "Auth và Firestore với security rules cho hệ thống ERP."],
+    ["Vercel", "Deploy web app và serverless functions."],
   ]),
 ];
 

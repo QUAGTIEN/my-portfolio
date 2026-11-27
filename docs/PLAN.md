@@ -76,7 +76,7 @@ Website portfolio cá nhân cho định hướng **AIoT Engineer**:
 |---|---|
 | `profile` (1 dòng) | `full_name, role, headline, intro, bio, avatar_url, location, cv_url, open_to_work, hero_stats jsonb, facts jsonb` |
 | `skill_groups` | `id, name, description, icon, sort_order` |
-| `skills` | `id, group_id → skill_groups, name, sort_order` |
+| `skills` | `id, group_id → skill_groups, name, detail, sort_order` |
 | `projects` | `id, slug (unique), title, summary, content (md), cover_url, category, status, tags text[], specs jsonb, metrics jsonb, repo_url, demo_url, featured, published, sort_order, started_at, ended_at, created_at, updated_at` |
 | `social_links` | `id, platform, label, url, sort_order` |
 
@@ -129,6 +129,11 @@ Mẫu nằm trong `.env.example`. **Không commit `.env.local`.**
   - Cache dữ liệu `cacheLife("hours")`: sửa trong Supabase sẽ lên web trong khoảng 1 giờ (trước khi có admin + `updateTag`)
   - Lighthouse (mobile): Performance 91–93 · Accessibility 96 · Best practices 100 · SEO 100
   - Còn lại: tên miền riêng (tuỳ chọn); pill chữ trắng trên `#ff5f00` chỉ đạt 3.04:1 (giữ theo thiết kế)
+- [x] **Tinh chỉnh giao diện (theo file góp ý 1.docx, 27/11/2026)**
+  - Hero giới thiệu bản thân: tên + chức danh lớn, thẻ hồ sơ có ảnh tròn viền cam (chưa có ảnh → chữ cái đầu), địa điểm, nhãn, nút CV
+  - Menu nổi: chữ mono in hoa, gạch chân cam trượt theo phần đang xem, icon GitHub/Email/LinkedIn/Facebook, nút CV
+  - Kỹ năng dạng danh sách: mỗi kỹ năng 1 câu "đã làm gì" (cột `skills.detail`)
+  - Chiều sâu: lưới chấm nền, nét mạch điện, thẻ có viền + bóng mềm, hover nổi lên
 - [ ] **Giai đoạn 5: Admin.** Đăng nhập (`/admin/login`, `src/proxy.ts`), CRUD Profile / Skills / Projects (upload ảnh, markdown preview) / Links, `updateTag` để trang public cập nhật ngay
 
 ## 9. Câu hỏi còn mở

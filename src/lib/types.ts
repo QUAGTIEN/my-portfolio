@@ -36,6 +36,8 @@ export type Skill = {
   id: string;
   group_id: string;
   name: string;
+  /** Một câu ngắn: đã dùng kỹ năng này để làm gì. */
+  detail: string;
   sort_order: number;
 };
 
