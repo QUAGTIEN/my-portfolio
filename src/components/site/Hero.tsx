@@ -1,43 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Download, FileText, MapPin } from "lucide-react";
-import { ButtonLink } from "@/components/ui/Button";
 import type { Profile } from "@/lib/types";
 import { Hero3DBoard } from "./Hero3DBoard";
-
-const TRACES = [
-  { d: "M640 70H500l-36 36H360", end: [360, 106] },
-  { d: "M640 132H520l-28 28H410l-22 22", end: [388, 182] },
-  { d: "M640 470H500l-36-36H380", end: [380, 434] },
-  { d: "M640 530H450l-30 30H320", end: [320, 560] },
-] as const;
-
-/** Đường mạch ở nền hero, có "tín hiệu" chạy dọc dây (SVG animateMotion, không cần JS). */
-function CircuitTraces() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[55%] lg:block">
-      <svg className="size-full" viewBox="0 0 640 600" fill="none" preserveAspectRatio="xMaxYMid slice">
-        {TRACES.map(({ d, end }, i) => (
-          <g key={d}>
-            <path id={`trace-${i}`} d={d} className="stroke-line" strokeWidth="1.5" />
-            <circle r="4" cx={end[0]} cy={end[1]} className="fill-bg stroke-line" strokeWidth="1.5" />
-            <circle r="2.6" className="fill-highlight motion-reduce:hidden">
-              <animateMotion
-                dur={`${3.2 + i * 0.7}s`}
-                begin={`${i * 1.1}s`}
-                repeatCount="indefinite"
-                keyPoints="0;1"
-                keyTimes="0;1"
-                calcMode="linear"
-              >
-                <mpath href={`#trace-${i}`} />
-              </animateMotion>
-            </circle>
-          </g>
-        ))}
-      </svg>
-    </div>
-  );
-}
 
 /** Một dòng chữ trồi lên từ dưới mặt nạ. */
 function RiseLine({ children, delay, className }: { children: React.ReactNode; delay: number; className?: string }) {
@@ -55,124 +19,151 @@ function RiseLine({ children, delay, className }: { children: React.ReactNode; d
 
 export function Hero({ profile }: { profile: Profile }) {
   return (
-    <section id="about" className="relative scroll-mt-28 pt-10 pb-10 md:pt-16 md:pb-14">
-      <CircuitTraces />
-
-      {/* Màn hình chính: chữ lớn + khối 3D VENTUNO Q lồng nhẹ phía sau/bên phải */}
-      <div className="relative grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4">
-        <div className="relative z-10">
-          <h1 className="font-display text-[clamp(48px,7vw,94px)] leading-[0.98] font-semibold tracking-[-0.04em]">
-            <RiseLine delay={0} className="sm:whitespace-nowrap">
-              {profile.full_name}
-              <span className="text-highlight">.</span>
-            </RiseLine>
-            <RiseLine
-              delay={70}
-              className="mt-1.5 text-[clamp(32px,4.8vw,64px)] leading-[1.04] tracking-[-0.035em] text-ink/45"
-            >
-              {profile.role}
-              <span className="text-highlight">.</span>
-            </RiseLine>
-          </h1>
-
-          <div
-            className="motion-safe:animate-[fade-up_0.75s_cubic-bezier(0.16,1,0.3,1)_both] mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[12.5px] text-muted"
-            style={{ animationDelay: "130ms" }}
-          >
-            {profile.open_to_work ? (
-              <span className="inline-flex items-center gap-2 text-ink">
-                <span className="size-2 rounded-full bg-online" aria-hidden />
-                Open to work
-              </span>
-            ) : null}
-            {profile.location ? (
-              <span className="inline-flex items-center gap-1">
-                <MapPin className="size-3.5 text-accent" aria-hidden />
-                {profile.location}
-              </span>
-            ) : null}
-            <span>EDGE AI · ESP32 · ROBOTICS</span>
-          </div>
-
-          <div
-            className="motion-safe:animate-[fade-up_0.8s_cubic-bezier(0.16,1,0.3,1)_both] mt-7 flex flex-wrap gap-3"
-            style={{ animationDelay: "200ms" }}
-          >
-            <ButtonLink href="/#projects" className="group shadow-[0_12px_24px_-12px_rgb(10_10_10/0.5)]">
-              Xem dự án
-              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-            </ButtonLink>
-            <ButtonLink href="/#contact" variant="light" className="border border-line">
-              Liên hệ
-            </ButtonLink>
-            {profile.cv_url ? (
-              <a
-                href={profile.cv_url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-[15px] font-medium transition hover:border-highlight hover:text-accent"
-              >
-                <FileText className="size-4" aria-hidden /> Xem CV
-              </a>
-            ) : null}
-          </div>
+    <section id="about" className="relative scroll-mt-28 pt-5 pb-10 md:pt-8 md:pb-14">
+      {/* Tấm Hero tối điện ảnh: nền ảnh vi mạch AI mờ nhẹ + khối 3D VENTUNO Q nổi ở tiền cảnh */}
+      <div
+        data-surface="dark"
+        className="shadow-lift relative overflow-hidden rounded-[28px] border border-ink/15 bg-screen text-white md:rounded-[34px]"
+      >
+        {/* Lớp ảnh nền vi mạch AI (rõ ở nửa phải, mượt ở nửa trái) */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <Image
+            src="/images/hero-ai-chip.webp"
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1280px) 1144px, 100vw"
+            className="scale-[1.03] object-cover object-center opacity-75 blur-[2px]"
+          />
+          {/* Lớp chuyển tối bảo vệ độ tương phản chữ bên trái, giữ nửa phải sáng rõ */}
+          <div className="absolute inset-0 bg-[linear-gradient(95deg,rgb(10_13_18/0.92)_0%,rgb(10_13_18/0.78)_44%,rgb(10_13_18/0.34)_78%,rgb(10_13_18/0.55)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_13_18/0.35)_0%,transparent_35%,rgb(10_13_18/0.55)_100%)]" />
         </div>
 
-        {/* Khối 3D VENTUNO Q đặt lệch nhẹ sang trái để lồng chiều sâu cùng lớp chữ */}
-        <div className="relative z-0 lg:-ml-16">
-          <Hero3DBoard />
+        {/* Góc định vị kỹ thuật ⌜ ⌝ ⌞ ⌟ */}
+        <span aria-hidden className="pointer-events-none absolute top-4 left-4 size-3 border-t border-l border-white/25" />
+        <span aria-hidden className="pointer-events-none absolute top-4 right-4 size-3 border-t border-r border-white/25" />
+        <span aria-hidden className="pointer-events-none absolute bottom-4 left-4 size-3 border-b border-l border-white/25" />
+        <span aria-hidden className="pointer-events-none absolute right-4 bottom-4 size-3 border-r border-b border-white/25" />
+
+        {/* Nội dung chính trên tấm Hero */}
+        <div className="relative z-10 grid items-center gap-6 px-6 py-10 sm:px-9 md:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4 lg:px-12">
+          <div className="relative z-10">
+            <div
+              className="motion-safe:animate-[fade-up_0.65s_cubic-bezier(0.16,1,0.3,1)_both] inline-flex items-center gap-2 rounded-full border border-highlight/45 bg-highlight/15 px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.12em] text-white/95 uppercase backdrop-blur-sm"
+            >
+              <span className="size-1.5 rounded-full bg-highlight" aria-hidden />
+              AI · Embedded · Robotics
+            </div>
+
+            <h1 className="mt-5 font-display text-[clamp(46px,6.8vw,90px)] leading-[0.98] font-semibold tracking-[-0.04em] text-white">
+              <RiseLine delay={0} className="sm:whitespace-nowrap">
+                {profile.full_name}
+                <span className="text-highlight">.</span>
+              </RiseLine>
+              <RiseLine
+                delay={70}
+                className="mt-1.5 text-[clamp(28px,4.2vw,54px)] leading-[1.06] tracking-[-0.035em] text-white/70"
+              >
+                {profile.role}
+                <span className="text-highlight">.</span>
+              </RiseLine>
+            </h1>
+
+            <div
+              className="motion-safe:animate-[fade-up_0.75s_cubic-bezier(0.16,1,0.3,1)_both] mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[12px] text-white/70"
+              style={{ animationDelay: "130ms" }}
+            >
+              {profile.open_to_work ? (
+                <span className="inline-flex items-center gap-2 text-white">
+                  <span className="size-2 rounded-full bg-online" aria-hidden />
+                  Open to work
+                </span>
+              ) : null}
+              {profile.location ? (
+                <span className="inline-flex items-center gap-1">
+                  <MapPin className="size-3.5 text-highlight" aria-hidden />
+                  {profile.location}
+                </span>
+              ) : null}
+              <span>EDGE AI · ESP32 · COMPUTER VISION</span>
+            </div>
+
+            <div
+              className="motion-safe:animate-[fade-up_0.8s_cubic-bezier(0.16,1,0.3,1)_both] mt-8 flex flex-wrap gap-3"
+              style={{ animationDelay: "200ms" }}
+            >
+              <a
+                href="#projects"
+                className="group inline-flex items-center gap-2 rounded-full bg-highlight px-6 py-3.5 text-[15px] font-semibold text-on-highlight shadow-[0_14px_28px_-10px_rgb(255_95_0/0.6)] transition hover:brightness-110"
+              >
+                Xem dự án
+                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-[15px] font-semibold text-white backdrop-blur-sm transition hover:border-white/50 hover:bg-white/15"
+              >
+                Liên hệ
+              </a>
+              {profile.cv_url ? (
+                <a
+                  href={profile.cv_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3.5 text-[15px] font-medium text-white/90 backdrop-blur-sm transition hover:border-highlight hover:text-white"
+                >
+                  <FileText className="size-4" aria-hidden /> Xem CV
+                </a>
+              ) : null}
+            </div>
+          </div>
+
+          {/* Khối 3D VENTUNO Q nổi ở tiền cảnh bên phải */}
+          <div className="relative z-10 lg:-ml-8">
+            <div className="pointer-events-none absolute top-0 right-0 z-20 hidden rounded-2xl border border-white/15 bg-screen/75 px-3.5 py-2 font-mono text-[10.5px] backdrop-blur-md sm:block">
+              <span className="block text-white/50">HARDWARE · 3D</span>
+              <span className="mt-0.5 flex items-center gap-1.5 font-semibold text-white">
+                VENTUNO Q · 40 TOPS <span className="text-online">OK</span>
+              </span>
+            </div>
+            <Hero3DBoard />
+          </div>
         </div>
       </div>
 
-      {/* Dải thông tin tổng quan gọn cho nhà tuyển dụng (ảnh chân dung + học vấn + số liệu nổi bật) */}
-      <div className="shadow-soft mt-8 grid gap-6 rounded-[26px] border border-line bg-surface p-5 md:mt-10 md:p-7 lg:grid-cols-[1.15fr_1fr] lg:items-center">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-          {profile.avatar_url ? (
-            <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl border border-line bg-tint sm:size-24">
-              <Image
-                src={profile.avatar_url}
-                alt={`Ảnh ${profile.full_name}`}
-                fill
-                priority
-                sizes="96px"
-                className="object-cover"
-              />
-            </div>
-          ) : null}
-          <div className="min-w-0 flex-1">
-            <dl className="grid gap-2.5 sm:grid-cols-3 sm:gap-4">
-              {profile.facts.map((f) => (
-                <div key={f.label}>
-                  <dt className="font-mono text-[10.5px] tracking-[0.1em] text-accent uppercase">{f.label}</dt>
-                  <dd className="mt-0.5 text-[14px] leading-snug font-medium text-ink">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-            {profile.cv_url ? (
-              <div className="mt-3 flex flex-wrap gap-2">
-                <a
-                  href={profile.cv_url}
-                  download
-                  className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink underline underline-offset-4 hover:text-accent"
-                >
-                  <Download className="size-3.5" aria-hidden /> Tải CV (PDF)
-                </a>
-              </div>
-            ) : null}
+      {/* Thanh thông tin cá nhân gọn gàng bên dưới (ảnh chân dung + học vấn & định hướng) */}
+      <div className="shadow-soft mt-5 flex flex-col gap-5 rounded-[26px] border border-line bg-surface p-5 sm:flex-row sm:items-center md:px-8 md:py-6">
+        {profile.avatar_url ? (
+          <div className="relative size-18 shrink-0 overflow-hidden rounded-2xl border border-line bg-tint sm:size-20">
+            <Image
+              src={profile.avatar_url}
+              alt={`Ảnh ${profile.full_name}`}
+              fill
+              priority
+              sizes="80px"
+              className="object-cover"
+            />
           </div>
-        </div>
+        ) : null}
 
-        {profile.hero_stats.length > 0 ? (
-          <dl className="grid grid-cols-2 gap-4 border-t border-line pt-5 sm:grid-cols-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
-            {profile.hero_stats.slice(0, 4).map((s) => (
-              <div key={s.label}>
-                <dd className="font-display text-2xl font-semibold tracking-[-0.03em] text-accent-display md:text-3xl">
-                  {s.value}
-                </dd>
-                <dt className="mt-0.5 text-[12.5px] leading-snug text-muted">{s.label}</dt>
-              </div>
-            ))}
-          </dl>
+        <dl className="grid min-w-0 flex-1 gap-4 sm:grid-cols-3 sm:gap-8">
+          {profile.facts.map((f) => (
+            <div key={f.label} className="min-w-0">
+              <dt className="font-mono text-[11px] font-medium tracking-[0.12em] text-accent uppercase">{f.label}</dt>
+              <dd className="mt-1 text-[15px] leading-snug font-medium text-ink">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {profile.cv_url ? (
+          <a
+            href={profile.cv_url}
+            download
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-line px-4 py-2.5 font-mono text-xs font-medium text-ink transition hover:border-highlight hover:text-accent"
+          >
+            <Download className="size-3.5" aria-hidden /> Tải CV
+          </a>
         ) : null}
       </div>
     </section>

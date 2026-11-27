@@ -535,20 +535,20 @@ export function VentunoQScene() {
     camera.position.set(0, 2.35, 4.95);
     camera.lookAt(0, 0.05, 0);
 
-    // Ánh sáng studio sáng trong (khớp nền #f7f8fa)
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xe8edf5, 1.45);
+    // Ánh sáng studio nổi khối trên nền Hero tối (tách bật nhôm phay, chân vàng và viền cam)
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x1a2230, 1.55);
     scene.add(hemi);
 
-    const key = new THREE.DirectionalLight(0xfffaf2, 2.2);
-    key.position.set(4.2, 6.8, 4.5);
+    const key = new THREE.DirectionalLight(0xfffaf2, 2.75);
+    key.position.set(4.2, 7.0, 4.8);
     scene.add(key);
 
-    const fill = new THREE.DirectionalLight(0xeef2f7, 0.9);
-    fill.position.set(-4.5, 3.0, 2.5);
+    const fill = new THREE.DirectionalLight(0xdbeafe, 1.25);
+    fill.position.set(-4.8, 3.6, 3.0);
     scene.add(fill);
 
-    const rim = new THREE.DirectionalLight(0xff7b33, 0.65);
-    rim.position.set(2.0, -1.8, -4.0);
+    const rim = new THREE.DirectionalLight(0xff6a1a, 1.45);
+    rim.position.set(2.4, 1.5, -4.5);
     scene.add(rim);
 
     const { root, shadowPlane, fanRotor, orangeLedMat, dispose } = buildVentunoQBoard();
@@ -670,7 +670,7 @@ export function VentunoQScene() {
         role="img"
         className={`size-full touch-pan-y ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
       />
-      <div className="pointer-events-none absolute right-2 bottom-2 flex items-center gap-2 rounded-full border border-line bg-surface/85 px-3 py-1 font-mono text-[11px] text-muted backdrop-blur-sm">
+      <div className="pointer-events-none absolute right-2 bottom-2 flex items-center gap-2 rounded-full border border-white/15 bg-screen/75 px-3 py-1 font-mono text-[11px] text-white/80 backdrop-blur-md">
         <span className="size-1.5 rounded-full bg-highlight" aria-hidden />
         VENTUNO Q · Kéo để xoay 3D
       </div>
