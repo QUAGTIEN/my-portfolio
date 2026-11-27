@@ -12,7 +12,9 @@ export function PersonJsonLd({ profile, links }: { profile: Profile; links: Soci
     jobTitle: profile.role,
     description: profile.intro,
     url: SITE_URL,
-    ...(profile.avatar_url ? { image: profile.avatar_url } : {}),
+    ...(profile.avatar_url
+      ? { image: profile.avatar_url.startsWith("/") ? `${SITE_URL}${profile.avatar_url}` : profile.avatar_url }
+      : {}),
     ...(email ? { email } : {}),
     ...(profile.location ? { address: { "@type": "PostalAddress", addressLocality: profile.location, addressCountry: "VN" } } : {}),
     ...(school ? { alumniOf: { "@type": "CollegeOrUniversity", name: school } } : {}),

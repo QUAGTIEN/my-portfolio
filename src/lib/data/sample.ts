@@ -16,7 +16,7 @@ export const SAMPLE_PROFILE: Profile = {
     "Gần đây tôi nén một mô hình nhận diện viêm phổi xuống 630 KB để chạy ngay trên ESP32, và xây hệ thống phát hiện té ngã nhiều người bằng YOLOv8-Pose kết hợp BiLSTM, có còi báo tại chỗ, ảnh gửi qua Telegram và dashboard theo dõi realtime.",
     "Ngoài phần nhúng, tôi cũng làm web: một hệ thống ERP nội bộ và website doanh nghiệp có hero 3D, dùng React, Next.js, Firebase và Supabase.",
   ].join("\n\n"),
-  avatar_url: null,
+  avatar_url: "/images/quang-tien.webp",
   location: "TP.HCM",
   cv_url: null,
   open_to_work: true,

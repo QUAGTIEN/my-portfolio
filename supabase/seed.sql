@@ -14,7 +14,7 @@ update public.profile set
 Gần đây tôi nén một mô hình nhận diện viêm phổi xuống 630 KB để chạy ngay trên ESP32, và xây hệ thống phát hiện té ngã nhiều người bằng YOLOv8-Pose kết hợp BiLSTM, có còi báo tại chỗ, ảnh gửi qua Telegram và dashboard theo dõi realtime.
 
 Ngoài phần nhúng, tôi cũng làm web: một hệ thống ERP nội bộ và website doanh nghiệp có hero 3D, dùng React, Next.js, Firebase và Supabase.',
-  avatar_url = null,
+  avatar_url = '/images/quang-tien.webp',
   location = 'TP.HCM',
   cv_url = null,
   open_to_work = true,
@@ -27,26 +27,26 @@ delete from public.skill_groups;
 delete from public.projects;
 delete from public.social_links;
 
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('3f5f93ee-b618-4270-89d0-4c6ad06285f9', 'Embedded', 'Firmware cho vi điều khiển và phần cứng cảnh báo tại chỗ.', 'cpu', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('3f5f93ee-b618-4270-89d0-4c6ad06285f9', 'C/C++ · ESP32', 'Firmware có web server và WiFi riêng, quản lý RAM để chạy model AI trên chip.', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('3f5f93ee-b618-4270-89d0-4c6ad06285f9', 'PlatformIO', 'Build, nạp, đọc Serial và tự động đánh giá model qua cổng USB.', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('3f5f93ee-b618-4270-89d0-4c6ad06285f9', 'Ngoại vi', 'Còi, LED, màn hình TFT ST7735 cho hộp cảnh báo té ngã.', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('3f5f93ee-b618-4270-89d0-4c6ad06285f9', 'Raspberry Pi · Linux', 'Chạy nhận diện realtime với camera, Flask và agent tự khởi động bằng systemd.', 3);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('4aab44e2-e518-4681-b657-85e53fbad4cb', 'Edge AI', 'Đưa model từ notebook xuống thiết bị có vài trăm KB RAM.', 'brain', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('4aab44e2-e518-4681-b657-85e53fbad4cb', 'TensorFlow / Keras', 'Train MobileNetV2 phân loại ảnh X-quang 64×64.', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('4aab44e2-e518-4681-b657-85e53fbad4cb', 'Quantization int8', 'Nén model còn 630 KB, chọn ngưỡng trên tập val, 99.2% khớp nhãn với laptop.', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('4aab44e2-e518-4681-b657-85e53fbad4cb', 'TFLite Micro', 'Suy luận trên ESP32-WROOM khoảng 346 ms/ảnh, chia RAM tĩnh và heap.', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('4aab44e2-e518-4681-b657-85e53fbad4cb', 'PyTorch', 'Huấn luyện BiLSTM (FallNet) phân loại chuỗi tư thế.', 3);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('acf41d29-d83b-4931-a8f1-2628de077879', 'Computer Vision', 'Hiểu chuyển động của con người từ video theo thời gian thực.', 'eye', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('acf41d29-d83b-4931-a8f1-2628de077879', 'YOLOv8-Pose', 'Trích khung xương cho nhiều người cùng lúc từ camera.', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('acf41d29-d83b-4931-a8f1-2628de077879', 'Pose tracking', 'Theo dõi từng người độc lập, 66 đặc trưng mỗi bước thời gian.', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('acf41d29-d83b-4931-a8f1-2628de077879', 'BiLSTM', 'Phân loại 4 trạng thái từ cửa sổ 2 giây, chia tập tránh rò rỉ dữ liệu.', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('acf41d29-d83b-4931-a8f1-2628de077879', 'OpenCV · Python', 'Đọc camera và video, vẽ kết quả, chụp ảnh hiện trường gửi Telegram.', 3);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('a65a2e43-3bc9-4ea2-bf43-4bb101cb4a94', 'Web & Cloud', 'Dashboard và web app để đưa dữ liệu thiết bị tới người dùng.', 'cloud', 3);
-insert into public.skills (group_id, name, detail, sort_order) values ('a65a2e43-3bc9-4ea2-bf43-4bb101cb4a94', 'React · Next.js · TypeScript', 'Dashboard giám sát té ngã, ERP 16 phân hệ và chính portfolio này.', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('a65a2e43-3bc9-4ea2-bf43-4bb101cb4a94', 'Supabase', 'Postgres, Auth, Storage, RLS cho dashboard thiết bị và portfolio.', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('a65a2e43-3bc9-4ea2-bf43-4bb101cb4a94', 'Firebase', 'Auth và Firestore với security rules cho hệ thống ERP.', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('a65a2e43-3bc9-4ea2-bf43-4bb101cb4a94', 'Vercel', 'Deploy web app và serverless functions.', 3);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'Embedded', 'Firmware cho vi điều khiển và phần cứng cảnh báo tại chỗ.', 'cpu', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'C/C++ · ESP32', 'Firmware có web server và WiFi riêng, quản lý RAM để chạy model AI trên chip.', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'PlatformIO', 'Build, nạp, đọc Serial và tự động đánh giá model qua cổng USB.', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'Ngoại vi', 'Còi, LED, màn hình TFT ST7735 cho hộp cảnh báo té ngã.', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'Raspberry Pi · Linux', 'Chạy nhận diện realtime với camera, Flask và agent tự khởi động bằng systemd.', 3);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'Edge AI', 'Đưa model từ notebook xuống thiết bị có vài trăm KB RAM.', 'brain', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'TensorFlow / Keras', 'Train MobileNetV2 phân loại ảnh X-quang 64×64.', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'Quantization int8', 'Nén model còn 630 KB, chọn ngưỡng trên tập val, 99.2% khớp nhãn với laptop.', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'TFLite Micro', 'Suy luận trên ESP32-WROOM khoảng 346 ms/ảnh, chia RAM tĩnh và heap.', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'PyTorch', 'Huấn luyện BiLSTM (FallNet) phân loại chuỗi tư thế.', 3);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'Computer Vision', 'Hiểu chuyển động của con người từ video theo thời gian thực.', 'eye', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'YOLOv8-Pose', 'Trích khung xương cho nhiều người cùng lúc từ camera.', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'Pose tracking', 'Theo dõi từng người độc lập, 66 đặc trưng mỗi bước thời gian.', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'BiLSTM', 'Phân loại 4 trạng thái từ cửa sổ 2 giây, chia tập tránh rò rỉ dữ liệu.', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'OpenCV · Python', 'Đọc camera và video, vẽ kết quả, chụp ảnh hiện trường gửi Telegram.', 3);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'Web & Cloud', 'Dashboard và web app để đưa dữ liệu thiết bị tới người dùng.', 'cloud', 3);
+insert into public.skills (group_id, name, detail, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'React · Next.js · TypeScript', 'Dashboard giám sát té ngã, ERP 16 phân hệ và chính portfolio này.', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'Supabase', 'Postgres, Auth, Storage, RLS cho dashboard thiết bị và portfolio.', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'Firebase', 'Auth và Firestore với security rules cho hệ thống ERP.', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'Vercel', 'Deploy web app và serverless functions.', 3);
 
 insert into public.projects
   (slug, title, summary, content, cover_url, category, status, tags, specs, metrics, flow,

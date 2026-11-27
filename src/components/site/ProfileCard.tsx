@@ -41,7 +41,7 @@ export function ProfileCard({ profile }: { profile: Profile }) {
               </div>
             )}
             {profile.open_to_work ? (
-              <span className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full bg-surface/95 px-2.5 py-1 font-mono text-[11px] font-medium text-ink shadow-sm">
+              <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-surface/95 px-2.5 py-1 font-mono text-[11px] font-medium text-ink shadow-sm">
                 <span className="size-1.5 rounded-full bg-online" aria-hidden />
                 Open to work
               </span>
