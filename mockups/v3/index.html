@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup v3 · Header, footer, cursor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ededeb; --surface:#fff; --ink:#0a0a0a; --muted:#5c5c5c; --line:#dadad6;
+    --accent:#b83f00; --orange:#ff5f00; --tint:#e2e2df; --online:#16a34a;
+    --sans:"Be Vietnam Pro",system-ui,sans-serif; --mono:"JetBrains Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background:var(--bg);
+       background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.2px);
+       background-size:24px 24px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 48px}
+  .mono{font-family:var(--mono)}
+
+  /* ====== CURSOR EFFECT: lưới chấm sáng quanh chuột + crosshair + toạ độ ====== */
+  .grid-glow{position:fixed;inset:0;pointer-events:none;z-index:1;
+     background-image:radial-gradient(var(--orange) 1.3px,transparent 1.6px);background-size:24px 24px;
+     -webkit-mask-image:radial-gradient(150px circle at var(--mx,-999px) var(--my,-999px),#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);
+             mask-image:radial-gradient(150px circle at var(--mx,-999px) var(--my,-999px),#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);}
+  .probe{position:fixed;left:0;top:0;pointer-events:none;z-index:60;transform:translate(var(--mx,-999px),var(--my,-999px))}
+  .probe .ring{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border:1.5px solid var(--ink);border-radius:50%;transition:.25s}
+  .probe .dot{position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;background:var(--orange);border-radius:50%}
+  .probe .h,.probe .v{position:absolute;background:var(--ink);opacity:.35}
+  .probe .h{left:-26px;top:0;width:52px;height:1px} .probe .v{top:-26px;left:0;height:52px;width:1px}
+  .probe .tag{position:absolute;left:20px;top:16px;font:500 10.5px var(--mono);background:var(--ink);color:#fff;border:1px solid #333;padding:3px 7px;border-radius:4px;white-space:nowrap}
+  .probe .tag b{color:var(--orange);font-weight:500}
+  .probe.on-link .ring{width:44px;height:44px;left:-22px;top:-22px;border-color:var(--orange);background:rgba(255,95,0,.08)}
+  .probe.on-link .h,.probe.on-link .v{opacity:0}
+
+  /* ====== HEADER · phương án A: "đường mạch" ====== */
+  header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .hbar{height:72px;display:flex;align-items:center;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .tile{width:38px;height:38px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+  .brand b{display:block;font-size:15px}.brand small{display:block;font:11px var(--mono);color:var(--muted)}
+  .right{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .icon{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--muted)}
+  .icon:hover{background:var(--surface);color:var(--ink)}
+  .cta{background:var(--ink);color:#fff;font-weight:600;font-size:14px;padding:11px 18px;border-radius:12px;margin-left:8px;display:flex;gap:8px;align-items:center}
+  .cta .led{width:7px;height:7px;border-radius:50%;background:var(--online);box-shadow:0 0 0 3px rgba(22,163,74,.25)}
+
+  .navA{position:relative;margin:0 auto;display:flex;align-items:center;gap:26px;padding:0 6px}
+  .navA .trace{position:absolute;left:20px;right:20px;top:50%;height:1.5px;background:#c9c9c4}
+  .navA .trace i{position:absolute;left:0;top:0;height:100%;width:var(--tw,0);background:var(--orange);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+  .navA a{position:relative;display:flex;align-items:center;gap:9px;padding:8px 10px;background:var(--bg);border-radius:8px;font-size:14px;font-weight:500;color:var(--muted)}
+  .navA a .pad{width:9px;height:9px;border:1.5px solid var(--ink);background:var(--bg);transition:.25s}
+  .navA a small{font:10.5px var(--mono);color:var(--muted)}
+  .navA a.on{color:var(--ink)} .navA a.on .pad{background:var(--orange);border-color:var(--orange)}
+  .navA a:hover{color:var(--ink)} .navA a:hover .pad{background:var(--ink)}
+
+  /* ====== HEADER · phương án B: "module đen" ====== */
+  .navB{margin:0 auto;display:flex;align-items:center;gap:2px;background:var(--ink);padding:5px;border-radius:14px;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+  .navB a{position:relative;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;font:500 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a3a3a3}
+  .navB a .led{width:6px;height:6px;border-radius:50%;background:#3a3a3a}
+  .navB a.on{background:var(--orange);color:#fff}.navB a.on .led{background:#fff}
+  .navB a:hover:not(.on){color:#fff;background:#1d1d1d}.navB a:hover:not(.on) .led{background:var(--orange)}
+
+
+  /* ====== Biến thể màu khung cho menu B ====== */
+  /* B1 · Trắng: khối trắng có viền, bóng mềm */
+  .navB.white{background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(10,10,10,.05),0 12px 28px -18px rgba(10,10,10,.35)}
+  .navB.white a{color:var(--muted)} .navB.white a .led{background:#cfcfca}
+  .navB.white a:hover:not(.on){color:var(--ink);background:var(--bg)} .navB.white a:hover:not(.on) .led{background:var(--orange)}
+  .navB.white a.on,.navB.outline a.on{color:#fff} .navB.white a.on .led,.navB.outline a.on .led{background:#fff}
+  /* B2 · Nhôm: rãnh lõm màu xám, mục đang chọn là phím trắng nổi lên */
+  .navB.steel{background:#dfdfdb;border:1px solid #d0d0cb;box-shadow:inset 0 1px 3px rgba(10,10,10,.12),inset 0 -1px 0 rgba(255,255,255,.7)}
+  .navB.steel a{color:#55554f} .navB.steel a .led{background:#bdbdb7}
+  .navB.steel a.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(10,10,10,.12),0 4px 10px -4px rgba(10,10,10,.25)}
+  .navB.steel a.on .led{background:var(--orange);box-shadow:0 0 0 3px rgba(255,95,0,.18)}
+  .navB.steel a:hover:not(.on){color:var(--ink);background:rgba(255,255,255,.55)} .navB.steel a:hover:not(.on) .led{background:var(--orange)}
+  /* B3 · Viền: không nền, chỉ đường viền mảnh */
+  .navB.outline{background:transparent;border:1.5px solid var(--ink);box-shadow:none}
+  .navB.outline a{color:var(--muted)} .navB.outline a .led{background:#cfcfca}
+  .navB.outline a:hover:not(.on){color:var(--ink);background:var(--surface)} .navB.outline a:hover:not(.on) .led{background:var(--orange)}
+
+  /* ====== HERO (bỏ dòng "Xin chào", bỏ hàng số liệu) ====== */
+  .hero{position:relative;padding:88px 0 96px;display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:center}
+  h1{font-weight:600;font-size:104px;line-height:.98;letter-spacing:-.04em}
+  h1 .dot{color:var(--orange)}
+  h1 .role{display:block;font-size:62px;line-height:1.06;letter-spacing:-.035em;color:color-mix(in srgb,var(--ink) 45%,transparent);margin-top:4px}
+  .intro{margin-top:28px;font-size:19px;line-height:1.65;color:var(--muted);max-width:620px}
+  .btns{margin-top:32px;display:flex;gap:12px}
+  .btn{padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px}
+  .btn.dark{background:var(--ink);color:#fff;box-shadow:0 12px 24px -12px rgba(0,0,0,.5)}
+  .btn.light{background:var(--surface);border:1px solid var(--line)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:20px;box-shadow:0 1px 2px rgba(10,10,10,.05),0 28px 56px -26px rgba(10,10,10,.32)}
+  .photo{aspect-ratio:4/4.2;border-radius:20px;background:var(--tint);display:grid;place-items:center;position:relative;font-size:72px;font-weight:600;color:rgba(10,10,10,.7)}
+  .photo .otw{position:absolute;top:12px;right:12px;font:500 11px var(--mono);background:#fff;padding:4px 10px;border-radius:99px;display:flex;gap:6px;align-items:center;color:var(--ink)}
+  .photo .otw i{width:6px;height:6px;border-radius:50%;background:var(--online)}
+  .pc-name{display:flex;justify-content:space-between;margin:16px 4px 0}
+  .pc-name b{font-size:20px}.pc-name small{display:block;font:12px var(--mono);color:var(--muted)}
+  .facts{margin-top:14px;border-top:1px solid var(--line)}
+  .facts div{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:13.5px}
+  .facts div:last-child{border:0}
+  .facts dt{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .facts dd{font-weight:500;text-align:right}
+  .traces{position:absolute;right:-60px;top:0;height:100%;width:52%;z-index:-1}
+
+  .rest{border:1.5px dashed var(--line);border-radius:24px;padding:36px;text-align:center;color:var(--muted);font:13px var(--mono);margin-bottom:80px;background:color-mix(in srgb,var(--surface) 40%,transparent)}
+
+  /* ====== FOOTER ====== */
+  footer{position:relative;background:var(--ink);color:#fff;margin-top:40px;overflow:hidden}
+  .ftraces{position:absolute;inset:0 0 auto 0;height:100%;pointer-events:none;opacity:.9}
+  .ftop{position:relative;display:grid;grid-template-columns:1.3fr .7fr .7fr .8fr;gap:40px;padding:80px 0 56px}
+  .ftop h3{font-size:56px;font-weight:600;letter-spacing:-.035em;line-height:1.02}
+  .ftop h3 em{font-style:normal;color:var(--orange)}
+  .ftop p{color:#a3a3a3;margin:16px 0 26px;max-width:380px;line-height:1.6}
+  .mail{display:inline-flex;align-items:center;gap:10px;border:1px solid #333;border-radius:12px;padding:12px 16px;font:500 14px var(--mono)}
+  .mail:hover{border-color:var(--orange);color:var(--orange)}
+  .col h4{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#8a8a8a;margin-bottom:16px;display:flex;gap:8px;align-items:center}
+  .col h4 i{width:7px;height:7px;background:var(--orange)}
+  .col a{display:flex;align-items:center;gap:8px;padding:6px 0;color:#d4d4d4;font-size:15px}
+  .col a:hover{color:#fff} .col a:hover::before{width:14px}
+  .col a::before{content:"";width:0;height:1.5px;background:var(--orange);transition:width .25s}
+  .fbottom{position:relative;border-top:1px solid #262626;display:flex;justify-content:space-between;align-items:center;padding:22px 0 26px;font:12px var(--mono);color:#8a8a8a}
+  .fbottom .mid{display:flex;gap:18px;align-items:center}
+  .fbottom .clock{display:flex;gap:8px;align-items:center;color:#d4d4d4}
+  .fbottom .clock i{width:6px;height:6px;border-radius:50%;background:var(--online)}
+  .top{border:1px solid #333;border-radius:10px;padding:8px 12px;color:#d4d4d4}
+  .bigname{position:relative;font-weight:700;font-size:186px;letter-spacing:-.05em;line-height:.8;color:transparent;-webkit-text-stroke:1px #2b2b2b;white-space:nowrap;margin:0 -6px -28px;user-select:none}
+  .label{position:absolute;font:600 11px var(--mono);background:var(--orange);color:#fff;padding:4px 9px;border-radius:6px;z-index:70}
+</style>
+</head>
+<body>
+<div class="grid-glow" id="glow"></div>
+<div class="probe" id="probe"><span class="h"></span><span class="v"></span><span class="ring"></span><span class="dot"></span><span class="tag" id="tag">x <b>0000</b> · y <b>0000</b></span></div>
+
+<header>
+  <div class="wrap hbar">
+    <a class="brand" href="#">
+      <span class="tile"><svg viewBox="0 0 40 40" width="24" height="24" fill="none"><path d="M11 8v10a6 6 0 0 0 6 6h12M11 32v-8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="8" r="4" fill="#0a0a0a" stroke="#fff" stroke-width="3"/><circle cx="11" cy="32" r="4" fill="#0a0a0a" stroke="#fff" stroke-width="3"/><circle cx="30" cy="24" r="5" fill="#ff5f00"/></svg></span>
+      <span><b>Quang Tiến</b><small>AI / Embedded Engineer</small></span>
+    </a>
+
+    <nav class="navA" id="navA">
+      <span class="trace"><i></i></span>
+      <a href="#" class="on"><span class="pad"></span>About</a>
+      <a href="#"><span class="pad"></span>Kỹ năng</a>
+      <a href="#"><span class="pad"></span>Dự án</a>
+      <a href="#"><span class="pad"></span>Liên hệ</a>
+    </nav>
+
+    <nav class="navB" id="navB" style="display:none">
+      <a href="#" class="on"><span class="led"></span>About</a>
+      <a href="#"><span class="led"></span>Kỹ năng</a>
+      <a href="#"><span class="led"></span>Dự án</a>
+      <a href="#"><span class="led"></span>Liên hệ</a>
+    </nav>
+
+    <div class="right">
+      <a class="icon" href="#" title="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
+      <a class="icon" href="#" title="Email"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      <a class="cta" href="#"><span class="led"></span>Liên hệ</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <svg class="traces" viewBox="0 0 640 600" fill="none" preserveAspectRatio="xMaxYMid slice">
+      <g stroke="#dadad6" stroke-width="1.5"><path d="M640 70H500l-36 36H360"/><path d="M640 132H520l-28 28H410l-22 22"/><path d="M640 470H500l-36-36H380"/><path d="M640 530H450l-30 30H320"/></g>
+      <circle cx="470" cy="70" r="3" fill="#ff5f00"/><circle cx="430" cy="434" r="3" fill="#ff5f00"/>
+    </svg>
+    <div>
+      <h1>Quang Tiến<span class="dot">.</span><span class="role">AI / Embedded Engineer.</span></h1>
+      <p class="intro">Sinh viên Kỹ thuật Điều khiển và Tự động hoá, Trường Đại học Quốc tế – ĐHQG TP.HCM. Tôi huấn luyện và nén model, viết firmware cho ESP32, rồi nối kết quả lên dashboard web.</p>
+      <div class="btns"><a class="btn dark" href="#">Xem dự án →</a><a class="btn light" href="#">Liên hệ</a></div>
+    </div>
+    <div class="card">
+      <div class="photo">QT<span class="otw"><i></i>Open to work</span></div>
+      <div class="pc-name"><div><b>Quang Tiến</b><small>AI / Embedded Engineer</small></div><small class="mono" style="color:#5c5c5c;padding-top:4px">◎ TP.HCM</small></div>
+      <dl class="facts">
+        <div><dt>Trường</dt><dd>ĐH Quốc tế – ĐHQG TP.HCM</dd></div>
+        <div><dt>Chuyên ngành</dt><dd>Kỹ thuật Điều khiển &amp; Tự động hoá</dd></div>
+        <div><dt>Định hướng</dt><dd>AI / Embedded</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="rest">… Dự án nổi bật · Kỹ năng · Dự án · Liên hệ (giữ nguyên như hiện tại) …</div>
+</main>
+
+<footer>
+  <svg class="ftraces" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none">
+    <g stroke="#1f1f1f" stroke-width="1.5"><path d="M1440 36H1180l-30 30H980"/><path d="M0 395H120l30 30H470"/></g>
+    <circle cx="980" cy="66" r="3.5" fill="#ff5f00"/><circle cx="470" cy="425" r="3.5" fill="#333"/>
+  </svg>
+  <div class="wrap">
+    <div class="ftop">
+      <div>
+        <h3>Có ý tưởng về một <em>thiết bị thông minh?</em></h3>
+        <p>Tôi luôn sẵn lòng trao đổi về AI trên thiết bị nhúng, IoT và cơ hội làm việc.</p>
+        <a class="mail" href="#">✉ quangtienpham4705@gmail.com ↗</a>
+      </div>
+      <div class="col"><h4><i></i>Điều hướng</h4><a href="#">About</a><a href="#">Kỹ năng</a><a href="#">Dự án</a><a href="#">Liên hệ</a></div>
+      <div class="col"><h4><i></i>Dự án</h4><a href="#">Fall Detection</a><a href="#">Pneumonia ESP32</a><a href="#">Sunflower ERP</a><a href="#">Sunflower Website</a></div>
+      <div class="col"><h4><i></i>Kết nối</h4><a href="#">GitHub ↗</a><a href="#">Email ↗</a><a href="#">Tải CV ↗</a></div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 Quang Tiến</span>
+      <span class="mid"><span class="clock"><i></i>21:16 · TP.HCM (GMT+7)</span><span>Next.js · Supabase · Vercel</span></span>
+      <a class="top" href="#">↑ Lên đầu trang</a>
+    </div>
+    <div class="bigname">QUANG TIẾN</div>
+  </div>
+</footer>
+
+<script>
+const q=new URLSearchParams(location.search);
+// Chọn phương án menu
+if(q.get('nav')==='b'){document.getElementById('navA').style.display='none';const nb=document.getElementById('navB');nb.style.display='flex';if(q.get('skin'))nb.classList.add(q.get('skin'))}
+// Đường mạch trong menu A: chạy từ đầu tới mục đang rê chuột
+const navA=document.getElementById('navA');
+navA.querySelectorAll('a').forEach(a=>a.addEventListener('mouseenter',()=>{const pad=a.querySelector('.pad');navA.style.setProperty('--tw',(pad.offsetLeft+a.offsetLeft-16+5)+'px')}));
+navA.addEventListener('mouseleave',()=>navA.style.setProperty('--tw','0px'));
+// Hiệu ứng chuột
+const root=document.documentElement,probe=document.getElementById('probe'),tag=document.getElementById('tag');
+function at(x,y,overLink){root.style.setProperty('--mx',x+'px');root.style.setProperty('--my',y+'px');
+  tag.innerHTML=`x <b>${String(Math.round(x)).padStart(4,'0')}</b> · y <b>${String(Math.round(y+scrollY)).padStart(4,'0')}</b>`;
+  probe.classList.toggle('on-link',!!overLink)}
+addEventListener('pointermove',e=>at(e.clientX,e.clientY,e.target.closest('a,button')));
+// Toạ độ giả lập để chụp ảnh: ?cx=..&cy=..&link=1 ; hover menu: ?hover=2
+if(q.get('cx'))at(+q.get('cx'),+q.get('cy'),q.get('link')==='1');
+if(q.get('hover')){const a=(q.get('nav')==='b'?document.querySelectorAll('#navB a'):navA.querySelectorAll('a'))[+q.get('hover')];
+  a.dispatchEvent(new Event('mouseenter'));a.classList.add('fakehover');
+  if(q.get('nav')==='b'){const sk=q.get('skin');a.style.color=sk?'#0a0a0a':'#fff';a.style.background=sk==='steel'?'rgba(255,255,255,.55)':sk?'#ededeb':'#1d1d1d';a.querySelector('.led').style.background='#ff5f00'}
+  else{a.style.color='#0a0a0a';a.querySelector('.pad').style.background='#0a0a0a'}}
+if(q.has('scroll'))scrollTo(0,+q.get('scroll'));
+</script>
+</body>
+</html>

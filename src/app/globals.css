@@ -17,6 +17,8 @@
   --color-tint: #e2e2df;
   --color-screen: #0f0f0f;
   --color-online: #16a34a;          /* chấm "sẵn sàng nhận việc" */
+  --color-steel: #dfdfdb;           /* khung menu "nhôm" */
+  --color-steel-line: #d0d0cb;
 
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
@@ -34,6 +36,113 @@
   box-shadow:
     0 1px 2px rgb(10 10 10 / 0.05),
     0 28px 56px -26px rgb(10 10 10 / 0.32);
+}
+
+@layer components {
+  /* ===== Hiệu ứng chuột "máy đo" (components/site/CursorProbe.tsx) ===== */
+  /* Lưới chấm cam sáng quanh con trỏ, nằm sau nội dung (z-index âm), khớp với lưới chấm của nền */
+  .cursor-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background-image: radial-gradient(var(--color-highlight) 1.3px, transparent 1.6px);
+    background-size: 24px 24px;
+    background-position: 0 calc(var(--sy, 0px) * -1);
+    mask-image: radial-gradient(
+      160px circle at var(--mx, -999px) var(--my, -999px),
+      black,
+      rgb(0 0 0 / 0.5) 45%,
+      transparent
+    );
+  }
+  .cursor-probe {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    color: var(--color-ink);
+  }
+  .cursor-probe[data-dark="true"] {
+    color: #fff;
+  }
+  .cursor-probe .ring {
+    position: absolute;
+    left: -14px;
+    top: -14px;
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    transition:
+      width 0.25s,
+      height 0.25s,
+      left 0.25s,
+      top 0.25s,
+      border-color 0.25s,
+      background-color 0.25s;
+  }
+  .cursor-probe .dot {
+    position: absolute;
+    left: -2.5px;
+    top: -2.5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--color-highlight);
+  }
+  .cursor-probe .hair-x,
+  .cursor-probe .hair-y {
+    position: absolute;
+    background: currentColor;
+    opacity: 0.35;
+    transition: opacity 0.2s;
+  }
+  .cursor-probe .hair-x {
+    left: -26px;
+    top: 0;
+    width: 52px;
+    height: 1px;
+  }
+  .cursor-probe .hair-y {
+    top: -26px;
+    left: 0;
+    width: 1px;
+    height: 52px;
+  }
+  .cursor-probe .tag {
+    position: absolute;
+    left: 20px;
+    top: 16px;
+    white-space: nowrap;
+    border-radius: 4px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: var(--color-ink);
+    padding: 3px 7px;
+    font: 500 10.5px var(--font-mono);
+    color: #fff;
+  }
+  .cursor-probe .tag b {
+    font-weight: 500;
+    color: var(--color-highlight);
+  }
+  .cursor-probe[data-link="true"] .ring {
+    left: -22px;
+    top: -22px;
+    width: 44px;
+    height: 44px;
+    border-color: var(--color-highlight);
+    background: color-mix(in srgb, var(--color-highlight) 8%, transparent);
+  }
+  .cursor-probe[data-link="true"] .hair-x,
+  .cursor-probe[data-link="true"] .hair-y {
+    opacity: 0;
+  }
 }
 
 /* Chữ trồi lên từ dưới mặt nạ (dùng cho tên và chức danh ở hero). Chạy bằng CSS, không cần JS. */

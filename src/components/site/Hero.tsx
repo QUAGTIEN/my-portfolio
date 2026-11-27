@@ -1,14 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
-import { CountUp } from "@/components/ui/CountUp";
 import type { Profile } from "@/lib/types";
 import { ProfileCard } from "./ProfileCard";
-
-/** Tách "12ms" → ["12", "ms"] để phần đơn vị hiển thị nhỏ, màu nhấn. */
-function splitStat(value: string) {
-  const m = value.match(/^([\d.,]+)(.*)$/);
-  return m ? [m[1], m[2]] : [value, ""];
-}
 
 const TRACES = [
   { d: "M640 70H500l-36 36H360", end: [360, 106] },
@@ -54,16 +47,11 @@ function RiseLine({ children, delay, className }: { children: React.ReactNode; d
 
 export function Hero({ profile }: { profile: Profile }) {
   return (
-    <section id="about" className="relative scroll-mt-28 pt-10 pb-10 md:pt-16">
+    <section id="about" className="relative scroll-mt-28 pt-14 pb-16 md:pt-24 md:pb-24">
       <CircuitTraces />
 
       <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:gap-14">
         <div>
-          <p className="motion-safe:animate-[fade-up_0.6s_cubic-bezier(0.16,1,0.3,1)_both] mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[13px] text-muted">
-            <span className="size-2 bg-highlight" aria-hidden />
-            Xin chào, tôi là
-            <span className="font-semibold tracking-[0.1em] text-ink uppercase">{profile.full_name}</span>
-          </p>
 
           <h1 className="font-display text-[clamp(52px,8vw,104px)] leading-[0.98] font-semibold tracking-[-0.04em]">
             <RiseLine delay={0}>
@@ -102,29 +90,6 @@ export function Hero({ profile }: { profile: Profile }) {
         <ProfileCard profile={profile} />
       </div>
 
-      {profile.hero_stats.length > 0 ? (
-        <dl className="shadow-soft mt-12 grid grid-cols-2 overflow-hidden rounded-3xl border border-line bg-surface md:grid-cols-4">
-          {profile.hero_stats.map((s, i) => {
-            const [num, unit] = splitStat(s.value);
-            return (
-              <div
-                key={s.label}
-                className={`group flex flex-col border-line p-6 transition-colors hover:bg-bg/50 md:p-7 ${i % 2 === 1 ? "border-l" : ""} ${i >= 2 ? "border-t md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}
-              >
-                <dt className="order-2 mt-2 text-sm text-muted">{s.label}</dt>
-                <dd className="font-display text-[40px] leading-none font-semibold tracking-[-0.03em] md:text-[44px]">
-                  <CountUp value={num} />
-                  {unit ? <sup className="ml-0.5 text-[22px] font-semibold text-accent">{unit}</sup> : null}
-                </dd>
-                <span
-                  aria-hidden
-                  className="order-3 mt-4 h-[2px] w-6 bg-line transition-all duration-500 group-hover:w-full group-hover:bg-highlight"
-                />
-              </div>
-            );
-          })}
-        </dl>
-      ) : null}
     </section>
   );
 }

@@ -1,13 +1,10 @@
 import Link from "next/link";
-import { Download } from "lucide-react";
-import { ButtonLink } from "@/components/ui/Button";
 import { getSocialLinks } from "@/lib/data/links";
 import { getProfile } from "@/lib/data/profile";
 import type { SocialLink } from "@/lib/types";
 import { HeaderShell } from "./HeaderShell";
 import { NavPills } from "./NavPills";
 import { SocialIcon } from "./SocialIcon";
-import { StatusClock } from "./StatusClock";
 
 function SocialButtons({ links }: { links: SocialLink[] }) {
   return (
@@ -48,17 +45,28 @@ function Brand({ name, role }: { name: string; role: string }) {
   );
 }
 
+/** Nút liên hệ có đèn LED xanh (sẵn sàng nhận việc). */
+function ContactButton({ available }: { available: boolean }) {
+  return (
+    <Link
+      href="/#contact"
+      className="group inline-flex items-center gap-2.5 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink/85"
+      title={available ? "Sẵn sàng nhận việc" : undefined}
+    >
+      <span className="relative inline-flex size-2" aria-hidden>
+        {available ? (
+          <span className="absolute inset-0 rounded-full bg-online opacity-70 motion-safe:animate-ping" />
+        ) : null}
+        <span className={available ? "relative size-2 rounded-full bg-online" : "relative size-2 rounded-full bg-white/40"} />
+      </span>
+      Liên hệ
+    </Link>
+  );
+}
+
 export async function Header() {
   const [profile, links] = await Promise.all([getProfile(), getSocialLinks()]);
-  const cta = profile.cv_url ? (
-    <ButtonLink href={profile.cv_url} className="px-4 py-2 text-sm">
-      <Download className="size-4" aria-hidden /> Tải CV
-    </ButtonLink>
-  ) : (
-    <ButtonLink href="/#contact" className="px-4 py-2 text-sm">
-      Liên hệ
-    </ButtonLink>
-  );
+  const cta = <ContactButton available={profile.open_to_work} />;
 
   return (
     <HeaderShell>
@@ -71,11 +79,7 @@ export async function Header() {
           </div>
         }
       />
-      <div className="hidden items-center gap-4 md:flex">
-        <div className="hidden xl:block">
-          <StatusClock available={profile.open_to_work} />
-        </div>
-        <span className="hidden h-5 w-px bg-line xl:block" aria-hidden />
+      <div className="hidden items-center gap-3 md:flex">
         <div className="hidden lg:block">
           <SocialButtons links={links} />
         </div>

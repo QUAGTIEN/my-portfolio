@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Contact } from "@/components/site/Contact";
 import { FeaturedProject } from "@/components/site/FeaturedProject";
 import { Hero } from "@/components/site/Hero";
 import { PersonJsonLd } from "@/components/site/PersonJsonLd";
@@ -56,7 +55,6 @@ export default async function HomePage() {
         />
       </section>
 
-      <Contact links={links} />
     </>
   );
 }

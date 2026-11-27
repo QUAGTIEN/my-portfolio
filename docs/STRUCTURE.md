@@ -39,11 +39,11 @@ porfolio/
     │               ├── new/page.tsx       # "/admin/projects/new"
     │               └── [id]/page.tsx      # "/admin/projects/:id"
     ├── components/
-    │   ├── site/              # Header (HeaderShell, NavPills, StatusClock, SocialIcon), Hero (ProfileCard), FeaturedProject,
+    │   ├── site/              # Header (HeaderShell, NavPills, SocialIcon), Hero (ProfileCard), FeaturedProject,
     │   │                      # Skills, ProjectCard, ProjectGrid (lọc), ProjectMedia, DeviceScreen, ProjectFlow,
-    │   │                      # Contact, PersonJsonLd, Footer
+    │   │                      # PersonJsonLd, Footer (FooterClock, kiêm #contact), CursorProbe
     │   ├── admin/             # Component admin (Sidebar, forms…)
-    │   └── ui/                # Button, StatusPill/LiveDot, Emphasis, Markdown, Reveal, CountUp, Tilt
+    │   └── ui/                # Button, StatusPill/LiveDot, Emphasis, Markdown, Reveal, Tilt
     │       └── Placeholder.tsx  # Khung tạm cho trang admin chưa làm, xoá dần theo tiến độ
     ├── lib/
     │   ├── supabase/
@@ -52,6 +52,7 @@ porfolio/
     │   │   └── client.ts      # Client trình duyệt: form đăng nhập, upload
     │   ├── data/              # Hàm đọc dữ liệu (có 'use cache' + cacheTag); sample.ts = dữ liệu mẫu
     │   ├── labels.ts          # Nhãn tiếng Việt cho enum (trạng thái dự án…)
+    │   ├── nav.ts             # Các mục menu (dùng chung header + footer)
     │   ├── actions/           # Server Actions ghi dữ liệu (gọi updateTag)
     │   ├── env.ts             # Đọc biến môi trường Supabase, báo lỗi nếu thiếu
     │   ├── types.ts           # Kiểu dữ liệu khớp với schema.sql

@@ -141,6 +141,11 @@ Mẫu nằm trong `.env.example`. **Không commit `.env.local`.**
   - Hover: dòng kỹ năng, số liệu, biểu đồ trong thẻ dự án quét lại, chấm dữ liệu "live"
   - Trang dự án: sơ đồ luồng hệ thống (`projects.flow`) vẽ dần theo thao tác cuộn
   - Mọi hiệu ứng tắt khi bật prefers-reduced-motion. Lighthouse: Perf 87–90 · A11y 100 · BP 100 · SEO 100
+- [x] **Bản v3 (27/11/2026)** — mockup: `mockups/v3/`
+  - Menu "nhôm" (B2): rãnh xám lõm, mục đang xem là phím trắng nổi (trượt bằng motion), đèn LED cam; nút Liên hệ có LED xanh
+  - Hero bỏ dòng "Xin chào" và hàng số liệu
+  - Chân trang tối kiêm phần Liên hệ (`#contact`): lời mời + email, cột Điều hướng / Dự án / Kết nối, giờ TP.HCM, nút lên đầu trang
+  - Hiệu ứng chuột "máy đo" toàn trang (`CursorProbe`): lưới chấm sáng cam quanh con trỏ, vòng ngắm + toạ độ, phóng to khi rê vào link; tắt trên cảm ứng và reduced-motion
 - [ ] **Giai đoạn 5: Admin.** Đăng nhập (`/admin/login`, `src/proxy.ts`), CRUD Profile / Skills / Projects (upload ảnh, markdown preview) / Links, `updateTag` để trang public cập nhật ngay
 
 ## 9. Câu hỏi còn mở
