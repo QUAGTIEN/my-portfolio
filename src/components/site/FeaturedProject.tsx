@@ -28,9 +28,9 @@ export function FeaturedProject({ project }: { project: Project }) {
 
           <div className="flex flex-col p-7 md:p-10">
             <StatusPill>{PROJECT_STATUS_LABEL[project.status]}</StatusPill>
-            <h3 className="mt-6 mb-4 font-display text-4xl leading-[1.02] font-semibold tracking-[-0.03em] md:text-[50px]">
+            <h2 className="mt-6 mb-4 font-display text-4xl leading-[1.02] font-semibold tracking-[-0.03em] md:text-[50px]">
               {project.title}
-            </h3>
+            </h2>
             <p className="text-[17px] leading-relaxed text-muted">{project.summary}</p>
 
             <dl className="my-7 border-t border-line">

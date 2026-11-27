@@ -20,7 +20,7 @@ export function Emphasis({ text }: { text: string }) {
         }
         if (part.startsWith("*") && part.endsWith("*")) {
           return (
-            <span key={i} className="text-accent">
+            <span key={i} className="text-accent-display">
               {part.slice(1, -1)}
             </span>
           );

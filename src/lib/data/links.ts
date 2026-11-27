@@ -6,7 +6,7 @@ import { SAMPLE_LINKS } from "./sample";
 
 export async function getSocialLinks(): Promise<SocialLink[]> {
   "use cache";
-  cacheLife("max");
+  cacheLife("hours");
   cacheTag("links");
 
   if (!hasSupabaseEnv()) return SAMPLE_LINKS;

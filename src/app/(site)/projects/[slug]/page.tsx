@@ -19,8 +19,22 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
-  if (!project) return { title: "Không tìm thấy dự án" };
-  return { title: project.title, description: project.summary };
+  if (!project) return { title: "Không tìm thấy dự án", robots: { index: false } };
+  const url = `/projects/${project.slug}`;
+  return {
+    title: project.title,
+    description: project.summary,
+    keywords: project.tags,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: `${project.title} · Quang Tiến`,
+      description: project.summary,
+      tags: project.tags,
+    },
+    twitter: { title: `${project.title} · Quang Tiến`, description: project.summary },
+  };
 }
 
 async function ProjectDetail({ params }: Pick<PageProps<"/projects/[slug]">, "params">) {
@@ -75,7 +89,7 @@ async function ProjectDetail({ params }: Pick<PageProps<"/projects/[slug]">, "pa
           {project.metrics.map((m) => (
             <div key={m.label} className="flex flex-col bg-surface p-6">
               <dt className="order-2 mt-1 text-sm text-muted">{m.label}</dt>
-              <dd className="font-display text-4xl font-semibold tracking-[-0.03em] text-accent">{m.value}</dd>
+              <dd className="font-display text-4xl font-semibold tracking-[-0.03em] text-accent-display">{m.value}</dd>
             </div>
           ))}
         </dl>

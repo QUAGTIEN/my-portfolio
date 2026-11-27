@@ -6,7 +6,7 @@ import { SAMPLE_SKILL_GROUPS } from "./sample";
 
 export async function getSkillGroups(): Promise<SkillGroupWithSkills[]> {
   "use cache";
-  cacheLife("max");
+  cacheLife("hours");
   cacheTag("skills");
 
   if (!hasSupabaseEnv()) return SAMPLE_SKILL_GROUPS;

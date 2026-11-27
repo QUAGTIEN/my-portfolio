@@ -39,8 +39,9 @@ Website portfolio cá nhân cho định hướng **AIoT Engineer**:
 | `--color-ink` | `#0a0a0a` | Chữ chính, nút đen, khối liên hệ |
 | `--color-muted` | `#5c5c5c` | Chữ phụ |
 | `--color-line` | `#dadad6` | Đường kẻ |
-| `--color-accent` | `#ff5f00` | Chữ nhấn, nhãn section |
-| `--color-highlight` | `#ff5f00` | Pill trạng thái, highlight, menu đang chọn |
+| `--color-accent` | `#b83f00` | Chữ nhỏ màu cam (nhãn section, trạng thái): tương phản 4.78:1 |
+| `--color-accent-display` | `#e65400` | Chữ lớn màu cam (tiêu đề, số liệu): tương phản 3.18:1 |
+| `--color-highlight` | `#ff5f00` | Nền pill, khối highlight, menu đang chọn, trang trí |
 | `--color-on-highlight` | `#ffffff` | Chữ trên nền highlight |
 | `--color-tint` | `#e2e2df` | Nền khung ảnh dự án |
 | `--color-screen` | `#0f0f0f` | Màn hình dashboard minh hoạ |
@@ -120,7 +121,14 @@ Mẫu nằm trong `.env.example`. **Không commit `.env.local`.**
 > Trong lúc chưa có admin, nội dung được sửa trực tiếp trong Supabase → Table Editor.
 
 - [ ] **Giai đoạn 3: Nội dung thật.** Thay dữ liệu mẫu bằng thông tin thật: hồ sơ, ảnh chân dung, CV, dự án, ảnh dự án, link mạng xã hội
-- [ ] **Giai đoạn 4: Hoàn thiện website + deploy.** SEO (metadata, OG image, sitemap, robots), favicon, 404, kiểm tra Lighthouse và accessibility, deploy Vercel, tên miền
+- [x] **Giai đoạn 4: Hoàn thiện website + deploy.** SEO (metadata, OG image, sitemap, robots), favicon, 404, kiểm tra Lighthouse và accessibility, deploy Vercel
+  - Live: https://quangtienpham.vercel.app (Vercel tự deploy khi push lên `main`)
+  - Metadata + canonical + Open Graph/Twitter cho mọi trang; JSON-LD `Person` ở trang chủ
+  - Ảnh chia sẻ sinh bằng `next/og` (`src/app/opengraph-image.tsx`, ảnh riêng cho mỗi dự án), font Be Vietnam Pro trong `src/assets/fonts`
+  - `sitemap.xml`, `robots.txt` (chặn `/admin`), `icon.svg`, `apple-icon`
+  - Cache dữ liệu `cacheLife("hours")`: sửa trong Supabase sẽ lên web trong khoảng 1 giờ (trước khi có admin + `updateTag`)
+  - Lighthouse (mobile): Performance 91–93 · Accessibility 96 · Best practices 100 · SEO 100
+  - Còn lại: tên miền riêng (tuỳ chọn); pill chữ trắng trên `#ff5f00` chỉ đạt 3.04:1 (giữ theo thiết kế)
 - [ ] **Giai đoạn 5: Admin.** Đăng nhập (`/admin/login`, `src/proxy.ts`), CRUD Profile / Skills / Projects (upload ảnh, markdown preview) / Links, `updateTag` để trang public cập nhật ngay
 
 ## 9. Câu hỏi còn mở

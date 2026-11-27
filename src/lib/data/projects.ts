@@ -7,7 +7,7 @@ import { SAMPLE_PROJECTS } from "./sample";
 /** Tất cả dự án đã công khai, sắp theo sort_order. */
 export async function getProjects(): Promise<Project[]> {
   "use cache";
-  cacheLife("max");
+  cacheLife("hours");
   cacheTag("projects");
 
   if (!hasSupabaseEnv()) {
@@ -25,7 +25,7 @@ export async function getProjects(): Promise<Project[]> {
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
   "use cache";
-  cacheLife("max");
+  cacheLife("hours");
   cacheTag("projects", `project:${slug}`);
 
   if (!hasSupabaseEnv()) {

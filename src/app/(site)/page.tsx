@@ -3,6 +3,7 @@ import { About } from "@/components/site/About";
 import { Contact } from "@/components/site/Contact";
 import { FeaturedProject } from "@/components/site/FeaturedProject";
 import { Hero } from "@/components/site/Hero";
+import { PersonJsonLd } from "@/components/site/PersonJsonLd";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { ProjectGrid } from "@/components/site/ProjectGrid";
 import { SectionHeader } from "@/components/site/SectionHeader";
@@ -28,6 +29,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <PersonJsonLd profile={profile} links={links} />
       <Hero profile={profile} />
       {featured ? <FeaturedProject project={featured} /> : null}
       <About profile={profile} />

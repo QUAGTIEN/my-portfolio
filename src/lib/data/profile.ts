@@ -6,7 +6,7 @@ import { SAMPLE_PROFILE } from "./sample";
 
 export async function getProfile(): Promise<Profile> {
   "use cache";
-  cacheLife("max");
+  cacheLife("hours");
   cacheTag("profile");
 
   if (!hasSupabaseEnv()) return SAMPLE_PROFILE;

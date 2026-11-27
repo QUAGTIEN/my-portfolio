@@ -4,9 +4,15 @@ import { ProjectCard } from "@/components/site/ProjectCard";
 import { ProjectGrid } from "@/components/site/ProjectGrid";
 import { getProjects } from "@/lib/data/projects";
 
+const DESCRIPTION =
+  "Các dự án AI / Embedded: Edge AI trên ESP32, computer vision, hệ thống nhúng và web app thực tế.";
+
 export const metadata: Metadata = {
   title: "Dự án",
-  description: "Toàn bộ dự án AIoT: thiết bị nhúng, Edge AI, computer vision và mạng cảm biến.",
+  description: DESCRIPTION,
+  alternates: { canonical: "/projects" },
+  openGraph: { url: "/projects", title: "Dự án · Quang Tiến", description: DESCRIPTION },
+  twitter: { title: "Dự án · Quang Tiến", description: DESCRIPTION },
 };
 
 export default async function ProjectsPage() {
@@ -22,7 +28,7 @@ export default async function ProjectsPage() {
       <p className="mb-3 text-sm font-semibold text-accent">{projects.length} dự án</p>
       <div className="mb-12 grid items-end gap-8 border-b border-line pb-10 lg:grid-cols-[1.2fr_0.8fr]">
         <h1 className="font-display text-[clamp(44px,6.5vw,84px)] leading-[1.02] font-semibold tracking-[-0.035em]">
-          Dự án tôi đã thiết kế, build và <span className="text-accent">triển khai</span>
+          Dự án tôi đã thiết kế, build và <span className="text-accent-display">triển khai</span>
         </h1>
         <p className="text-lg leading-relaxed text-muted">
           AI chạy trên vi điều khiển, computer vision và các web app thực tế. Mỗi thẻ ghi rõ dự án là

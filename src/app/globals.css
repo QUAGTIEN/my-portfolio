@@ -10,8 +10,9 @@
   --color-ink: #0a0a0a;
   --color-muted: #5c5c5c;
   --color-line: #dadad6;
-  --color-accent: #ff5f00;
-  --color-highlight: #ff5f00;
+  --color-accent: #b83f00;          /* chữ nhỏ: đạt 4.5:1 trên nền và trên trắng */
+  --color-accent-display: #e65400;  /* chữ lớn (tiêu đề, số liệu): đạt 3:1 */
+  --color-highlight: #ff5f00;       /* nền, pill, khối highlight, chi tiết trang trí */
   --color-on-highlight: #ffffff;
   --color-tint: #e2e2df;
   --color-screen: #0f0f0f;

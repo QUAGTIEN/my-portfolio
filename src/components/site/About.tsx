@@ -52,7 +52,7 @@ export function About({ profile }: { profile: Profile }) {
       <Reveal className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
         <Portrait profile={profile} />
         <div className="rounded-[26px] bg-surface p-7 md:p-10">
-          <div className="[&>p]:mb-4 [&>p]:leading-relaxed [&>p]:text-muted [&>p:first-child]:mb-6 [&>p:first-child]:font-display [&>p:first-child]:text-2xl [&>p:first-child]:leading-tight [&>p:first-child]:font-medium [&>p:first-child]:tracking-[-0.02em] [&>p:first-child]:text-ink md:[&>p:first-child]:text-[30px] [&_strong]:font-medium [&_strong]:text-accent">
+          <div className="[&>p]:mb-4 [&>p]:leading-relaxed [&>p]:text-muted [&>p:first-child]:mb-6 [&>p:first-child]:font-display [&>p:first-child]:text-2xl [&>p:first-child]:leading-tight [&>p:first-child]:font-medium [&>p:first-child]:tracking-[-0.02em] [&>p:first-child]:text-ink md:[&>p:first-child]:text-[30px] [&_strong]:font-medium [&_strong]:text-accent-display">
             <ReactMarkdown>{profile.bio}</ReactMarkdown>
           </div>
           {profile.facts.length > 0 ? (

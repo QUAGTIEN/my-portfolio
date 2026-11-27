@@ -54,7 +54,7 @@ export function Hero({ profile }: { profile: Profile }) {
                 <dt className="sr-only">{s.label}</dt>
                 <dd className="font-display text-[44px] leading-none font-semibold tracking-[-0.03em]">
                   {num}
-                  {unit ? <sup className="ml-0.5 text-[22px] text-accent">{unit}</sup> : null}
+                  {unit ? <sup className="ml-0.5 text-[22px] font-semibold text-accent-display">{unit}</sup> : null}
                 </dd>
                 <dd aria-hidden className="mt-2 text-sm text-muted">
                   {s.label}

@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const beVietnam = Be_Vietnam_Pro({
@@ -13,14 +14,43 @@ const jetbrains = JetBrains_Mono({
   subsets: ["latin", "vietnamese"],
 });
 
+const DEFAULT_TITLE = `${SITE_NAME} · AI / Embedded Engineer`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: {
-    default: "Quang Tiến · AI / Embedded Engineer",
-    template: "%s · Quang Tiến",
+  metadataBase: new URL(SITE_URL),
+  title: { default: DEFAULT_TITLE, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  keywords: [
+    "AI Engineer",
+    "Embedded Engineer",
+    "Edge AI",
+    "TinyML",
+    "ESP32",
+    "Computer Vision",
+    "IoT",
+    "Portfolio",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    url: "/",
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: SITE_DESCRIPTION,
   },
-  description:
-    "Portfolio AI / Embedded Engineer: Edge AI trên ESP32, computer vision, hệ thống nhúng và web app.",
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ededeb",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
