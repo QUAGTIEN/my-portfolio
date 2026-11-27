@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup 02 · Serial Terminal — AIoT Engineer</title>
+<style>
+  :root{--bg:#0b0f0a;--fg:#9dff9d;--dim:#4f8a4f;--hi:#e8ffe8;--amber:#ffc857;--cyan:#6ff3ff;--red:#ff6b6b;
+        --mono:"JetBrains Mono","Cascadia Code",Consolas,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#020302;font-family:var(--mono);color:var(--fg);height:100vh;display:flex;align-items:center;justify-content:center;padding:3vh 3vw}
+  .window{width:100%;max-width:1200px;height:100%;background:var(--bg);border:1px solid #1d2b1d;border-radius:12px;
+          box-shadow:0 0 0 1px #000,0 30px 120px #39ff7a22,inset 0 0 120px #000;display:flex;flex-direction:column;overflow:hidden;position:relative}
+  .window::after{content:"";position:absolute;inset:0;pointer-events:none;
+     background:repeating-linear-gradient(0deg,#0000 0 2px,#00000040 2px 3px);mix-blend-mode:multiply}
+  .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#111811;border-bottom:1px solid #1d2b1d;font-size:12px;color:var(--dim)}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .bar .title{margin-left:12px;flex:1}
+  .bar select{background:#0b0f0a;color:var(--fg);border:1px solid #1d2b1d;font:inherit;font-size:11px;padding:2px 6px;border-radius:4px}
+  .body{flex:1;display:grid;grid-template-columns:1fr 300px;min-height:0}
+  #term{padding:20px 24px;overflow-y:auto;font-size:14px;line-height:1.65;text-shadow:0 0 6px #39ff7a66}
+  #term::-webkit-scrollbar{width:8px}#term::-webkit-scrollbar-thumb{background:#1d2b1d;border-radius:4px}
+  .line{white-space:pre-wrap;word-break:break-word}
+  .p{color:var(--cyan)} .hi{color:var(--hi)} .am{color:var(--amber)} .dim{color:var(--dim)} .rd{color:var(--red)}
+  .ascii{color:var(--fg);font-size:11px;line-height:1.15}
+  a{color:var(--cyan)}
+  .inrow{display:flex}
+  #in{flex:1;background:none;border:none;outline:none;color:var(--hi);font:inherit;caret-color:var(--fg)}
+  .side{border-left:1px solid #1d2b1d;padding:18px;display:flex;flex-direction:column;gap:18px;font-size:12px;overflow:auto}
+  .side h4{color:var(--dim);font-weight:400;font-size:11px;letter-spacing:2px;margin-bottom:8px}
+  .meter{margin-bottom:8px}
+  .meter .row{display:flex;justify-content:space-between}
+  .meter .track{height:6px;background:#162016;border-radius:3px;margin-top:4px;overflow:hidden}
+  .meter .fill{height:100%;background:var(--fg);box-shadow:0 0 8px var(--fg);transition:width .6s}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips button{background:#121a12;border:1px solid #233523;color:var(--fg);font:inherit;font-size:12px;padding:5px 10px;border-radius:4px;cursor:pointer}
+  .chips button:hover{background:var(--fg);color:var(--bg)}
+  #scope{width:100%;height:90px;background:#060906;border:1px solid #1d2b1d;border-radius:4px}
+  .bar-bottom{display:flex;justify-content:space-between;padding:6px 14px;font-size:11px;color:var(--dim);border-top:1px solid #1d2b1d;background:#0e140e}
+  .blink{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+  @media(max-width:860px){.body{grid-template-columns:1fr}.side{display:none}}
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="bar">
+    <span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>
+    <span class="title">COM3 — quangtien@aiot-node:~ — Serial Monitor</span>
+    <select><option>115200 baud</option><option>9600 baud</option></select>
+  </div>
+  <div class="body">
+    <div id="term" onclick="document.getElementById('in').focus()"></div>
+    <aside class="side">
+      <div>
+        <h4>// SYSTEM</h4>
+        <div class="meter"><div class="row"><span>CPU</span><span id="cpuV">32%</span></div><div class="track"><div class="fill" id="cpu" style="width:32%"></div></div></div>
+        <div class="meter"><div class="row"><span>HEAP</span><span id="memV">61%</span></div><div class="track"><div class="fill" id="mem" style="width:61%"></div></div></div>
+        <div class="meter"><div class="row"><span>NPU</span><span id="npuV">12%</span></div><div class="track"><div class="fill" id="npu" style="width:12%;background:var(--amber);box-shadow:0 0 8px var(--amber)"></div></div></div>
+      </div>
+      <div>
+        <h4>// OSCILLOSCOPE · ADC0</h4>
+        <canvas id="scope"></canvas>
+      </div>
+      <div>
+        <h4>// QUICK COMMANDS</h4>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div>
+        <h4>// NODE</h4>
+        <div class="dim">chip&nbsp;&nbsp;&nbsp;ESP32-S3<br>fw&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v3.0.0<br>loc&nbsp;&nbsp;&nbsp;&nbsp;HCMC, VN<br>status <span style="color:var(--fg)">● open to work</span></div>
+      </div>
+    </aside>
+  </div>
+  <div class="bar-bottom"><span>● CONNECTED</span><span>gõ <b class="hi">help</b> để bắt đầu</span><span id="clock"></span></div>
+</div>
+
+<script>
+const term=document.getElementById('term');
+const ASCII=String.raw`
+   ___                         _____ _
+  / _ \ _   _  __ _ _ __   __ |_   _(_) ___ _ __
+ | | | | | | |/ _' | '_ \ / _' || | | |/ _ \ '_ \
+ | |_| | |_| | (_| | | | | (_| || | | |  __/ | | |
+  \__\_\\__,_|\__,_|_| |_|\__, ||_| |_|\___|_| |_|
+                          |___/   AIoT Engineer`;
+const C={
+  help:()=>[
+    ['Các lệnh có sẵn:','hi'],
+    ['  whoami        giới thiệu bản thân'],['  skills        tech stack'],['  projects      danh sách dự án'],
+    ['  open <id>     xem chi tiết dự án (vd: open 2)'],['  telemetry     stream dữ liệu cảm biến'],
+    ['  infer         chạy thử model edge AI'],['  experience    kinh nghiệm'],['  contact       thông tin liên hệ'],['  clear         xoá màn hình']],
+  whoami:()=>[['Quang Tiến — AIoT Engineer','hi'],
+    ['Tôi thiết kế thiết bị nhúng có trí tuệ nhân tạo: từ chọn cảm biến, vẽ PCB,'],
+    ['viết firmware, huấn luyện & nén model, đến dựng hạ tầng cloud và dashboard.'],
+    [''],['> Triết lý: "Dữ liệu tốt nhất là dữ liệu được xử lý ngay tại nơi nó sinh ra."','am']],
+  skills:()=>{const s=[['Embedded ',['C/C++',90],['FreeRTOS',75],['ESP-IDF',80]],['AI/ML    ',['PyTorch',75],['TFLite Micro',85],['YOLO',70]],
+      ['Cloud    ',['MQTT',90],['Docker',70],['AWS IoT',60]],['Hardware ',['KiCad',70],['Sensors',85],['LoRa/BLE',75]]];
+    const out=[];s.forEach(([g,...it])=>{out.push([g,'am']);it.forEach(([n,v])=>out.push([`   ${n.padEnd(14)} ${'█'.repeat(v/5)}${'░'.repeat(20-v/5)} ${v}%`]))});return out},
+  projects:()=>[['ID  STATUS     NAME','dim'],
+    ['1   ● LIVE     Smart Farm Monitor          LoRa · LSTM'],['2   ● LIVE     Fall Detection Wearable     TinyML · IMU'],
+    ['3   ◐ TEST     Vision QC on Jetson Nano    YOLOv8 · TensorRT'],['4   ● LIVE     Offline Voice Smart Home    KWS · MQTT'],
+    [''],['Gõ "open <id>" để xem chi tiết.','dim']],
+  experience:()=>[['[2026 – nay]  AIoT Engineer Intern @ Công ty ABC','hi'],['              OTA pipeline cho 200+ thiết bị, giảm 40% điện năng node'],
+    ['[2025]        Đồ án AIoT — giải Nhất NCKH sinh viên','hi'],['[2023]        Hello World: nháy LED đầu tiên với Arduino','hi']],
+  contact:()=>[['email    ','am','you@example.com'],['github   ','am','github.com/username'],['linkedin ','am','linkedin.com/in/username'],
+    [''],['Hoặc gõ "ping" để làm sáng LED trên bàn tôi ⚡','dim']].map(r=>r.length===3?[r[0]+r[2],'']:r),
+  ping:async()=>{await out([['mqtt pub desk/led ON ...','dim']]);await sleep(600);return[['ACK ✓  LED đã sáng. Cảm ơn bạn đã ghé thăm! 👋','hi']]},
+  telemetry:async()=>{await out([['subscribing home/desk/# ... (5 mẫu)','dim']]);let t=28.2,h=70;
+    for(let i=0;i<5;i++){await sleep(500);t+=(Math.random()-.5)*.4;h+=(Math.random()-.5);
+      await out([[`[${new Date().toLocaleTimeString('vi-VN')}] temp=${t.toFixed(1)}°C  hum=${h.toFixed(0)}%  lux=${400+Math.floor(Math.random()*40)}  rssi=-${58+Math.floor(Math.random()*8)}dBm`]])}
+    return[['stream closed.','dim']]},
+  infer:async()=>{await out([['loading model fall_cnn_int8.tflite (18.2 KB) ...','dim']]);await sleep(500);
+    await out([['arena: 24 KB  ops: CONV_1D, MAX_POOL, FC, SOFTMAX','dim']]);
+    const pl=line('');for(const p of [10,35,60,85,100]){pl.textContent=`reading IMU window [${'#'.repeat(p/5).padEnd(20,'.')}] ${p}%`;await sleep(180)}
+    const cls=[['walking',.08],['sitting',.03],['FALL',.89]];await sleep(300);
+    return[...cls.map(([n,p])=>[`  ${n.padEnd(8)} ${'▇'.repeat(Math.round(p*30)).padEnd(30)} ${(p*100).toFixed(1)}%`,n==='FALL'?'rd':'']),
+      ['→ ALERT: phát hiện té ngã · inference 12 ms trên ESP32-S3','am']]},
+  clear:()=>{term.innerHTML='';return[]},
+};
+const details={
+  1:['Smart Farm Monitor','Mạng cảm biến LoRa cho nhà kính, gateway Raspberry Pi chạy LSTM dự đoán độ ẩm đất → tự động tưới.','94% accuracy · 6 tháng pin · 2 km range'],
+  2:['Fall Detection Wearable','Vòng đeo tay IMU, 1D-CNN lượng tử hoá INT8 chạy trực tiếp trên MCU, gửi cảnh báo qua BLE → app.','18 KB model · 12 ms inference · 97% recall'],
+  3:['Vision QC on Jetson Nano','Phát hiện lỗi sản phẩm trên băng chuyền, YOLOv8n + TensorRT INT8.','31 FPS · mAP50 0.89 · 10 W'],
+  4:['Offline Voice Smart Home','Nhận diện 8 từ khoá tiếng Việt offline, đồng bộ trạng thái với Home Assistant qua MQTT.','<150 ms · 0 cloud call'],
+};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function line(txt,cls=''){const d=document.createElement('div');d.className='line '+cls;d.textContent=txt;term.appendChild(d);term.scrollTop=term.scrollHeight;return d}
+async function out(lines,speed=0){for(const [t,c] of lines){line(t,c);if(speed)await sleep(speed)}}
+let hist=[],hi=0;
+function prompt(){const r=document.createElement('div');r.className='line inrow';
+  r.innerHTML='<span class="p">quangtien@aiot-node</span><span class="dim">:</span><span class="am">~</span><span class="dim">$&nbsp;</span>';
+  const i=document.createElement('input');i.id='in';i.autocomplete='off';i.spellcheck=false;r.appendChild(i);term.appendChild(r);i.focus();term.scrollTop=term.scrollHeight;
+  i.addEventListener('keydown',async e=>{
+    if(e.key==='ArrowUp'&&hist.length){hi=Math.max(0,hi-1);i.value=hist[hi];e.preventDefault()}
+    if(e.key==='ArrowDown'&&hist.length){hi=Math.min(hist.length,hi+1);i.value=hist[hi]||''}
+    if(e.key==='Tab'){e.preventDefault();const m=Object.keys(C).concat('open').find(k=>k.startsWith(i.value));if(m)i.value=m}
+    if(e.key!=='Enter')return;const v=i.value.trim();i.replaceWith(Object.assign(document.createElement('span'),{className:'hi',textContent:v}));
+    if(v){hist.push(v);hi=hist.length}await run(v);prompt()});}
+async function run(v){
+  const [cmd,arg]=v.split(/\s+/);
+  if(!cmd)return;
+  if(cmd==='open'){const d=details[arg];if(!d)return out([[`open: không tìm thấy dự án "${arg||''}"`,'rd']]);
+    return out([['┌─ '+d[0],'hi'],['│ '+d[1]],['│ '],['└─ '+d[2],'am']],40)}
+  if(C[cmd]){const r=await C[cmd]();return out(r,25)}
+  if(cmd==='sudo')return out([['Nice try 😏 — quyền root chỉ dành cho nhà tuyển dụng.','am']]);
+  out([[`${cmd}: command not found. Gõ "help".`,'rd']]);
+}
+/* quick chips */
+const chips=document.getElementById('chips');
+['help','whoami','skills','projects','open 2','telemetry','infer','contact','ping','clear'].forEach(c=>{
+  const b=document.createElement('button');b.textContent=c;b.onclick=async()=>{const i=document.getElementById('in');if(!i)return;
+    i.value=c;i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))};chips.appendChild(b)});
+/* boot */
+(async()=>{
+  const boot=[['ESP-ROM:esp32s3-20210327','dim'],['rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)','dim'],['load:0x3fce3810,len:0x178c','dim'],
+    ['I (312) cpu_start: Multicore app','dim'],['I (330) wifi: connected, ip=192.168.1.42',''],['I (402) mqtt: broker connected ✓',''],
+    ['I (455) tflm: model loaded (18.2 KB) ✓',''],['I (470) portfolio: ready.','hi']];
+  await out(boot,110);
+  const a=document.createElement('pre');a.className='ascii';a.textContent=ASCII;term.appendChild(a);
+  await out([[''],['Chào mừng! Đây là portfolio dạng Serial Monitor. Gõ "help" hoặc bấm lệnh ở cột bên phải.','am'],['']]);
+  prompt();
+})();
+/* side widgets */
+function setM(id,v){document.getElementById(id).style.width=v+'%';document.getElementById(id+'V').textContent=v+'%'}
+setInterval(()=>{setM('cpu',20+Math.floor(Math.random()*40));setM('mem',55+Math.floor(Math.random()*15));setM('npu',Math.floor(Math.random()*60));
+  document.getElementById('clock').textContent=new Date().toLocaleTimeString('vi-VN')},1000);
+const sc=document.getElementById('scope'),sg=sc.getContext('2d');let ph=0;
+(function scope(){const d=devicePixelRatio;sc.width=sc.clientWidth*d;sc.height=sc.clientHeight*d;const w=sc.width,h=sc.height;
+  sg.strokeStyle='#162016';for(let x=0;x<w;x+=w/10){sg.beginPath();sg.moveTo(x,0);sg.lineTo(x,h);sg.stroke()}
+  sg.strokeStyle='#9dff9d';sg.shadowColor='#39ff7a';sg.shadowBlur=8;sg.lineWidth=1.5*d;sg.beginPath();
+  for(let x=0;x<w;x++){const t=x/w*12+ph;const y=h/2+Math.sin(t)*h*.25+Math.sin(t*3.1)*h*.08+(Math.random()-.5)*h*.04;x?sg.lineTo(x,y):sg.moveTo(x,y)}
+  sg.stroke();ph+=.08;requestAnimationFrame(scope)})();
+</script>
+</body>
+</html>

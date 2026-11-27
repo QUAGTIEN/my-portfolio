@@ -1,26 +1,38 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens — bảng màu "Safety Orange" (đã chốt).
+ * Đổi bảng màu: chỉ sửa các giá trị dưới đây. Xem docs/PLAN.md mục 3.
+ */
+@theme {
+  --color-bg: #ededeb;
+  --color-surface: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-muted: #5c5c5c;
+  --color-line: #dadad6;
+  --color-accent: #ff5f00;
+  --color-highlight: #ff5f00;
+  --color-on-highlight: #ffffff;
+  --color-tint: #e2e2df;
+  --color-screen: #0f0f0f;
+
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
 }

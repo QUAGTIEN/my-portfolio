@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio · AIoT Engineer
 
-## Getting Started
+Website portfolio cá nhân định hướng **AIoT Engineer**, gồm trang public cho khách xem và trang admin để tự cập nhật nội dung.
 
-First, run the development server:
+- **Public:** About me · Kỹ năng · Dự án · Thông tin liên hệ
+- **Admin:** đăng nhập, rồi sửa hồ sơ, kỹ năng, dự án và các đường dẫn mạng xã hội
+- **Phong cách:** editorial, nền sáng, cam · trắng · đen (mockup trong [`mockups/v2`](mockups/v2))
+
+## Công nghệ
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Supabase (Postgres, Auth, Storage) · Vercel
+
+Chi tiết ở [`docs/PLAN.md`](docs/PLAN.md), cấu trúc thư mục ở [`docs/STRUCTURE.md`](docs/STRUCTURE.md).
+
+## Chạy trên máy
+
+Yêu cầu: Node.js 20 trở lên (đang dùng Node 24).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # Windows PowerShell: Copy-Item .env.example .env.local
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Trong Giai đoạn 1, giao diện chạy bằng dữ liệu mẫu nên chưa cần Supabase.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Cài đặt Supabase (từ Giai đoạn 2)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Tạo project tại [supabase.com](https://supabase.com).
+2. Mở **SQL Editor**, dán và chạy nội dung `supabase/schema.sql`.
+3. Thay email trong dòng `insert into public.app_admin …` ở cuối file bằng email admin của bạn.
+4. **Authentication → Users → Add user** để tạo tài khoản admin với đúng email đó.
+5. **Authentication → Sign In / Providers**: tắt "Allow new users to sign up".
+6. **Project Settings → API**: copy `Project URL` và `Publishable key` (hoặc `anon` key) vào `.env.local`.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Lệnh | Mô tả |
+|---|---|
+| `npm run dev` | Chạy dev server |
+| `npm run build` | Build production |
+| `npm run start` | Chạy bản đã build |
+| `npm run lint` | Kiểm tra lint |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Import repo vào [Vercel](https://vercel.com), thêm các biến trong `.env.example` ở mục **Settings → Environment Variables**, rồi deploy.
 
-## Deploy on Vercel
+## Tiến độ
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Xem mục **Lộ trình** trong [`docs/PLAN.md`](docs/PLAN.md).

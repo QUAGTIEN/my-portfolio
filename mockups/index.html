@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockups · AIoT Portfolio</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0b0d12;color:#e6e9ef;font-family:"Inter","Segoe UI",system-ui,sans-serif;padding:70px 6vw}
+  h1{font-size:40px;letter-spacing:-1px}
+  .sub{color:#8b93a3;margin:10px 0 44px;max-width:640px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  a.card{display:block;border:1px solid #232836;border-radius:18px;overflow:hidden;background:#11141b;color:inherit;text-decoration:none;transition:.3s}
+  a.card:hover{transform:translateY(-6px);border-color:#4b6bff;box-shadow:0 20px 60px #4b6bff22}
+  .prev{height:220px;position:relative;overflow:hidden;border-bottom:1px solid #232836}
+  .prev iframe{width:1440px;height:900px;transform:scale(.27);transform-origin:0 0;border:0;pointer-events:none}
+  .info{padding:20px}
+  .info small{font-family:Consolas,monospace;color:#6b95ff;font-size:12px}
+  .info h2{font-size:20px;margin:4px 0 6px}
+  .info p{color:#8b93a3;font-size:14px;line-height:1.55}
+  .tags{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+  .tags span{font-size:11px;padding:3px 10px;border-radius:99px;background:#1a2032;color:#a9b6d6}
+</style>
+</head>
+<body>
+  <h1>3 hướng thiết kế portfolio AIoT</h1>
+  <p class="sub">Bấm vào từng thẻ để xem bản đầy đủ. Toàn bộ dữ liệu và dự án là giả lập, chỉ để bạn cảm nhận phong cách.</p>
+  <div class="grid">
+    <a class="card" href="04-orange-light.html" style="border-color:#e8661c">
+      <div class="prev"><iframe src="04-orange-light.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="info"><small style="color:#e8661c">04 · MỚI · THEO YÊU CẦU</small><h2>Orange Light</h2>
+        <p>Nền sáng, cam chủ đạo, không neon, không gradient. Góc vát lấy cảm hứng từ bộ giáp, bố cục chuyên nghiệp.</p>
+        <div class="tags"><span>Light</span><span>Orange</span><span>Professional</span></div></div>
+    </a>
+    <a class="card" href="01-neon-circuit.html">
+      <div class="prev"><iframe src="01-neon-circuit.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="info"><small>01 · HOÀNH TRÁNG</small><h2>Neon Circuit</h2>
+        <p>Nền mạch PCB chạy xung điện, chip ESP32 phát sáng, dashboard telemetry realtime, sơ đồ kiến trúc động, nút "Say hi" bật LED.</p>
+        <div class="tags"><span>Dark</span><span>Live data</span><span>Wow-factor</span></div></div>
+    </a>
+    <a class="card" href="02-serial-terminal.html">
+      <div class="prev"><iframe src="02-serial-terminal.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="info"><small>02 · CÁ TÍNH</small><h2>Serial Terminal</h2>
+        <p>Toàn bộ portfolio là một Serial Monitor: boot log ESP32, gõ lệnh <code>whoami</code>, <code>projects</code>, <code>infer</code>… Kèm oscilloscope và đồng hồ hệ thống.</p>
+        <div class="tags"><span>Retro CRT</span><span>Interactive</span><span>Dân kỹ thuật thích</span></div></div>
+    </a>
+    <a class="card" href="03-clean-minimal.html">
+      <div class="prev"><iframe src="03-clean-minimal.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="info"><small>03 · CHUYÊN NGHIỆP</small><h2>Clean Minimal</h2>
+        <p>Bố cục 2 cột, sidebar cố định, sơ đồ hệ thống có gói dữ liệu chạy, benchmark tối ưu model. Có chế độ sáng/tối.</p>
+        <div class="tags"><span>Light/Dark</span><span>Recruiter-friendly</span><span>Nhanh</span></div></div>
+    </a>
+  </div>
+</body>
+</html>

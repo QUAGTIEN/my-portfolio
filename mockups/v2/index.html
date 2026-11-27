@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup v2 · Editorial Orange — AIoT Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700;800&family=Funnel+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4efe8; --surface:#ffffff; --ink:#141414; --muted:#5f5a54; --line:#e3ddd3;
+    --accent:#b8470f; --hl:#ff7a1a; --hl-ink:#1a0d04; --tint:#ebe3d8; --screen:#141414; --screen-top:#ff7a1a; --screen-hi:#ff7a1a;
+    --display:"Funnel Display",ui-sans-serif,system-ui,sans-serif;
+    --sans:"Funnel Sans",ui-sans-serif,system-ui,sans-serif;
+    --mono:"JetBrains Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .4s}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 48px}
+
+  /* palette switcher (chỉ dùng để xem mẫu) */
+  .switcher{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;display:flex;gap:6px;background:#141414;padding:6px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .switcher button{display:flex;align-items:center;gap:8px;border:none;background:transparent;color:#bdbdbd;font:500 13px var(--sans);padding:8px 14px 8px 8px;border-radius:99px;cursor:pointer}
+  .switcher button i{width:18px;height:18px;border-radius:50%;display:block;border:2px solid #fff3}
+  .switcher button.on{background:#fff;color:#141414}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:30;padding:18px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+  header .wrap{display:flex;align-items:center;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px;font:600 19px var(--display);letter-spacing:-.3px}
+  .brand svg{width:34px;height:34px}
+  .pillnav{margin-left:auto;display:flex;gap:4px;background:var(--surface);padding:5px;border-radius:14px}
+  .pillnav a{font:500 15px var(--sans);padding:9px 18px;border-radius:10px;color:var(--muted)}
+  .pillnav a.on{background:var(--hl);color:var(--hl-ink)}
+  .pillnav a:hover:not(.on){color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--sans);padding:13px 22px;border-radius:12px;transition:transform .2s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-light{background:var(--surface);color:var(--ink)}
+  .btn-hl{background:var(--hl);color:var(--hl-ink)}
+
+  /* HERO */
+  .hero{padding:70px 0 50px}
+  .crumb{font-size:13px;color:var(--muted);margin-bottom:34px}
+  .crumb b{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+  .kicker{font:600 14px var(--sans);color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .live{width:8px;height:8px;border-radius:50%;background:var(--hl);box-shadow:0 0 0 4px color-mix(in srgb,var(--hl) 25%,transparent);animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--hl) 0%,transparent)}}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:end}
+  h1{font:600 clamp(52px,7vw,92px)/0.98 var(--display);letter-spacing:-.035em}
+  h1 em{font-style:normal;color:var(--accent)}
+  .mark{background:var(--hl);color:var(--hl-ink);padding:0 .14em;border-radius:.14em;display:inline-block;transform:rotate(-1.5deg)}
+  .hero-side p{font-size:19px;color:var(--muted);margin-bottom:24px}
+  .hero-side .row{display:flex;gap:10px;flex-wrap:wrap}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border-top:1px solid var(--line)}
+  .stats div{padding:24px 0 0}
+  .stats b{display:block;font:600 44px/1 var(--display);letter-spacing:-.03em}
+  .stats b sup{font-size:22px;color:var(--accent)}
+  .stats span{font-size:14px;color:var(--muted)}
+
+  /* SECTION HEAD */
+  section{padding:70px 0}
+  .sec-label{font:600 14px var(--sans);color:var(--accent);margin-bottom:10px}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:32px}
+  h2{font:600 clamp(36px,4.4vw,54px)/1.04 var(--display);letter-spacing:-.03em}
+  .sec-head p{color:var(--muted);font-size:14px}
+
+  /* FEATURED */
+  .feat{display:grid;grid-template-columns:1.15fr .85fr;background:var(--surface);border-radius:30px;overflow:hidden}
+  .feat-media{background:var(--tint);position:relative;min-height:520px;overflow:hidden}
+  .feat-media .scr{position:absolute;width:62%;top:22%;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.22)}
+  .feat-media .scr.a{left:-6%}
+  .feat-media .scr.b{left:46%;top:32%}
+  .device-chip{position:absolute;left:8%;bottom:8%;background:var(--surface);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 30px rgba(0,0,0,.12);font-size:13px}
+  .device-chip b{font:600 22px var(--display)}
+  .feat-info{padding:42px 40px;display:flex;flex-direction:column}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--hl);color:var(--hl-ink);font:500 13px var(--sans);padding:6px 14px;border-radius:9px;align-self:flex-start}
+  .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .feat-info h3{font:600 50px/1.02 var(--display);letter-spacing:-.03em;margin:22px 0 16px}
+  .feat-info p{color:var(--muted);font-size:17px}
+  .spec{margin:26px 0;border-top:1px solid var(--line)}
+  .spec div{display:grid;grid-template-columns:130px 1fr;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .spec dt{color:var(--accent);font-size:13px;font-weight:500;align-self:center}
+  .spec dd{font-weight:500}
+  .feat-info .row{display:flex;gap:10px;margin-top:auto}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:stretch}
+  .portrait{background:var(--tint);border-radius:26px;position:relative;overflow:hidden;min-height:420px;display:flex;align-items:flex-end;padding:22px}
+  .portrait svg.face{position:absolute;inset:0;width:100%;height:100%}
+  .portrait .tag{position:relative;background:var(--surface);border-radius:12px;padding:10px 14px;font-size:13px}
+  .portrait .tag b{display:block;font:600 16px var(--display)}
+  .about-text{background:var(--surface);border-radius:26px;padding:40px}
+  .about-text .lead{font:500 30px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:22px}
+  .about-text .lead em{font-style:normal;color:var(--accent)}
+  .about-text p{color:var(--muted);margin-bottom:14px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+  .facts div{background:var(--bg);border-radius:14px;padding:16px}
+  .facts small{color:var(--muted);font-size:12px}
+  .facts b{display:block;font:600 17px var(--display)}
+
+  /* SKILLS */
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .skill{background:var(--surface);border-radius:22px;padding:26px;transition:transform .25s}
+  .skill:hover{transform:translateY(-4px)}
+  .skill .ic{width:46px;height:46px;border-radius:12px;background:var(--bg);display:grid;place-items:center;margin-bottom:40px}
+  .skill .ic svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.8}
+  .skill:nth-child(2) .ic{background:var(--hl)}
+  .skill:nth-child(2) .ic svg{stroke:var(--hl-ink)}
+  .skill h4{font:600 24px var(--display);letter-spacing:-.02em;margin-bottom:6px}
+  .skill p{font-size:14px;color:var(--muted);margin-bottom:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{font-size:12px;font-weight:500;padding:5px 10px;border-radius:8px;background:var(--bg)}
+
+  /* PROJECT GRID */
+  .filters{display:flex;gap:8px;margin-bottom:24px}
+  .filters span{background:var(--surface);padding:9px 16px;border-radius:10px;font-size:14px;font-weight:500;color:var(--muted)}
+  .filters span.on{background:var(--ink);color:#fff}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--surface);border-radius:24px;padding:8px;transition:transform .25s}
+  .card:hover{transform:translateY(-5px)}
+  .card-top{display:flex;justify-content:space-between;gap:10px;padding:12px 12px 12px;font-size:12px;font-weight:500;letter-spacing:.3px}
+  .card-top span:first-child{color:var(--muted);text-transform:uppercase}
+  .card-top span:last-child{color:var(--accent)}
+  .card-media{background:var(--tint);border-radius:18px;height:220px;position:relative;overflow:hidden}
+  .card-media .scr{position:absolute;left:10%;top:16%;width:80%;border-radius:8px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.2)}
+  .card-body{padding:18px 14px 14px}
+  .card-body h4{font:600 24px var(--display);letter-spacing:-.02em}
+  .card-body p{color:var(--muted);font-size:14px;margin:6px 0 14px}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+  .card-foot b{font:600 15px var(--display)}
+  .arrow{width:36px;height:36px;border-radius:10px;background:var(--bg);display:grid;place-items:center;transition:background .2s}
+  .card:hover .arrow{background:var(--hl);color:var(--hl-ink)}
+
+  /* CONTACT */
+  .contact{background:var(--ink);color:#fff;border-radius:34px;padding:64px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;position:relative;overflow:hidden}
+  .contact h2{font-size:clamp(44px,5.4vw,72px);color:#fff}
+  .contact h2 em{font-style:normal;color:var(--hl)}
+  .contact p{color:#a8a8a8;margin:18px 0 28px;max-width:460px;font-size:17px}
+  .links{display:flex;flex-direction:column;gap:10px;align-self:end}
+  .links a{display:flex;justify-content:space-between;align-items:center;background:#ffffff10;border:1px solid #ffffff1a;border-radius:14px;padding:16px 20px;font-weight:500;transition:background .2s}
+  .links a:hover{background:var(--hl);color:var(--hl-ink);border-color:var(--hl)}
+  .links a small{color:#8a8a8a;font-family:var(--mono);font-size:12px}
+  .links a:hover small{color:inherit}
+  .ring{position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;border:60px solid color-mix(in srgb,var(--hl) 22%,transparent)}
+  footer{padding:30px 0 90px;font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between}
+
+  /* mini screen */
+  .ui{background:var(--screen);font-family:var(--sans);color:#e9e9e9}
+  .ui .top{height:7px;background:var(--screen-top)}
+  .ui .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font-size:8px;color:#9a9a9a}
+  .ui .bar i{width:60px;height:10px;border-radius:3px;background:#ffffff14;display:block}
+  .ui .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 10px}
+  .ui .kp div{background:#ffffff0d;border-radius:5px;padding:6px}
+  .ui .kp small{font-size:6px;color:#8d8d8d;display:block}
+  .ui .kp b{font-size:11px;font-weight:600}
+  .ui svg{display:block;width:100%;height:60px;padding:6px 10px 0}
+  .ui .rows{padding:4px 10px 10px}
+  .ui .rows div{display:flex;justify-content:space-between;font-size:6.5px;color:#9a9a9a;padding:4px 0;border-top:1px solid #ffffff10}
+  .ui .rows em{font-style:normal;color:var(--screen-hi);background:color-mix(in srgb,var(--screen-hi) 16%,transparent);padding:0 5px;border-radius:3px}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:980px){.hero-grid,.feat,.about,.contact{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}.pillnav{display:none}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M10 8v10a6 6 0 0 0 6 6h14" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M10 32V24" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="8" r="4.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><circle cx="10" cy="32" r="4.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><circle cx="31" cy="24" r="5.5" fill="var(--hl)"/></svg>
+      Quang Tiến
+    </a>
+    <nav class="pillnav"><a href="#about" class="on">About</a><a href="#skills">Kỹ năng</a><a href="#projects">Dự án</a><a href="#contact">Thông tin</a></nav>
+    <a class="btn btn-dark" href="#contact">Liên hệ</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="crumb"><b>Trang chủ</b> &nbsp;/&nbsp; Portfolio</div>
+    <div class="kicker"><span class="live"></span>AIoT Engineer · TP.HCM · Sẵn sàng nhận việc</div>
+    <div class="hero-grid">
+      <h1>Thiết bị tôi thiết kế, lập trình và <em>đưa vào</em> <span class="mark">vận hành</span></h1>
+      <div class="hero-side">
+        <p>Tôi xây hệ thống nhúng có trí tuệ nhân tạo: chọn cảm biến, viết firmware, nén model xuống vi điều khiển và nối tất cả lên cloud.</p>
+        <div class="row"><a class="btn btn-dark" href="#projects">Xem dự án →</a><a class="btn btn-light" href="#">Tải CV</a></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>12<sup>+</sup></b><span>thiết bị đã build</span></div>
+      <div><b>200<sup>+</sup></b><span>node đang vận hành</span></div>
+      <div><b>18<sup>KB</sup></b><span>model nhỏ nhất</span></div>
+      <div><b>12<sup>ms</sup></b><span>suy luận trên MCU</span></div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section style="padding-top:20px">
+    <div class="sec-label">Đang xây dựng</div>
+    <article class="feat reveal">
+      <div class="feat-media">
+        <div class="scr a" data-ui="dash"></div>
+        <div class="scr b" data-ui="alert"></div>
+        <div class="device-chip"><span class="live"></span><div><small style="color:var(--muted)">Node-07 · phòng khách</small><br><b>12 ms</b> <span style="color:var(--muted)">inference</span></div></div>
+      </div>
+      <div class="feat-info">
+        <span class="pill">Đang thử nghiệm · có demo · có admin</span>
+        <h3>Fall Detection Wearable</h3>
+        <p>Vòng đeo tay phát hiện té ngã cho người cao tuổi. Model 1D-CNN chạy ngay trên ESP32-S3, gửi cảnh báo qua BLE và MQTT tới app người thân.</p>
+        <dl class="spec">
+          <div><dt>Loại</dt><dd>Thiết bị đeo · TinyML</dd></div>
+          <div><dt>Vai trò</dt><dd>Phần cứng, firmware, model</dd></div>
+          <div><dt>Phần cứng</dt><dd>ESP32-S3 · IMU 6 trục · pin 300 mAh</dd></div>
+          <div><dt>Thời gian</dt><dd>Tháng 9 — 11/2026</dd></div>
+        </dl>
+        <div class="row"><a class="btn btn-dark" href="#">Đọc case study →</a><a class="btn btn-light" style="background:var(--bg)" href="#">GitHub</a></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head reveal"><div><div class="sec-label">01 · About me</div><h2>Người đứng giữa<br>phần cứng và AI</h2></div><p>Sinh viên năm cuối ngành Kỹ thuật</p></div>
+    <div class="about reveal">
+      <div class="portrait">
+        <svg class="face" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice">
+          <circle cx="200" cy="170" r="70" fill="var(--surface)"/>
+          <path d="M70 420c0-80 60-140 130-140s130 60 130 140z" fill="var(--surface)"/>
+          <circle cx="320" cy="80" r="26" fill="var(--hl)"/>
+          <path d="M40 60h60v40" stroke="var(--accent)" stroke-width="3" fill="none"/><circle cx="100" cy="100" r="6" fill="var(--accent)"/>
+        </svg>
+        <div class="tag"><b>Ảnh của bạn</b>đặt ở đây</div>
+      </div>
+      <div class="about-text">
+        <p class="lead">Tôi thích đưa model deep learning xuống những con chip chỉ có <em>vài trăm KB RAM</em>, để thiết bị tự ra quyết định mà không cần internet.</p>
+        <p>Bắt đầu từ việc nháy một con LED với Arduino năm 2023, giờ tôi làm cả chuỗi: thiết kế mạch, viết firmware, huấn luyện và lượng tử hoá model, dựng hạ tầng MQTT cho hàng trăm node.</p>
+        <p>Hiện tại tôi tập trung vào TinyML trên ESP32-S3 và computer vision trên Jetson.</p>
+        <div class="facts"><div><small>Học vấn</small><b>Đại học XYZ</b></div><div><small>Chuyên ngành</small><b>Kỹ thuật máy tính</b></div><div><small>Ngôn ngữ</small><b>Việt · Anh</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head reveal"><div><div class="sec-label">02 · Kỹ năng</div><h2>Từ con chip đến đám mây</h2></div><p>4 lớp của một hệ thống AIoT</p></div>
+    <div class="skills reveal">
+      <div class="skill"><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><h4>Embedded</h4><p>Firmware thời gian thực, tiết kiệm năng lượng, OTA.</p><div class="chips"><span>C/C++</span><span>FreeRTOS</span><span>ESP-IDF</span><span>STM32</span></div></div>
+      <div class="skill"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0-3 6 4 4 0 0 0 4 6h1V3zM12 3a4 4 0 0 1 4 4v1a4 4 0 0 1 3 6 4 4 0 0 1-4 6h-1"/></svg></div><h4>Edge AI</h4><p>Huấn luyện, lượng tử hoá và triển khai model nhỏ gọn.</p><div class="chips"><span>PyTorch</span><span>TFLite Micro</span><span>TensorRT</span><span>YOLO</span></div></div>
+      <div class="skill"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2"/><path d="M2 8.5a15 15 0 0 1 20 0"/></svg></div><h4>Kết nối</h4><p>Giao thức không dây và truyền thông thiết bị.</p><div class="chips"><span>MQTT</span><span>LoRa</span><span>BLE</span><span>Modbus</span></div></div>
+      <div class="skill"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></svg></div><h4>Cloud &amp; Web</h4><p>Thu thập, lưu trữ và trực quan hoá dữ liệu.</p><div class="chips"><span>Supabase</span><span>Docker</span><span>Grafana</span><span>Next.js</span></div></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head reveal"><div><div class="sec-label">03 · Tất cả dự án</div><h2>Mọi thứ khác, mới nhất trước</h2></div><p>Đang hiển thị 3 trên 8</p></div>
+    <div class="filters reveal"><span class="on">Tất cả</span><span>TinyML</span><span>Computer Vision</span><span>IoT Network</span></div>
+    <div class="grid3">
+      <article class="card reveal"><div class="card-top"><span>Agritech · LoRa</span><span>Đang chạy</span></div><div class="card-media"><div class="scr" data-ui="farm"></div></div>
+        <div class="card-body"><h4>Smart Farm Monitor</h4><p>Mạng cảm biến LoRa cho nhà kính, dự đoán thời điểm tưới bằng LSTM.</p><div class="card-foot"><span><b>94%</b> accuracy</span><span class="arrow">↗</span></div></div></article>
+      <article class="card reveal"><div class="card-top"><span>Vision · Jetson</span><span>Thử nghiệm</span></div><div class="card-media"><div class="scr" data-ui="vision"></div></div>
+        <div class="card-body"><h4>Vision QC Line</h4><p>Phát hiện lỗi sản phẩm trên băng chuyền với YOLOv8 + TensorRT.</p><div class="card-foot"><span><b>31 FPS</b> realtime</span><span class="arrow">↗</span></div></div></article>
+      <article class="card reveal"><div class="card-top"><span>Smart home · KWS</span><span>Hoàn thành</span></div><div class="card-media"><div class="scr" data-ui="voice"></div></div>
+        <div class="card-body"><h4>Offline Voice Control</h4><p>Nhận diện 8 từ khoá tiếng Việt offline, đồng bộ với Home Assistant.</p><div class="card-foot"><span><b>&lt;150 ms</b> phản hồi</span><span class="arrow">↗</span></div></div></article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact reveal">
+      <span class="ring"></span>
+      <div>
+        <div class="sec-label" style="color:var(--hl)">04 · Thông tin</div>
+        <h2>Cùng xây một thiết bị <em>thông minh hơn.</em></h2>
+        <p>Tôi đang tìm cơ hội thực tập và fresher về Embedded AI / IoT. Nhắn tôi qua bất kỳ kênh nào bên cạnh.</p>
+        <a class="btn btn-hl" href="#">Gửi email →</a>
+      </div>
+      <div class="links">
+        <a href="#">GitHub <small>github.com/username ↗</small></a>
+        <a href="#">LinkedIn <small>in/username ↗</small></a>
+        <a href="#">Facebook <small>fb.com/username ↗</small></a>
+        <a href="#">Email <small>you@example.com ↗</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Quang Tiến</span><span>Next.js · Supabase · Vercel</span></div></footer>
+
+<div class="switcher" id="switcher"></div>
+
+<script>
+const PALETTES={
+  ember:{name:'Ember',bg:'#f4efe8',surface:'#ffffff',ink:'#141414',muted:'#5f5a54',line:'#e3ddd3',accent:'#b8470f',hl:'#ff7a1a',hlInk:'#1a0d04',tint:'#ebe3d8',screen:'#141414',top:'#ff7a1a',hi:'#ff7a1a'},
+  tangerine:{name:'Tangerine',bg:'#fff4e8',surface:'#ffffff',ink:'#1b1410',muted:'#6b5d52',line:'#f0e0cf',accent:'#e8590c',hl:'#ffc89a',hlInk:'#7a2e05',tint:'#ffe7d1',screen:'#1b1410',top:'#ff8a3d',hi:'#ffb37a'},
+  rust:{name:'Rust & Sand',bg:'#ece5d8',surface:'#f8f5ef',ink:'#1c1917',muted:'#625a50',line:'#ddd3c3',accent:'#9a3412',hl:'#f97316',hlInk:'#ffffff',tint:'#e2d8c6',screen:'#22201c',top:'#c2410c',hi:'#fb923c'},
+  safety:{name:'Safety Orange',bg:'#ededeb',surface:'#ffffff',ink:'#0a0a0a',muted:'#5c5c5c',line:'#dadad6',accent:'#ff5f00',hl:'#ff5f00',hlInk:'#ffffff',tint:'#e2e2df',screen:'#0f0f0f',top:'#ff5f00',hi:'#ff7a2e'},
+  armor:{name:'Armor',bg:'#f2f1ee',surface:'#ffffff',ink:'#1e1e22',muted:'#64646c',line:'#dfdfe3',accent:'#d9601a',hl:'#e8701e',hlInk:'#ffffff',tint:'#dfe2e7',screen:'#1e1e22',top:'#e8701e',hi:'#7fb6ec'}
+};
+function apply(k){const p=PALETTES[k],r=document.documentElement.style;
+  r.setProperty('--bg',p.bg);r.setProperty('--surface',p.surface);r.setProperty('--ink',p.ink);r.setProperty('--muted',p.muted);r.setProperty('--line',p.line);
+  r.setProperty('--accent',p.accent);r.setProperty('--hl',p.hl);r.setProperty('--hl-ink',p.hlInk);r.setProperty('--tint',p.tint);
+  r.setProperty('--screen',p.screen);r.setProperty('--screen-top',p.top);r.setProperty('--screen-hi',p.hi);
+  document.querySelectorAll('#switcher button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  try{history.replaceState(null,'','?p='+k)}catch(e){}}
+const sw=document.getElementById('switcher');
+Object.entries(PALETTES).forEach(([k,p],i)=>{const b=document.createElement('button');b.dataset.k=k;
+  b.innerHTML=`<i style="background:linear-gradient(90deg,${p.hl} 50%,${p.bg} 50%)"></i>${i+1}. ${p.name}`;b.onclick=()=>apply(k);sw.appendChild(b)});
+const Q=new URLSearchParams(location.search);
+apply(Q.get('p')||'ember');
+if(Q.has('shot')){sw.style.display='none';document.querySelector('header').style.position='relative';
+  document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))}
+
+/* mini UI screens */
+function spark(n,seed){let v=50,s='';for(let i=0;i<n;i++){v+=Math.sin(i*.7+seed)*8+(Math.cos(i*1.3+seed*2)*5);s+=`${i?'L':'M'}${(i/(n-1)*200).toFixed(1)} ${(60-v*.6).toFixed(1)}`}return s}
+const UIS={
+  dash:{t:'Fall Monitor · Dashboard',k:[['Thiết bị','24'],['Cảnh báo hôm nay','3'],['Pin TB','82%']],r:[['Bà Lan · P.302','Té ngã'],['Ông Hùng · P.105','Bình thường'],['Bà Mai · P.210','Bình thường']]},
+  alert:{t:'Cảnh báo · Node-07',k:[['Độ tin cậy','0.89'],['Suy luận','12ms'],['RSSI','-61']],r:[['22:41:08','FALL'],['22:40:51','walking'],['22:40:33','sitting']]},
+  farm:{t:'Greenhouse A',k:[['Độ ẩm đất','41%'],['Nhiệt độ','29°C'],['Node','16']],r:[['Van 1','Đang tưới'],['Van 2','Chờ']]},
+  vision:{t:'QC Line 2',k:[['FPS','31'],['Lỗi/giờ','7'],['mAP','0.89']],r:[['SP-1042','Trầy xước'],['SP-1043','OK']]},
+  voice:{t:'Voice Hub',k:[['Từ khoá','8'],['Phản hồi','142ms'],['Cloud','0']],r:[['"Bật đèn"','0.97'],['"Tắt quạt"','0.94']]}
+};
+document.querySelectorAll('[data-ui]').forEach((el,idx)=>{const u=UIS[el.dataset.ui];
+  el.innerHTML=`<div class="ui"><div class="top"></div><div class="bar"><span>${u.t}</span><i></i></div>
+  <div class="kp">${u.k.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
+  <svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="${spark(24,idx)}" stroke="var(--screen-hi)" stroke-width="1.6" fill="none"/></svg>
+  <div class="rows">${u.r.map(([a,b],i)=>`<div><span>${a}</span>${i===0?`<em>${b}</em>`:`<span>${b}</span>`}</div>`).join('')}</div></div>`});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

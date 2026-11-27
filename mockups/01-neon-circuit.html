@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup 01 · Neon Circuit — AIoT Engineer</title>
+<style>
+  :root{
+    --bg:#05080d; --bg2:#0a1018; --panel:#0d1520; --line:#16324a;
+    --cyan:#22e4ff; --green:#39ff9f; --amber:#ffb020; --red:#ff4d6d;
+    --text:#d8e6f2; --muted:#7c93a8;
+    --mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;
+    --sans:"Inter","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:var(--mono)}
+  #pcb{position:fixed;inset:0;z-index:0;opacity:.55}
+  main,nav,footer{position:relative;z-index:1}
+
+  nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+      padding:18px 6vw;background:linear-gradient(var(--bg),transparent);backdrop-filter:blur(6px);z-index:10}
+  .logo{font-family:var(--mono);font-weight:700;color:var(--cyan);letter-spacing:1px}
+  .logo span{color:var(--green)}
+  nav ul{display:flex;gap:28px;list-style:none;font-family:var(--mono);font-size:13px}
+  nav ul a{color:var(--muted);transition:.2s}
+  nav ul a:hover{color:var(--cyan)}
+  nav ul a b{color:var(--cyan);font-weight:400}
+
+  section{padding:120px 6vw;max-width:1280px;margin:0 auto}
+  .tag{font-family:var(--mono);font-size:13px;color:var(--cyan);margin-bottom:14px;display:block}
+  h2{font-size:clamp(28px,4vw,44px);margin-bottom:40px;font-weight:700}
+
+  /* HERO */
+  .hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:140px}
+  .status-pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;
+      border:1px solid var(--line);padding:6px 14px;border-radius:99px;color:var(--green);background:#0b1a14aa;margin-bottom:28px}
+  .led{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .hero h1{font-size:clamp(40px,6.5vw,84px);line-height:1.02;font-weight:800;letter-spacing:-2px}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:18px;max-width:520px;margin:24px 0 36px}
+  .typed{font-family:var(--mono);color:var(--cyan)}
+  .typed::after{content:"▋";animation:blink 1s infinite;margin-left:2px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:14px;padding:14px 24px;border-radius:8px;border:1px solid var(--cyan);color:var(--cyan);transition:.25s;cursor:pointer;background:none}
+  .btn:hover{background:var(--cyan);color:var(--bg);box-shadow:0 0 30px #22e4ff66}
+  .btn.solid{background:var(--cyan);color:var(--bg)}
+  .btn.solid:hover{box-shadow:0 0 40px #22e4ffaa}
+
+  .chip-wrap{position:relative;aspect-ratio:1;max-width:460px;justify-self:center;width:100%}
+  .chip-wrap svg{width:100%;height:100%;filter:drop-shadow(0 0 30px #22e4ff33)}
+  .chip-label{position:absolute;font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--panel);
+      border:1px solid var(--line);padding:4px 10px;border-radius:6px;white-space:nowrap;animation:float 4s ease-in-out infinite}
+  .chip-label b{color:var(--green);font-weight:400}
+  @keyframes float{50%{transform:translateY(-8px)}}
+
+  /* TELEMETRY */
+  .tele-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:18px}
+  .card{background:linear-gradient(180deg,#0e1824ee,#0a111bee);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),#22e4ff14,transparent 50%);pointer-events:none}
+  .stat .k{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+  .stat .v{font-family:var(--mono);font-size:38px;font-weight:700;margin-top:8px}
+  .stat .v small{font-size:16px;color:var(--muted);margin-left:4px}
+  .stat .spark{height:36px;margin-top:6px;width:100%}
+  .chart-card{display:grid;grid-template-columns:1fr 320px;gap:18px}
+  #chart{width:100%;height:280px;display:block}
+  .serial{font-family:var(--mono);font-size:12px;color:var(--muted);height:280px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+  .serial div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .serial .t{color:#3e5a72}
+  .serial .ok{color:var(--green)}
+  .serial .warn{color:var(--amber)}
+  .note{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:14px}
+  .note b{color:var(--amber);font-weight:400}
+
+  /* ARCH */
+  .arch svg{width:100%;height:auto}
+  .flow{stroke-dasharray:6 8;animation:dash 1s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-28}}
+
+  /* PROJECTS */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .proj{transition:.3s;cursor:pointer}
+  .proj:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 20px 60px #22e4ff1a}
+  .proj-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .proj-top .st{display:flex;align-items:center;gap:8px}
+  .proj-img{height:170px;border-radius:10px;margin:16px 0;border:1px solid var(--line);position:relative;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .proj h3{font-size:22px;margin-bottom:8px}
+  .proj p{color:var(--muted);font-size:15px}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+  .metrics div{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+  .metrics b{display:block;font-family:var(--mono);color:var(--cyan);font-size:20px}
+  .metrics span{font-size:11px;color:var(--muted);font-family:var(--mono)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:99px;background:#22e4ff12;color:var(--cyan);border:1px solid #22e4ff33}
+
+  /* CHANGELOG */
+  .log{border-left:1px dashed var(--line);margin-left:10px}
+  .log-item{position:relative;padding:0 0 42px 36px}
+  .log-item::before{content:"";position:absolute;left:-7px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 12px var(--cyan)}
+  .log-item .ver{font-family:var(--mono);color:var(--cyan);font-size:14px}
+  .log-item .ver em{color:var(--muted);font-style:normal;margin-left:10px}
+  .log-item h4{font-size:19px;margin:4px 0}
+  .log-item ul{list-style:none;color:var(--muted);font-size:15px}
+  .log-item li::before{content:"+ ";color:var(--green);font-family:var(--mono)}
+
+  /* CONTACT */
+  .contact{text-align:center}
+  .board{display:inline-flex;align-items:center;gap:30px;padding:30px 40px;margin:30px 0}
+  .big-led{width:70px;height:70px;border-radius:50%;background:#1a2a20;border:3px solid #243;transition:.3s}
+  .big-led.on{background:var(--green);box-shadow:0 0 50px var(--green),0 0 100px var(--green)}
+  .oled{font-family:var(--mono);background:#000;border:2px solid #1d2b38;border-radius:6px;padding:14px 18px;min-width:260px;text-align:left;color:#7fe7ff;font-size:13px;min-height:72px}
+  footer{text-align:center;padding:40px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero,.chart-card{grid-template-columns:1fr}
+    .tele-grid{grid-template-columns:repeat(2,1fr)}
+    .proj-grid{grid-template-columns:1fr}
+    nav ul{display:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="pcb"></canvas>
+
+<nav>
+  <a class="logo" href="#">&lt;QuangTien<span>/</span>&gt;</a>
+  <ul>
+    <li><a href="#telemetry"><b>01.</b> Live</a></li>
+    <li><a href="#arch"><b>02.</b> Kiến trúc</a></li>
+    <li><a href="#projects"><b>03.</b> Dự án</a></li>
+    <li><a href="#log"><b>04.</b> Changelog</a></li>
+    <li><a href="#contact"><b>05.</b> Liên hệ</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="status-pill"><span class="led"></span> DEVICE ONLINE · uptime <span id="uptime">00:00:00</span></div>
+      <h1>Xin chào, tôi là<br><span class="grad">Quang Tiến</span></h1>
+      <p>AIoT Engineer — tôi đưa <span class="typed" id="typed"></span></p>
+      <div class="btns">
+        <a class="btn solid" href="#projects">Xem dự án →</a>
+        <a class="btn" href="#telemetry">● Dữ liệu trực tiếp</a>
+      </div>
+    </div>
+    <div class="chip-wrap">
+      <svg viewBox="0 0 400 400" id="chip">
+        <defs>
+          <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#132232"/><stop offset="1" stop-color="#0a121c"/>
+          </linearGradient>
+        </defs>
+        <g id="pins"></g>
+        <rect x="110" y="110" width="180" height="180" rx="14" fill="url(#cg)" stroke="#22e4ff" stroke-width="1.5"/>
+        <rect x="130" y="130" width="140" height="140" rx="8" fill="none" stroke="#16324a"/>
+        <text x="200" y="192" text-anchor="middle" fill="#22e4ff" font-family="Consolas,monospace" font-size="20" font-weight="700">ESP32-S3</text>
+        <text x="200" y="216" text-anchor="middle" fill="#7c93a8" font-family="Consolas,monospace" font-size="11">AI · EDGE · CORE</text>
+        <circle cx="140" cy="140" r="4" fill="#39ff9f"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle>
+      </svg>
+      <div class="chip-label" style="top:4%;left:-4%">MCU → <b>Embedded C/C++</b></div>
+      <div class="chip-label" style="top:18%;right:-6%;animation-delay:.6s">NPU → <b>TinyML</b></div>
+      <div class="chip-label" style="bottom:16%;left:-8%;animation-delay:1.2s">RF → <b>MQTT · LoRa · BLE</b></div>
+      <div class="chip-label" style="bottom:2%;right:0;animation-delay:1.8s">Cloud → <b>AWS IoT · Docker</b></div>
+    </div>
+  </section>
+
+  <!-- TELEMETRY -->
+  <section id="telemetry" class="reveal">
+    <span class="tag">01. // live_telemetry</span>
+    <h2>Dữ liệu đang chạy từ bàn làm việc của tôi</h2>
+    <div class="tele-grid">
+      <div class="card stat"><div class="k">TEMP <span>DHT22</span></div><div class="v" id="vT">28.4<small>°C</small></div><canvas class="spark" id="sT"></canvas></div>
+      <div class="card stat"><div class="k">HUMIDITY <span>DHT22</span></div><div class="v" id="vH">71<small>%</small></div><canvas class="spark" id="sH"></canvas></div>
+      <div class="card stat"><div class="k">LIGHT <span>BH1750</span></div><div class="v" id="vL">412<small>lx</small></div><canvas class="spark" id="sL"></canvas></div>
+      <div class="card stat"><div class="k">LATENCY <span>MQTT/WS</span></div><div class="v" id="vMs">42<small>ms</small></div><canvas class="spark" id="sM"></canvas></div>
+    </div>
+    <div class="card chart-card">
+      <canvas id="chart"></canvas>
+      <div class="serial" id="serial"></div>
+    </div>
+    <p class="note"><b>[mockup]</b> Dữ liệu đang được giả lập. Bản thật sẽ nhận từ ESP32 qua MQTT over WebSocket (HiveMQ/EMQX).</p>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section id="arch" class="arch reveal">
+    <span class="tag">02. // system_architecture</span>
+    <h2>Từ cảm biến đến quyết định</h2>
+    <div class="card">
+      <svg viewBox="0 0 1100 260" font-family="Consolas,monospace">
+        <g fill="none" stroke-width="2">
+          <path class="flow" d="M200 130 H330" stroke="#22e4ff"/>
+          <path class="flow" d="M490 130 H620" stroke="#39ff9f"/>
+          <path class="flow" d="M780 130 H910" stroke="#ffb020"/>
+        </g>
+        <g font-size="13" text-anchor="middle">
+          <g><rect x="40" y="70" width="160" height="120" rx="12" fill="#0d1520" stroke="#22e4ff"/>
+            <text x="120" y="118" fill="#22e4ff" font-size="16" font-weight="700">SENSORS</text>
+            <text x="120" y="142" fill="#7c93a8">IMU · Mic · Camera</text><text x="120" y="160" fill="#7c93a8">Temp · Gas</text></g>
+          <g><rect x="330" y="70" width="160" height="120" rx="12" fill="#0d1520" stroke="#39ff9f"/>
+            <text x="410" y="118" fill="#39ff9f" font-size="16" font-weight="700">EDGE AI</text>
+            <text x="410" y="142" fill="#7c93a8">TFLite Micro</text><text x="410" y="160" fill="#7c93a8">Jetson · ESP32-S3</text></g>
+          <g><rect x="620" y="70" width="160" height="120" rx="12" fill="#0d1520" stroke="#ffb020"/>
+            <text x="700" y="118" fill="#ffb020" font-size="16" font-weight="700">CLOUD</text>
+            <text x="700" y="142" fill="#7c93a8">MQTT Broker</text><text x="700" y="160" fill="#7c93a8">InfluxDB · Docker</text></g>
+          <g><rect x="910" y="70" width="160" height="120" rx="12" fill="#0d1520" stroke="#ff4d6d"/>
+            <text x="990" y="118" fill="#ff4d6d" font-size="16" font-weight="700">APP</text>
+            <text x="990" y="142" fill="#7c93a8">Dashboard</text><text x="990" y="160" fill="#7c93a8">Alert · Mobile</text></g>
+          <text x="265" y="115" fill="#7c93a8" font-size="11">I2C/SPI</text>
+          <text x="555" y="115" fill="#7c93a8" font-size="11">MQTT/TLS</text>
+          <text x="845" y="115" fill="#7c93a8" font-size="11">REST/WS</text>
+          <text x="265" y="160" fill="#22e4ff" font-size="11">~1kHz</text>
+          <text x="555" y="160" fill="#39ff9f" font-size="11">−92% data</text>
+          <text x="845" y="160" fill="#ffb020" font-size="11">&lt;200ms</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <span class="tag">03. // deployed_devices</span>
+    <h2>Dự án nổi bật</h2>
+    <div class="proj-grid">
+      <article class="card proj">
+        <div class="proj-top"><span>DEV-001</span><span class="st"><span class="led"></span>DEPLOYED</span></div>
+        <div class="proj-img" style="background:radial-gradient(circle at 30% 30%,#22e4ff33,transparent 60%),#0a121c">[ ảnh / video demo ]</div>
+        <h3>Smart Farm Monitor</h3>
+        <p>Hệ thống giám sát nhà kính dùng LoRa, dự đoán thời điểm tưới bằng model LSTM chạy trên gateway.</p>
+        <div class="metrics"><div><b>94%</b><span>accuracy</span></div><div><b>6 th</b><span>pin node</span></div><div><b>2 km</b><span>range</span></div></div>
+        <div class="tags"><span>ESP32</span><span>LoRa</span><span>LSTM</span><span>Node-RED</span></div>
+      </article>
+      <article class="card proj">
+        <div class="proj-top"><span>DEV-002</span><span class="st"><span class="led"></span>DEPLOYED</span></div>
+        <div class="proj-img" style="background:radial-gradient(circle at 70% 40%,#39ff9f33,transparent 60%),#0a121c">[ ảnh / video demo ]</div>
+        <h3>Fall Detection Wearable</h3>
+        <p>Thiết bị đeo phát hiện té ngã cho người cao tuổi, model 1D-CNN chạy trực tiếp trên MCU.</p>
+        <div class="metrics"><div><b>18 KB</b><span>model</span></div><div><b>12 ms</b><span>inference</span></div><div><b>97%</b><span>recall</span></div></div>
+        <div class="tags"><span>TinyML</span><span>IMU</span><span>Edge Impulse</span><span>BLE</span></div>
+      </article>
+      <article class="card proj">
+        <div class="proj-top"><span>DEV-003</span><span class="st"><span class="led" style="background:var(--amber);box-shadow:0 0 10px var(--amber)"></span>TESTING</span></div>
+        <div class="proj-img" style="background:radial-gradient(circle at 50% 60%,#ffb02033,transparent 60%),#0a121c">[ ảnh / video demo ]</div>
+        <h3>Vision QC trên Jetson Nano</h3>
+        <p>Kiểm tra lỗi sản phẩm trên băng chuyền bằng YOLOv8 đã lượng tử hoá INT8 với TensorRT.</p>
+        <div class="metrics"><div><b>31 FPS</b><span>realtime</span></div><div><b>0.89</b><span>mAP50</span></div><div><b>10 W</b><span>power</span></div></div>
+        <div class="tags"><span>Jetson</span><span>YOLOv8</span><span>TensorRT</span><span>OpenCV</span></div>
+      </article>
+      <article class="card proj">
+        <div class="proj-top"><span>DEV-004</span><span class="st"><span class="led"></span>DEPLOYED</span></div>
+        <div class="proj-img" style="background:radial-gradient(circle at 40% 50%,#ff4d6d33,transparent 60%),#0a121c">[ ảnh / video demo ]</div>
+        <h3>Voice Control Smart Home</h3>
+        <p>Nhận diện từ khoá tiếng Việt offline để điều khiển thiết bị, đồng bộ trạng thái qua MQTT.</p>
+        <div class="metrics"><div><b>8</b><span>keywords</span></div><div><b>&lt;150ms</b><span>response</span></div><div><b>0</b><span>cloud call</span></div></div>
+        <div class="tags"><span>KWS</span><span>ESP32-S3</span><span>MQTT</span><span>Home Assistant</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CHANGELOG -->
+  <section id="log" class="reveal">
+    <span class="tag">04. // CHANGELOG.md</span>
+    <h2>Lịch sử phiên bản</h2>
+    <div class="log">
+      <div class="log-item"><div class="ver">v3.0.0 <em>2026 — nay</em></div><h4>AIoT Engineer Intern · Công ty ABC</h4>
+        <ul><li>Triển khai pipeline OTA cho 200+ thiết bị</li><li>Giảm 40% điện năng tiêu thụ của node cảm biến</li></ul></div>
+      <div class="log-item"><div class="ver">v2.1.0 <em>2025</em></div><h4>Đồ án AIoT · Đại học XYZ</h4>
+        <ul><li>Smart Farm Monitor — giải Nhất hội nghị khoa học sinh viên</li></ul></div>
+      <div class="log-item"><div class="ver">v1.0.0 <em>2023</em></div><h4>Hello, World!</h4>
+        <ul><li>Nháy LED đầu tiên với Arduino Uno</li><li>Bắt đầu hành trình Embedded + AI</li></ul></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact reveal">
+    <span class="tag">05. // send_signal</span>
+    <h2>Gửi tín hiệu cho tôi</h2>
+    <p style="color:var(--muted)">Bấm nút: đèn LED và màn hình OLED trên bàn tôi sẽ sáng lên (bản thật).</p>
+    <div class="card board">
+      <div class="big-led" id="bigLed"></div>
+      <div class="oled" id="oled">&gt; waiting for signal_</div>
+    </div><br>
+    <button class="btn solid" id="ping">⚡ Say hi</button>
+    <a class="btn" href="mailto:you@example.com" style="margin-left:10px">✉ Email</a>
+  </section>
+</main>
+<footer>// designed &amp; built by Quang Tiến · powered by ESP32 + coffee ☕</footer>
+
+<script>
+/* ---------- PCB background ---------- */
+const cv=document.getElementById('pcb'),cx=cv.getContext('2d');let W,H,traces=[],pulses=[];
+function buildPCB(){
+  W=cv.width=innerWidth;H=cv.height=innerHeight;traces=[];pulses=[];
+  const G=40;
+  for(let i=0;i<45;i++){
+    let x=Math.round(Math.random()*W/G)*G,y=Math.round(Math.random()*H/G)*G,pts=[[x,y]];
+    for(let s=0;s<6;s++){const d=Math.floor(Math.random()*4);const L=G*(1+Math.floor(Math.random()*4));
+      if(d===0)x+=L;else if(d===1)x-=L;else if(d===2)y+=L;else y-=L;
+      if(Math.random()<.5){x+=G*(Math.random()<.5?1:-1);y+=G*(Math.random()<.5?1:-1)}pts.push([x,y])}
+    traces.push(pts);
+  }
+  for(let i=0;i<18;i++)pulses.push({t:Math.floor(Math.random()*traces.length),p:Math.random(),v:.002+Math.random()*.004});
+}
+function lenOf(pts){let l=0;for(let i=1;i<pts.length;i++)l+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return l}
+function pointAt(pts,f){let tot=lenOf(pts)*f;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  if(tot<=l){const k=l?tot/l:0;return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}tot-=l}return pts[pts.length-1]}
+function drawPCB(){
+  cx.clearRect(0,0,W,H);cx.lineWidth=1.2;cx.strokeStyle='#0f2a3d';
+  traces.forEach(p=>{cx.beginPath();cx.moveTo(...p[0]);p.slice(1).forEach(q=>cx.lineTo(...q));cx.stroke();
+    cx.fillStyle='#123248';[p[0],p[p.length-1]].forEach(q=>{cx.beginPath();cx.arc(q[0],q[1],3.5,0,7);cx.fill()})});
+  pulses.forEach(u=>{u.p+=u.v;if(u.p>1){u.p=0;u.t=Math.floor(Math.random()*traces.length)}
+    const [x,y]=pointAt(traces[u.t],u.p);const g=cx.createRadialGradient(x,y,0,x,y,14);
+    g.addColorStop(0,'#22e4ffcc');g.addColorStop(1,'#22e4ff00');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,14,0,7);cx.fill()});
+  requestAnimationFrame(drawPCB);
+}
+addEventListener('resize',buildPCB);buildPCB();drawPCB();
+
+/* ---------- chip pins ---------- */
+const pins=document.getElementById('pins');let ph='';
+for(let i=0;i<8;i++){const o=125+i*21;
+  ph+=`<rect x="${o}" y="70" width="8" height="40" fill="#16324a"/><rect x="${o}" y="290" width="8" height="40" fill="#16324a"/>`;
+  ph+=`<rect x="70" y="${o}" width="40" height="8" fill="#16324a"/><rect x="290" y="${o}" width="40" height="8" fill="#16324a"/>`;}
+pins.innerHTML=ph;
+setInterval(()=>{pins.querySelectorAll('rect').forEach(r=>r.setAttribute('fill',Math.random()<.15?'#22e4ff':'#16324a'))},300);
+
+/* ---------- typing ---------- */
+const words=['AI xuống tận vi điều khiển.','dữ liệu cảm biến lên cloud.','ý tưởng thành thiết bị thật.'];
+let wi=0,ci=0,del=false;const ty=document.getElementById('typed');
+(function type(){const w=words[wi];ty.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length)ci++;else if(del&&ci>0)ci--;else if(!del){del=true;return setTimeout(type,1600)}else{del=false;wi=(wi+1)%words.length}
+  setTimeout(type,del?30:60)})();
+
+/* ---------- uptime ---------- */
+const t0=Date.now()-1000*60*60*73;
+setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);document.getElementById('uptime').textContent=
+  [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':')},1000);
+
+/* ---------- telemetry sim ---------- */
+const N=60,data={T:[],H:[],L:[],M:[]};let T=28.4,Hm=71,L=412,M=42;
+for(let i=0;i<N;i++){step();}
+function step(){T+=(Math.random()-.5)*.3;Hm+=(Math.random()-.5)*.8;L+=(Math.random()-.5)*30;M=Math.max(18,Math.min(120,M+(Math.random()-.5)*14));
+  [['T',T],['H',Hm],['L',L],['M',M]].forEach(([k,v])=>{data[k].push(v);if(data[k].length>N)data[k].shift()})}
+function spark(id,arr,col){const c=document.getElementById(id),d=devicePixelRatio;c.width=c.clientWidth*d;c.height=c.clientHeight*d;
+  const g=c.getContext('2d'),mn=Math.min(...arr),mx=Math.max(...arr);g.strokeStyle=col;g.lineWidth=1.5*d;g.beginPath();
+  arr.forEach((v,i)=>{const x=i/(arr.length-1)*c.width,y=c.height-(v-mn)/(mx-mn||1)*c.height*.9-2;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
+function chart(){const c=document.getElementById('chart'),d=devicePixelRatio;c.width=c.clientWidth*d;c.height=c.clientHeight*d;
+  const g=c.getContext('2d'),w=c.width,h=c.height;g.clearRect(0,0,w,h);
+  g.strokeStyle='#16324a';g.lineWidth=1;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(0,h*i/4);g.lineTo(w,h*i/4);g.stroke()}
+  const draw=(arr,lo,hi,col)=>{g.strokeStyle=col;g.lineWidth=2*d;g.beginPath();
+    arr.forEach((v,i)=>{const x=i/(N-1)*w,y=h-(v-lo)/(hi-lo)*h;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+    const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,col+'33');gr.addColorStop(1,col+'00');g.lineTo(w,h);g.lineTo(0,h);g.fillStyle=gr;g.fill()};
+  draw(data.T,24,33,'#22e4ff');draw(data.H,55,85,'#39ff9f');
+  g.font=`${11*d}px Consolas`;g.fillStyle='#22e4ff';g.fillText('— temp (°C)',10*d,18*d);g.fillStyle='#39ff9f';g.fillText('— humidity (%)',110*d,18*d)}
+const serial=document.getElementById('serial');
+function log(){const ts=new Date().toLocaleTimeString('vi-VN');const msgs=[
+  [`pub home/desk/env {"t":${T.toFixed(1)},"h":${Hm.toFixed(0)}}`,'ok'],[`pub home/desk/light {"lx":${L.toFixed(0)}}`,'ok'],
+  [`edge_ai: activity=typing conf=0.${80+Math.floor(Math.random()*19)}`,''],[`rssi=-${55+Math.floor(Math.random()*15)}dBm heap=${180+Math.floor(Math.random()*20)}KB`,''],
+  ['wifi: reconnect ok','warn']];const m=msgs[Math.floor(Math.random()*(Math.random()<.95?4:5))];
+  const el=document.createElement('div');el.innerHTML=`<span class="t">[${ts}]</span> <span class="${m[1]}">${m[0]}</span>`;serial.appendChild(el);
+  while(serial.children.length>18)serial.firstChild.remove()}
+function tick(){step();document.getElementById('vT').innerHTML=T.toFixed(1)+'<small>°C</small>';document.getElementById('vH').innerHTML=Hm.toFixed(0)+'<small>%</small>';
+  document.getElementById('vL').innerHTML=L.toFixed(0)+'<small>lx</small>';document.getElementById('vMs').innerHTML=M.toFixed(0)+'<small>ms</small>';
+  spark('sT',data.T,'#22e4ff');spark('sH',data.H,'#39ff9f');spark('sL',data.L,'#ffb020');spark('sM',data.M,'#ff4d6d');chart();log()}
+tick();setInterval(tick,1000);addEventListener('resize',chart);
+
+/* ---------- card spotlight ---------- */
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+  c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- contact ping ---------- */
+document.getElementById('ping').onclick=()=>{const led=document.getElementById('bigLed'),o=document.getElementById('oled');
+  o.innerHTML='&gt; mqtt pub desk/led ON<br>&gt; sending...';setTimeout(()=>{led.classList.add('on');o.innerHTML='&gt; ACK ✓<br>&gt; Xin chào! Cảm ơn bạn 👋'},700);
+  setTimeout(()=>led.classList.remove('on'),3500)};
+</script>
+</body>
+</html>

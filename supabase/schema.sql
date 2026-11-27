@@ -1,0 +1,193 @@
+-- =====================================================================
+-- Portfolio AIoT — Supabase schema
+-- Chạy toàn bộ file trong Supabase Dashboard → SQL Editor.
+-- Chạy lại nhiều lần vẫn an toàn (idempotent) với phần lớn câu lệnh.
+-- =====================================================================
+
+-- ---------- Admin ----------------------------------------------------
+-- Danh sách email được phép chỉnh sửa nội dung.
+create table if not exists public.app_admin (
+  email text primary key
+);
+alter table public.app_admin enable row level security;
+-- Không có policy → không ai đọc/ghi được bảng này qua API.
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.app_admin
+    where lower(email) = lower(coalesce(auth.jwt() ->> 'email', ''))
+  );
+$$;
+
+-- ---------- updated_at helper ----------------------------------------
+create or replace function public.set_updated_at()
+returns trigger language plpgsql as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+-- ---------- profile (1 dòng) -----------------------------------------
+create table if not exists public.profile (
+  id           smallint primary key default 1 check (id = 1),
+  full_name    text not null default '',
+  role         text not null default '',          -- vd: "AIoT Engineer"
+  headline     text not null default '',          -- *chữ* = màu nhấn, ==chữ== = highlight
+  intro        text not null default '',          -- đoạn ngắn cạnh tiêu đề hero
+  bio          text not null default '',          -- markdown (About me)
+  avatar_url   text,
+  location     text,
+  cv_url       text,
+  open_to_work boolean not null default true,
+  hero_stats   jsonb not null default '[]'::jsonb, -- [{ "value": "12+", "label": "thiết bị đã build" }]
+  facts        jsonb not null default '[]'::jsonb, -- [{ "label": "Học vấn", "value": "Đại học XYZ" }]
+  updated_at   timestamptz not null default now()
+);
+insert into public.profile (id) values (1) on conflict (id) do nothing;
+alter table public.profile add column if not exists role  text  not null default '';
+alter table public.profile add column if not exists intro text  not null default '';
+alter table public.profile add column if not exists facts jsonb not null default '[]'::jsonb;
+
+-- ---------- skills ---------------------------------------------------
+create table if not exists public.skill_groups (
+  id          uuid primary key default gen_random_uuid(),
+  name        text not null,
+  description text not null default '',
+  icon        text,                                -- tên icon lucide, vd: "cpu"
+  sort_order  int  not null default 0,
+  updated_at  timestamptz not null default now()
+);
+
+create table if not exists public.skills (
+  id         uuid primary key default gen_random_uuid(),
+  group_id   uuid not null references public.skill_groups(id) on delete cascade,
+  name       text not null,
+  sort_order int  not null default 0
+);
+create index if not exists skills_group_idx on public.skills(group_id, sort_order);
+
+-- ---------- projects -------------------------------------------------
+create table if not exists public.projects (
+  id          uuid primary key default gen_random_uuid(),
+  slug        text not null unique check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+  title       text not null,
+  summary     text not null default '',
+  content     text not null default '',            -- markdown
+  cover_url   text,
+  category    text not null default '',            -- vd: "Wearable · TinyML"
+  status      text not null default 'done'
+              check (status in ('building', 'testing', 'live', 'done')),
+  tags        text[] not null default '{}',
+  specs       jsonb not null default '[]'::jsonb,  -- [{ "label": "Phần cứng", "value": "ESP32-S3" }]
+  metrics     jsonb not null default '[]'::jsonb,  -- [{ "value": "97%", "label": "recall" }]
+  repo_url    text,
+  demo_url    text,
+  featured    boolean not null default false,
+  published   boolean not null default false,
+  sort_order  int not null default 0,
+  started_at  date,
+  ended_at    date,
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+create index if not exists projects_list_idx on public.projects(published, sort_order);
+
+-- ---------- social links ---------------------------------------------
+create table if not exists public.social_links (
+  id         uuid primary key default gen_random_uuid(),
+  platform   text not null,   -- github | linkedin | facebook | email | other
+  label      text not null,
+  url        text not null,
+  sort_order int  not null default 0
+);
+
+-- ---------- triggers -------------------------------------------------
+drop trigger if exists profile_updated on public.profile;
+create trigger profile_updated before update on public.profile
+  for each row execute function public.set_updated_at();
+
+drop trigger if exists skill_groups_updated on public.skill_groups;
+create trigger skill_groups_updated before update on public.skill_groups
+  for each row execute function public.set_updated_at();
+
+drop trigger if exists projects_updated on public.projects;
+create trigger projects_updated before update on public.projects
+  for each row execute function public.set_updated_at();
+
+-- ---------- Row Level Security ---------------------------------------
+alter table public.profile      enable row level security;
+alter table public.skill_groups enable row level security;
+alter table public.skills       enable row level security;
+alter table public.projects     enable row level security;
+alter table public.social_links enable row level security;
+
+-- Đọc công khai
+drop policy if exists "public read" on public.profile;
+create policy "public read" on public.profile for select using (true);
+
+drop policy if exists "public read" on public.skill_groups;
+create policy "public read" on public.skill_groups for select using (true);
+
+drop policy if exists "public read" on public.skills;
+create policy "public read" on public.skills for select using (true);
+
+drop policy if exists "public read" on public.social_links;
+create policy "public read" on public.social_links for select using (true);
+
+drop policy if exists "public read published" on public.projects;
+create policy "public read published" on public.projects
+  for select using (published or public.is_admin());
+
+-- Chỉ admin được ghi
+drop policy if exists "admin write" on public.profile;
+create policy "admin write" on public.profile for all
+  using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "admin write" on public.skill_groups;
+create policy "admin write" on public.skill_groups for all
+  using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "admin write" on public.skills;
+create policy "admin write" on public.skills for all
+  using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "admin write" on public.projects;
+create policy "admin write" on public.projects for all
+  using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "admin write" on public.social_links;
+create policy "admin write" on public.social_links for all
+  using (public.is_admin()) with check (public.is_admin());
+
+-- ---------- Storage: bucket "media" ----------------------------------
+insert into storage.buckets (id, name, public)
+values ('media', 'media', true)
+on conflict (id) do nothing;
+
+drop policy if exists "media public read" on storage.objects;
+create policy "media public read" on storage.objects
+  for select using (bucket_id = 'media');
+
+drop policy if exists "media admin write" on storage.objects;
+create policy "media admin write" on storage.objects
+  for insert with check (bucket_id = 'media' and public.is_admin());
+
+drop policy if exists "media admin update" on storage.objects;
+create policy "media admin update" on storage.objects
+  for update using (bucket_id = 'media' and public.is_admin());
+
+drop policy if exists "media admin delete" on storage.objects;
+create policy "media admin delete" on storage.objects
+  for delete using (bucket_id = 'media' and public.is_admin());
+
+-- ---------- Admin email ----------------------------------------------
+-- ĐỔI email bên dưới thành email tài khoản admin của bạn rồi chạy.
+insert into public.app_admin (email) values ('admin@example.com')
+on conflict (email) do nothing;

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup 04 · Orange Light — AIoT Engineer</title>
+<style>
+  :root{
+    --paper:#f6f5f2; --white:#ffffff; --silver:#e4e5e8; --line:#d9dade;
+    --ink:#1c1d21; --ink2:#3a3c42; --muted:#6c6f78;
+    --orange:#e8661c; --orange-dk:#b84d10; --orange-lt:#fbe3d3;
+    --blue:#4f86d9;                       /* điểm nhấn nhỏ, lấy từ ô đèn xanh trên ngực */
+    --sans:"Inter","Segoe UI",system-ui,sans-serif;
+    --mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;
+    --cut:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1180px;margin:0 auto;padding:0 40px}
+  .mono{font-family:var(--mono)}
+
+  /* góc vát kiểu giáp */
+  .cut{clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
+  nav .container{display:flex;align-items:center;height:68px;gap:40px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px}
+  .brand-mark{width:34px;height:34px;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;
+      clip-path:polygon(50% 0,100% 28%,100% 100%,0 100%,0 28%)}
+  nav ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:600;color:var(--ink2);margin-left:auto}
+  nav ul a{position:relative;padding:6px 0}
+  nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:width .25s}
+  nav ul a:hover::after,nav ul a.on::after{width:100%}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;padding:13px 22px;cursor:pointer;border:none;font-family:inherit;transition:background .2s,color .2s,transform .2s}
+  .btn-primary{background:var(--orange);color:#fff}
+  .btn-primary:hover{background:var(--orange-dk)}
+  .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:#fff}
+  .btn:active{transform:translateY(1px)}
+  .btn-ghost.cut{clip-path:none}  /* viền mảnh bị cắt mất ở góc vát, nên nút viền giữ góc vuông */
+
+  /* HERO */
+  .hero{padding:90px 0 70px;border-bottom:1px solid var(--line);background:var(--white)}
+  .hero .container{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--orange-dk);
+      background:var(--orange-lt);padding:6px 12px;letter-spacing:.5px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:blink 1.8s infinite}
+  @keyframes blink{50%{opacity:.3}}
+  .hero h1{font-size:clamp(44px,5.8vw,76px);line-height:1.02;letter-spacing:-2.5px;font-weight:800;margin:22px 0 18px}
+  .hero h1 .o{color:var(--orange)}
+  .hero p.lead{font-size:19px;color:var(--ink2);max-width:540px}
+  .hero .actions{display:flex;gap:14px;margin:34px 0 40px;flex-wrap:wrap}
+  .facts{display:flex;gap:36px;border-top:1px solid var(--line);padding-top:24px}
+  .facts b{display:block;font-size:30px;font-weight:800;letter-spacing:-1px}
+  .facts span{font-size:13px;color:var(--muted)}
+
+  /* Device panel */
+  .panel{background:var(--paper);border:1px solid var(--line);position:relative}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:12px}
+  .panel-head .st{display:flex;align-items:center;gap:8px;color:#ffb98a}
+  .panel-body{padding:20px 18px}
+  .readings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .reading{background:var(--white);border:1px solid var(--line);padding:14px}
+  .reading .k{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.5px}
+  .reading .v{font-size:28px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+  .reading .v small{font-size:14px;color:var(--muted);font-weight:600;margin-left:3px}
+  .chart-box{background:var(--white);border:1px solid var(--line);padding:12px 14px}
+  .chart-box .k{font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+  #chart{width:100%;height:110px;display:block;margin-top:6px}
+  .panel-foot{font-family:var(--mono);font-size:11px;color:var(--muted);padding:0 18px 16px}
+  .chev{position:absolute;right:-1px;bottom:-1px;width:64px;height:20px;background:var(--orange);clip-path:polygon(30% 0,100% 0,100% 100%,0 100%)}
+
+  /* SECTIONS */
+  section{padding:100px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:48px}
+  .sec-no{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--orange)}
+  .sec-head h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-1.2px;line-height:1.1;margin-top:8px}
+  .sec-head p{color:var(--muted);max-width:420px}
+  .bar-rule{height:4px;width:56px;background:var(--orange);margin-top:18px}
+
+  /* SKILLS */
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .skill{background:var(--white);padding:28px 24px;transition:background .2s}
+  .skill:hover{background:var(--orange-lt)}
+  .skill .ic{width:42px;height:42px;background:var(--ink);color:#fff;display:grid;place-items:center;margin-bottom:18px}
+  .skill:hover .ic{background:var(--orange)}
+  .skill h3{font-size:17px;margin-bottom:6px}
+  .skill p{font-size:14px;color:var(--muted);margin-bottom:14px}
+  .skill ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .skill li{font-size:12px;font-weight:600;padding:3px 9px;background:var(--paper);border:1px solid var(--line)}
+
+  /* ARCH */
+  .arch{background:var(--white);border:1px solid var(--line);padding:30px}
+  .arch svg{width:100%;height:auto;display:block}
+  .arch-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px;border-top:1px solid var(--line);padding-top:24px}
+  .arch-notes b{display:block;font-size:26px;color:var(--orange);letter-spacing:-.5px}
+  .arch-notes span{font-size:14px;color:var(--muted)}
+
+  /* PROJECTS */
+  #projects{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .filters{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
+  .filters button{font:inherit;font-size:13px;font-weight:600;padding:8px 16px;border:1px solid var(--line);background:var(--white);color:var(--ink2);cursor:pointer}
+  .filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  .proj{background:var(--paper);border:1px solid var(--line);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+  .proj:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(28,29,33,.08)}
+  .proj:hover .proj-title .arr{background:var(--orange)}
+  .thumb{height:220px;background:var(--silver);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .thumb svg{width:100%;height:100%;display:block}
+  .thumb .label{position:absolute;left:16px;top:16px;font-family:var(--mono);font-size:11px;font-weight:600;background:var(--white);padding:4px 10px}
+  .thumb .state{position:absolute;right:16px;top:16px;font-family:var(--mono);font-size:11px;font-weight:600;padding:4px 10px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:6px}
+  .proj-body{padding:24px;flex:1;display:flex;flex-direction:column}
+  .proj-title{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .proj h3{font-size:21px;letter-spacing:-.4px}
+  .arr{width:34px;height:34px;flex:none;background:var(--ink);color:#fff;display:grid;place-items:center;transition:background .2s}
+  .proj p{color:var(--muted);font-size:15px;margin:8px 0 18px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--white);margin-top:auto}
+  .kpis div{padding:12px 14px;border-right:1px solid var(--line)}
+  .kpis div:last-child{border:none}
+  .kpis b{display:block;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+  .kpis span{font-size:11px;color:var(--muted);font-family:var(--mono)}
+  .stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .stack span{font-size:12px;font-weight:600;color:var(--orange-dk);background:var(--orange-lt);padding:3px 10px}
+
+  /* BENCH + EXP */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .card{background:var(--white);border:1px solid var(--line);padding:28px}
+  .card h3{font-size:18px;margin-bottom:4px}
+  .card .sub{font-size:14px;color:var(--muted);margin-bottom:24px}
+  .brow{margin-bottom:16px}
+  .brow .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+  .brow .row b{font-family:var(--mono);font-size:13px}
+  .track{height:10px;background:var(--paper);border:1px solid var(--line)}
+  .fill{height:100%;width:0;background:var(--ink2);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+  .fill.best{background:var(--orange)}
+  .timeline{list-style:none;position:relative}
+  .timeline li{position:relative;padding:0 0 28px 30px;border-left:2px solid var(--line);margin-left:6px}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;background:var(--white);border:3px solid var(--orange);transform:rotate(45deg)}
+  .timeline .when{font-family:var(--mono);font-size:12px;color:var(--orange-dk);font-weight:600}
+  .timeline h4{font-size:16px;margin:2px 0}
+  .timeline p{font-size:14px;color:var(--muted)}
+
+  /* CONTACT */
+  .contact{background:var(--ink);color:#fff;padding:0}
+  .contact .container{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;padding-top:80px;padding-bottom:80px}
+  .contact h2{font-size:clamp(32px,4vw,52px);letter-spacing:-1.5px;line-height:1.05}
+  .contact h2 .o{color:var(--orange)}
+  .contact p{color:#b5b7bf;margin:16px 0 30px;max-width:520px}
+  .contact .btn-ghost{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+  .contact .btn-ghost:hover{background:#fff;color:var(--ink)}
+  .links{display:grid;gap:1px;background:#33353c;border:1px solid #33353c}
+  .links a{display:flex;justify-content:space-between;align-items:center;background:var(--ink);padding:18px 20px;font-weight:600;transition:background .2s}
+  .links a:hover{background:#26282d}
+  .links a span{font-family:var(--mono);font-size:12px;color:#8d9099;font-weight:400}
+  .links a:hover span{color:var(--orange)}
+  footer{background:var(--ink);color:#8d9099;font-size:13px;border-top:1px solid #33353c}
+  footer .container{display:flex;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:960px){
+    .hero .container,.two,.contact .container{grid-template-columns:1fr}
+    .skills{grid-template-columns:1fr 1fr}
+    .proj-grid{grid-template-columns:1fr}
+    nav ul{display:none}
+    .sec-head{flex-direction:column;align-items:flex-start}
+    .arch-notes{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="brand" href="#"><span class="brand-mark">QT</span>Quang Tiến</a>
+    <ul>
+      <li><a href="#skills">Năng lực</a></li>
+      <li><a href="#system">Hệ thống</a></li>
+      <li><a href="#projects">Dự án</a></li>
+      <li><a href="#experience">Kinh nghiệm</a></li>
+    </ul>
+    <a class="btn btn-primary cut" href="#contact" style="padding:10px 18px">Liên hệ</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>SẴN SÀNG NHẬN VIỆC · 2027</span>
+      <h1>AIoT Engineer.<br>Đưa <span class="o">AI</span> vào<br>thiết bị thật.</h1>
+      <p class="lead">Tôi thiết kế hệ thống nhúng có trí tuệ nhân tạo: từ cảm biến, firmware, model chạy trên edge đến hạ tầng cloud và dashboard.</p>
+      <div class="actions">
+        <a class="btn btn-primary cut" href="#projects">Xem dự án <span>→</span></a>
+        <a class="btn btn-ghost cut" href="#">Tải CV (PDF)</a>
+      </div>
+      <div class="facts">
+        <div><b data-count="12">0</b><span>thiết bị đã build</span></div>
+        <div><b data-count="200" data-suffix="+">0</b><span>node vận hành</span></div>
+        <div><b data-count="4">0</b><span>model edge triển khai</span></div>
+      </div>
+    </div>
+
+    <div class="panel cut">
+      <div class="panel-head"><span>NODE-01 · ESP32-S3</span><span class="st"><span class="dot"></span>ONLINE</span></div>
+      <div class="panel-body">
+        <div class="readings">
+          <div class="reading"><div class="k">NHIỆT ĐỘ</div><div class="v" id="vT">28.4<small>°C</small></div></div>
+          <div class="reading"><div class="k">ĐỘ ẨM</div><div class="v" id="vH">71<small>%</small></div></div>
+          <div class="reading"><div class="k">ÁNH SÁNG</div><div class="v" id="vL">412<small>lx</small></div></div>
+          <div class="reading"><div class="k">ĐỘ TRỄ MQTT</div><div class="v" id="vM">42<small>ms</small></div></div>
+        </div>
+        <div class="chart-box">
+          <div class="k"><span>NHIỆT ĐỘ · 60 GIÂY</span><span id="clock">--:--:--</span></div>
+          <canvas id="chart"></canvas>
+        </div>
+      </div>
+      <div class="panel-foot">● Dữ liệu trực tiếp từ bàn làm việc tại TP.HCM (mockup: đang giả lập)</div>
+      <span class="chev"></span>
+    </div>
+  </div>
+</header>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><div class="sec-no">01 / NĂNG LỰC</div><h2>Từ con chip<br>đến đám mây</h2><div class="bar-rule"></div></div>
+      <p>Bốn lớp của một hệ thống AIoT, và tôi làm được ở cả bốn lớp.</p>
+    </div>
+    <div class="skills reveal">
+      <div class="skill"><div class="ic mono">01</div><h3>Embedded</h3><p>Firmware thời gian thực, tối ưu năng lượng, OTA.</p>
+        <ul><li>C/C++</li><li>FreeRTOS</li><li>ESP-IDF</li><li>STM32</li></ul></div>
+      <div class="skill"><div class="ic mono">02</div><h3>Edge AI</h3><p>Huấn luyện, lượng tử hoá và triển khai model nhỏ gọn.</p>
+        <ul><li>PyTorch</li><li>TFLite Micro</li><li>TensorRT</li><li>YOLO</li></ul></div>
+      <div class="skill"><div class="ic mono">03</div><h3>Connectivity</h3><p>Giao thức không dây và truyền thông thiết bị.</p>
+        <ul><li>MQTT</li><li>LoRa</li><li>BLE</li><li>Modbus</li></ul></div>
+      <div class="skill"><div class="ic mono">04</div><h3>Cloud & App</h3><p>Thu thập, lưu trữ, trực quan hoá dữ liệu.</p>
+        <ul><li>Docker</li><li>InfluxDB</li><li>Grafana</li><li>React</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM -->
+<section id="system" style="padding-top:0">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><div class="sec-no">02 / KIẾN TRÚC</div><h2>Xử lý tại biên,<br>gửi đi điều cần thiết</h2><div class="bar-rule"></div></div>
+      <p>Thiết bị tự suy luận ngay tại chỗ, chỉ gửi <b>sự kiện</b> lên cloud thay vì dữ liệu thô.</p>
+    </div>
+    <div class="arch reveal">
+      <svg viewBox="0 0 1060 200" font-family="Segoe UI,Inter,sans-serif">
+        <g stroke="#d9dade" stroke-width="2" fill="none">
+          <path id="p1" d="M190 100 H300"/><path id="p2" d="M490 100 H600"/><path id="p3" d="M790 100 H870"/>
+        </g>
+        <g id="packets"></g>
+        <g text-anchor="middle">
+          <g><polygon points="14,40 190,40 190,146 176,160 0,160 0,54" fill="#f6f5f2" stroke="#1c1d21" stroke-width="1.5"/>
+            <text x="95" y="88" font-size="11" fill="#6c6f78" font-family="Consolas,monospace">01 · SENSE</text>
+            <text x="95" y="112" font-size="18" font-weight="800" fill="#1c1d21">Cảm biến</text>
+            <text x="95" y="134" font-size="12" fill="#6c6f78">IMU · Mic · Camera</text></g>
+          <g><polygon points="314,40 490,40 490,146 476,160 300,160 300,54" fill="#e8661c"/>
+            <text x="395" y="88" font-size="11" fill="#fbe3d3" font-family="Consolas,monospace">02 · INFER</text>
+            <text x="395" y="112" font-size="18" font-weight="800" fill="#fff">Edge AI</text>
+            <text x="395" y="134" font-size="12" fill="#fbe3d3">TFLite Micro · INT8</text></g>
+          <g><polygon points="614,40 790,40 790,146 776,160 600,160 600,54" fill="#f6f5f2" stroke="#1c1d21" stroke-width="1.5"/>
+            <text x="695" y="88" font-size="11" fill="#6c6f78" font-family="Consolas,monospace">03 · SEND</text>
+            <text x="695" y="112" font-size="18" font-weight="800" fill="#1c1d21">Cloud</text>
+            <text x="695" y="134" font-size="12" fill="#6c6f78">MQTT · InfluxDB</text></g>
+          <g><polygon points="884,40 1060,40 1060,146 1046,160 870,160 870,54" fill="#1c1d21"/>
+            <text x="965" y="88" font-size="11" fill="#9a9ca4" font-family="Consolas,monospace">04 · ACT</text>
+            <text x="965" y="112" font-size="18" font-weight="800" fill="#fff">Ứng dụng</text>
+            <text x="965" y="134" font-size="12" fill="#9a9ca4">Dashboard · Cảnh báo</text></g>
+          <text x="245" y="88" font-size="11" fill="#6c6f78" font-family="Consolas,monospace">I2C/SPI</text>
+          <text x="545" y="88" font-size="11" fill="#6c6f78" font-family="Consolas,monospace">MQTT/TLS</text>
+          <text x="830" y="88" font-size="11" fill="#6c6f78" font-family="Consolas,monospace">WS</text>
+        </g>
+      </svg>
+      <div class="arch-notes">
+        <div><b>−92%</b><span>băng thông nhờ chỉ gửi sự kiện</span></div>
+        <div><b>12 ms</b><span>thời gian suy luận trên MCU</span></div>
+        <div><b>&lt; 200 ms</b><span>từ cảm biến đến cảnh báo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><div class="sec-no">03 / DỰ ÁN</div><h2>Dự án đã triển khai</h2><div class="bar-rule"></div></div>
+      <p>Mỗi dự án có số liệu đo được: độ chính xác, độ trễ, điện năng.</p>
+    </div>
+    <div class="filters reveal">
+      <button class="on" data-f="all">Tất cả</button><button data-f="tinyml">TinyML</button><button data-f="vision">Computer Vision</button><button data-f="iot">IoT Network</button>
+    </div>
+    <div class="proj-grid">
+      <article class="proj cut reveal" data-cat="tinyml">
+        <div class="thumb"><span class="label">P-01 · WEARABLE</span><span class="state"><span class="dot"></span>LIVE</span><svg data-art="1" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"></svg></div>
+        <div class="proj-body">
+          <div class="proj-title"><h3>Fall Detection Wearable</h3><span class="arr">↗</span></div>
+          <p>Vòng đeo tay phát hiện té ngã cho người cao tuổi. Model 1D-CNN lượng tử hoá INT8 chạy trực tiếp trên vi điều khiển.</p>
+          <div class="kpis"><div><b>97%</b><span>recall</span></div><div><b>12 ms</b><span>inference</span></div><div><b>18 KB</b><span>model</span></div></div>
+          <div class="stack"><span>ESP32-S3</span><span>IMU</span><span>Edge Impulse</span><span>BLE</span></div>
+        </div>
+      </article>
+      <article class="proj cut reveal" data-cat="iot">
+        <div class="thumb"><span class="label">P-02 · AGRITECH</span><span class="state"><span class="dot"></span>LIVE</span><svg data-art="2" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"></svg></div>
+        <div class="proj-body">
+          <div class="proj-title"><h3>Smart Farm Monitor</h3><span class="arr">↗</span></div>
+          <p>Mạng cảm biến LoRa cho nhà kính, gateway dự đoán độ ẩm đất bằng LSTM để tự động tưới.</p>
+          <div class="kpis"><div><b>94%</b><span>accuracy</span></div><div><b>6 tháng</b><span>pin / node</span></div><div><b>2 km</b><span>range</span></div></div>
+          <div class="stack"><span>LoRa</span><span>LSTM</span><span>Node-RED</span><span>Grafana</span></div>
+        </div>
+      </article>
+      <article class="proj cut reveal" data-cat="vision">
+        <div class="thumb"><span class="label">P-03 · INDUSTRY</span><span class="state" style="background:var(--orange)">TESTING</span><svg data-art="3" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"></svg></div>
+        <div class="proj-body">
+          <div class="proj-title"><h3>Vision QC trên Jetson Nano</h3><span class="arr">↗</span></div>
+          <p>Phát hiện lỗi sản phẩm trên băng chuyền với YOLOv8n, tối ưu bằng TensorRT INT8.</p>
+          <div class="kpis"><div><b>31 FPS</b><span>realtime</span></div><div><b>0.89</b><span>mAP50</span></div><div><b>10 W</b><span>power</span></div></div>
+          <div class="stack"><span>Jetson</span><span>YOLOv8</span><span>TensorRT</span><span>OpenCV</span></div>
+        </div>
+      </article>
+      <article class="proj cut reveal" data-cat="tinyml">
+        <div class="thumb"><span class="label">P-04 · SMART HOME</span><span class="state"><span class="dot"></span>LIVE</span><svg data-art="4" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"></svg></div>
+        <div class="proj-body">
+          <div class="proj-title"><h3>Offline Voice Control</h3><span class="arr">↗</span></div>
+          <p>Nhận diện 8 từ khoá tiếng Việt hoàn toàn offline, đồng bộ trạng thái với Home Assistant qua MQTT.</p>
+          <div class="kpis"><div><b>&lt;150 ms</b><span>response</span></div><div><b>8</b><span>keywords</span></div><div><b>0</b><span>cloud call</span></div></div>
+          <div class="stack"><span>KWS</span><span>ESP32-S3</span><span>MQTT</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BENCH + EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><div class="sec-no">04 / KINH NGHIỆM</div><h2>Đo lường &amp; hành trình</h2><div class="bar-rule"></div></div>
+    </div>
+    <div class="two">
+      <div class="card cut reveal" id="bench">
+        <h3>Benchmark tối ưu model</h3>
+        <div class="sub">Fall-detection CNN · thời gian suy luận (càng ngắn càng tốt)</div>
+        <div class="brow"><div class="row"><span>FP32 · Raspberry Pi 4</span><b>46 ms</b></div><div class="track"><div class="fill" data-w="100"></div></div></div>
+        <div class="brow"><div class="row"><span>FP32 · ESP32-S3</span><b>36 ms</b></div><div class="track"><div class="fill" data-w="78"></div></div></div>
+        <div class="brow"><div class="row"><span>INT8 · ESP32-S3</span><b>18 ms</b></div><div class="track"><div class="fill" data-w="39"></div></div></div>
+        <div class="brow"><div class="row"><span>INT8 + ESP-NN</span><b style="color:var(--orange)">12 ms</b></div><div class="track"><div class="fill best" data-w="26"></div></div></div>
+      </div>
+      <div class="card cut reveal">
+        <h3>Kinh nghiệm</h3>
+        <div class="sub">Thực tập, nghiên cứu và dự án</div>
+        <ul class="timeline">
+          <li><div class="when">2026 — NAY</div><h4>AIoT Engineer Intern · Công ty ABC</h4><p>Pipeline OTA cho 200+ thiết bị, giảm 40% điện năng node cảm biến.</p></li>
+          <li><div class="when">2025</div><h4>Nghiên cứu sinh viên · Lab IoT, Đại học XYZ</h4><p>Trưởng nhóm Smart Farm, giải Nhất NCKH sinh viên.</p></li>
+          <li><div class="when">2023</div><h4>Bắt đầu với Arduino</h4><p>Nháy LED đầu tiên, rồi không dừng lại được.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div>
+      <div class="sec-no">05 / LIÊN HỆ</div>
+      <h2 style="margin-top:10px">Cùng xây một thiết bị<br><span class="o">thông minh hơn.</span></h2>
+      <p>Tôi đang tìm cơ hội thực tập và fresher về Embedded AI / IoT. Rất sẵn lòng trao đổi về dự án hoặc công việc.</p>
+      <a class="btn btn-primary cut" href="mailto:you@example.com">Gửi email →</a>
+      <a class="btn btn-ghost cut" href="#" style="margin-left:10px">Tải CV</a>
+    </div>
+    <div class="links">
+      <a href="#">GitHub <span>github.com/username ↗</span></a>
+      <a href="#">LinkedIn <span>in/username ↗</span></a>
+      <a href="#">Hackster.io <span>@username ↗</span></a>
+      <a href="#">Email <span>you@example.com ↗</span></a>
+    </div>
+  </div>
+</section>
+<footer><div class="container"><span>© 2026 Quang Tiến</span><span class="mono">fw v3.0.0 · built by hand</span></div></footer>
+
+<script>
+/* telemetry (giả lập) */
+const N=60,temps=[];let T=28.4,H=71,L=412,M=42;
+for(let i=0;i<N;i++){T+=(Math.random()-.5)*.25;temps.push(T)}
+function draw(){const c=document.getElementById('chart'),d=devicePixelRatio;c.width=c.clientWidth*d;c.height=c.clientHeight*d;
+  const g=c.getContext('2d'),w=c.width,h=c.height,lo=Math.min(...temps)-.3,hi=Math.max(...temps)+.3;
+  g.strokeStyle='#ecebe7';g.lineWidth=1;for(let i=1;i<4;i++){g.beginPath();g.moveTo(0,h*i/4);g.lineTo(w,h*i/4);g.stroke()}
+  g.strokeStyle='#e8661c';g.lineWidth=2*d;g.lineJoin='round';g.beginPath();
+  temps.forEach((v,i)=>{const x=i/(N-1)*w,y=h-(v-lo)/(hi-lo)*h;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+  const x=w,y=h-(temps[N-1]-lo)/(hi-lo)*h;g.fillStyle='#e8661c';g.beginPath();g.arc(x-4*d,y,4*d,0,7);g.fill()}
+function tick(){T+=(Math.random()-.5)*.25;H+=(Math.random()-.5)*.8;L+=(Math.random()-.5)*25;M=Math.max(20,Math.min(90,M+(Math.random()-.5)*10));
+  temps.push(T);temps.shift();
+  vT.innerHTML=T.toFixed(1)+'<small>°C</small>';vH.innerHTML=H.toFixed(0)+'<small>%</small>';vL.innerHTML=L.toFixed(0)+'<small>lx</small>';vM.innerHTML=M.toFixed(0)+'<small>ms</small>';
+  clock.textContent=new Date().toLocaleTimeString('vi-VN');draw()}
+tick();setInterval(tick,1000);addEventListener('resize',draw);
+
+/* gói dữ liệu chạy trên sơ đồ */
+const pk=document.getElementById('packets');
+const ps=['p1','p2','p3'].map((id,i)=>{const p=document.getElementById(id),r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  r.setAttribute('width',10);r.setAttribute('height',10);r.setAttribute('fill',i===1?'#e8661c':'#1c1d21');pk.appendChild(r);return{p,r,t:i*.33,L:p.getTotalLength()}});
+(function anim(){ps.forEach(o=>{o.t=(o.t+.006)%1;const q=o.p.getPointAtLength(o.t*o.L);o.r.setAttribute('x',q.x-5);o.r.setAttribute('y',q.y-5)});requestAnimationFrame(anim)})();
+
+/* ảnh minh hoạ dự án: hình khối phẳng */
+const arts={
+ 1:`<rect width="400" height="220" fill="#e4e5e8"/><rect x="150" y="30" width="100" height="160" rx="22" fill="#1c1d21"/><rect x="165" y="60" width="70" height="80" rx="6" fill="#e8661c"/><path d="M180 100 h12 l6 -16 l8 30 l6 -14 h10" stroke="#fff" stroke-width="3" fill="none"/><rect x="0" y="190" width="400" height="30" fill="#d9dade"/>`,
+ 2:`<rect width="400" height="220" fill="#e4e5e8"/><rect y="150" width="400" height="70" fill="#d9dade"/>${[60,140,220,300].map(x=>`<rect x="${x}" y="110" width="12" height="40" fill="#3a3c42"/><rect x="${x-14}" y="92" width="40" height="22" fill="#fff" stroke="#1c1d21"/>`).join('')}<polygon points="330,40 360,90 300,90" fill="#e8661c"/><rect x="326" y="90" width="8" height="60" fill="#1c1d21"/>`,
+ 3:`<rect width="400" height="220" fill="#e4e5e8"/><rect y="140" width="400" height="26" fill="#3a3c42"/>${[30,120,210,300].map((x,i)=>`<rect x="${x}" y="104" width="54" height="36" fill="${i===2?'#e8661c':'#fff'}" stroke="#1c1d21"/>${i===2?`<rect x="${x-6}" y="98" width="66" height="48" fill="none" stroke="#e8661c" stroke-width="2" stroke-dasharray="6 4"/>`:''}`).join('')}<rect x="180" y="20" width="60" height="34" fill="#1c1d21"/><path d="M210 54 L237 98" stroke="#e8661c" stroke-width="2" stroke-dasharray="4 4"/>`,
+ 4:`<rect width="400" height="220" fill="#e4e5e8"/><polygon points="200,40 300,110 280,110 280,190 120,190 120,110 100,110" fill="#fff" stroke="#1c1d21" stroke-width="2"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${150+i*15}" y="${150-[10,24,36,44,30,18,8][i]}" width="9" height="${[10,24,36,44,30,18,8][i]*2}" fill="${i===3?'#e8661c':'#1c1d21'}"/>`).join('')}`
+};
+document.querySelectorAll('svg[data-art]').forEach(s=>s.innerHTML=arts[s.dataset.art]);
+
+/* lọc dự án */
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.proj').forEach(p=>p.style.display=(b.dataset.f==='all'||p.dataset.cat===b.dataset.f)?'':'none')});
+
+/* hiện dần + đếm số + thanh benchmark */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count,s=el.dataset.suffix||'';let k=0;
+  const iv=setInterval(()=>{k+=Math.max(1,Math.ceil(n/30));if(k>=n){k=n;clearInterval(iv)}el.textContent=k+s},35)});
+
+/* nav active */
+const secs=[...document.querySelectorAll('section[id]')],links=[...document.querySelectorAll('nav ul a')];
+addEventListener('scroll',()=>{let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<160)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))});
+</script>
+</body>
+</html>

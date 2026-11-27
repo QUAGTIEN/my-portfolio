@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ProjectCard } from "@/components/site/ProjectCard";
+import { ProjectGrid } from "@/components/site/ProjectGrid";
+import { getProjects } from "@/lib/data/projects";
+
+export const metadata: Metadata = {
+  title: "Dự án",
+  description: "Toàn bộ dự án AIoT: thiết bị nhúng, Edge AI, computer vision và mạng cảm biến.",
+};
+
+export default async function ProjectsPage() {
+  const projects = await getProjects();
+  return (
+    <section className="pt-10 pb-16 md:pt-16">
+      <p className="mb-8 text-[13px] text-muted">
+        <Link href="/" className="font-medium text-ink underline underline-offset-4">
+          Trang chủ
+        </Link>
+        <span className="mx-2">/</span>Dự án
+      </p>
+      <p className="mb-3 text-sm font-semibold text-accent">{projects.length} dự án</p>
+      <div className="mb-12 grid items-end gap-8 border-b border-line pb-10 lg:grid-cols-[1.2fr_0.8fr]">
+        <h1 className="font-display text-[clamp(44px,6.5vw,84px)] leading-[1.02] font-semibold tracking-[-0.035em]">
+          Dự án tôi đã thiết kế, build và <span className="text-accent">triển khai</span>
+        </h1>
+        <p className="text-lg leading-relaxed text-muted">
+          Thiết bị đeo, mạng cảm biến, computer vision và smart home. Mỗi thẻ ghi rõ dự án là gì, tôi
+          làm phần nào và kết quả đo được.
+        </p>
+      </div>
+      <ProjectGrid
+        maxFilters={6}
+        items={projects.map((p) => ({ id: p.id, tags: p.tags, card: <ProjectCard project={p} /> }))}
+      />
+    </section>
+  );
+}
