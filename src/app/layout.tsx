@@ -16,11 +16,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: {
-    default: "Quang Tiến · AIoT Engineer",
+    default: "Quang Tiến · AI / Embedded Engineer",
     template: "%s · Quang Tiến",
   },
   description:
-    "Portfolio AIoT Engineer: hệ thống nhúng, Edge AI, IoT và các dự án đã triển khai.",
+    "Portfolio AI / Embedded Engineer: Edge AI trên ESP32, computer vision, hệ thống nhúng và web app.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

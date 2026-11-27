@@ -285,4 +285,5 @@ Website giới thiệu doanh nghiệp in tem nhãn và bao bì tại Hà Nội, 
 
 export const SAMPLE_LINKS: SocialLink[] = [
   { id: "l-gh", platform: "github", label: "GitHub", url: "https://github.com/QUAGTIEN", sort_order: 0 },
+  { id: "l-mail", platform: "email", label: "Email", url: "mailto:quangtienpham4705@gmail.com", sort_order: 1 },
 ];

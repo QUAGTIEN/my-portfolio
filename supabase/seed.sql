@@ -27,32 +27,32 @@ delete from public.skill_groups;
 delete from public.projects;
 delete from public.social_links;
 
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('153e2f83-629a-4e61-883f-648d24bd389d', 'Embedded', 'Firmware cho vi điều khiển, giao tiếp ngoại vi và web server trên chip.', 'cpu', 0);
-insert into public.skills (group_id, name, sort_order) values ('153e2f83-629a-4e61-883f-648d24bd389d', 'C/C++', 0);
-insert into public.skills (group_id, name, sort_order) values ('153e2f83-629a-4e61-883f-648d24bd389d', 'ESP32', 1);
-insert into public.skills (group_id, name, sort_order) values ('153e2f83-629a-4e61-883f-648d24bd389d', 'PlatformIO', 2);
-insert into public.skills (group_id, name, sort_order) values ('153e2f83-629a-4e61-883f-648d24bd389d', 'FreeRTOS', 3);
-insert into public.skills (group_id, name, sort_order) values ('153e2f83-629a-4e61-883f-648d24bd389d', 'I2C · SPI · UART', 4);
-insert into public.skills (group_id, name, sort_order) values ('153e2f83-629a-4e61-883f-648d24bd389d', 'Raspberry Pi', 5);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('68495aee-87a8-40a1-9ef3-72f4181c6048', 'Edge AI', 'Huấn luyện, lượng tử hoá int8 và triển khai model lên thiết bị nhỏ.', 'brain', 1);
-insert into public.skills (group_id, name, sort_order) values ('68495aee-87a8-40a1-9ef3-72f4181c6048', 'TensorFlow / Keras', 0);
-insert into public.skills (group_id, name, sort_order) values ('68495aee-87a8-40a1-9ef3-72f4181c6048', 'TFLite Micro', 1);
-insert into public.skills (group_id, name, sort_order) values ('68495aee-87a8-40a1-9ef3-72f4181c6048', 'PyTorch', 2);
-insert into public.skills (group_id, name, sort_order) values ('68495aee-87a8-40a1-9ef3-72f4181c6048', 'Quantization int8', 3);
-insert into public.skills (group_id, name, sort_order) values ('68495aee-87a8-40a1-9ef3-72f4181c6048', 'MobileNetV2', 4);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('9977f9af-4ea4-4260-b906-dc6352ecceec', 'Computer Vision', 'Nhận diện tư thế, theo dõi nhiều người và phân loại chuỗi thời gian.', 'eye', 2);
-insert into public.skills (group_id, name, sort_order) values ('9977f9af-4ea4-4260-b906-dc6352ecceec', 'OpenCV', 0);
-insert into public.skills (group_id, name, sort_order) values ('9977f9af-4ea4-4260-b906-dc6352ecceec', 'YOLOv8-Pose', 1);
-insert into public.skills (group_id, name, sort_order) values ('9977f9af-4ea4-4260-b906-dc6352ecceec', 'BiLSTM', 2);
-insert into public.skills (group_id, name, sort_order) values ('9977f9af-4ea4-4260-b906-dc6352ecceec', 'Pose tracking', 3);
-insert into public.skills (group_id, name, sort_order) values ('9977f9af-4ea4-4260-b906-dc6352ecceec', 'Python', 4);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('25b9ab06-7c7c-465f-8cf6-4ff6a743c0da', 'Web & Cloud', 'Dashboard, web app và hạ tầng dữ liệu cho hệ thống IoT.', 'cloud', 3);
-insert into public.skills (group_id, name, sort_order) values ('25b9ab06-7c7c-465f-8cf6-4ff6a743c0da', 'React', 0);
-insert into public.skills (group_id, name, sort_order) values ('25b9ab06-7c7c-465f-8cf6-4ff6a743c0da', 'Next.js', 1);
-insert into public.skills (group_id, name, sort_order) values ('25b9ab06-7c7c-465f-8cf6-4ff6a743c0da', 'TypeScript', 2);
-insert into public.skills (group_id, name, sort_order) values ('25b9ab06-7c7c-465f-8cf6-4ff6a743c0da', 'Supabase', 3);
-insert into public.skills (group_id, name, sort_order) values ('25b9ab06-7c7c-465f-8cf6-4ff6a743c0da', 'Firebase', 4);
-insert into public.skills (group_id, name, sort_order) values ('25b9ab06-7c7c-465f-8cf6-4ff6a743c0da', 'Vercel', 5);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('6455f93d-9aa7-4544-a8db-84dac8d8cfb3', 'Embedded', 'Firmware cho vi điều khiển, giao tiếp ngoại vi và web server trên chip.', 'cpu', 0);
+insert into public.skills (group_id, name, sort_order) values ('6455f93d-9aa7-4544-a8db-84dac8d8cfb3', 'C/C++', 0);
+insert into public.skills (group_id, name, sort_order) values ('6455f93d-9aa7-4544-a8db-84dac8d8cfb3', 'ESP32', 1);
+insert into public.skills (group_id, name, sort_order) values ('6455f93d-9aa7-4544-a8db-84dac8d8cfb3', 'PlatformIO', 2);
+insert into public.skills (group_id, name, sort_order) values ('6455f93d-9aa7-4544-a8db-84dac8d8cfb3', 'FreeRTOS', 3);
+insert into public.skills (group_id, name, sort_order) values ('6455f93d-9aa7-4544-a8db-84dac8d8cfb3', 'I2C · SPI · UART', 4);
+insert into public.skills (group_id, name, sort_order) values ('6455f93d-9aa7-4544-a8db-84dac8d8cfb3', 'Raspberry Pi', 5);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('52ecb445-f1fd-415d-acec-493199a36fd5', 'Edge AI', 'Huấn luyện, lượng tử hoá int8 và triển khai model lên thiết bị nhỏ.', 'brain', 1);
+insert into public.skills (group_id, name, sort_order) values ('52ecb445-f1fd-415d-acec-493199a36fd5', 'TensorFlow / Keras', 0);
+insert into public.skills (group_id, name, sort_order) values ('52ecb445-f1fd-415d-acec-493199a36fd5', 'TFLite Micro', 1);
+insert into public.skills (group_id, name, sort_order) values ('52ecb445-f1fd-415d-acec-493199a36fd5', 'PyTorch', 2);
+insert into public.skills (group_id, name, sort_order) values ('52ecb445-f1fd-415d-acec-493199a36fd5', 'Quantization int8', 3);
+insert into public.skills (group_id, name, sort_order) values ('52ecb445-f1fd-415d-acec-493199a36fd5', 'MobileNetV2', 4);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('290b3be1-116b-4022-ae9f-8b68e33a1a4f', 'Computer Vision', 'Nhận diện tư thế, theo dõi nhiều người và phân loại chuỗi thời gian.', 'eye', 2);
+insert into public.skills (group_id, name, sort_order) values ('290b3be1-116b-4022-ae9f-8b68e33a1a4f', 'OpenCV', 0);
+insert into public.skills (group_id, name, sort_order) values ('290b3be1-116b-4022-ae9f-8b68e33a1a4f', 'YOLOv8-Pose', 1);
+insert into public.skills (group_id, name, sort_order) values ('290b3be1-116b-4022-ae9f-8b68e33a1a4f', 'BiLSTM', 2);
+insert into public.skills (group_id, name, sort_order) values ('290b3be1-116b-4022-ae9f-8b68e33a1a4f', 'Pose tracking', 3);
+insert into public.skills (group_id, name, sort_order) values ('290b3be1-116b-4022-ae9f-8b68e33a1a4f', 'Python', 4);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('27da80f3-85f5-49bb-a9fd-0fc6b6fa98bf', 'Web & Cloud', 'Dashboard, web app và hạ tầng dữ liệu cho hệ thống IoT.', 'cloud', 3);
+insert into public.skills (group_id, name, sort_order) values ('27da80f3-85f5-49bb-a9fd-0fc6b6fa98bf', 'React', 0);
+insert into public.skills (group_id, name, sort_order) values ('27da80f3-85f5-49bb-a9fd-0fc6b6fa98bf', 'Next.js', 1);
+insert into public.skills (group_id, name, sort_order) values ('27da80f3-85f5-49bb-a9fd-0fc6b6fa98bf', 'TypeScript', 2);
+insert into public.skills (group_id, name, sort_order) values ('27da80f3-85f5-49bb-a9fd-0fc6b6fa98bf', 'Supabase', 3);
+insert into public.skills (group_id, name, sort_order) values ('27da80f3-85f5-49bb-a9fd-0fc6b6fa98bf', 'Firebase', 4);
+insert into public.skills (group_id, name, sort_order) values ('27da80f3-85f5-49bb-a9fd-0fc6b6fa98bf', 'Vercel', 5);
 
 insert into public.projects
   (slug, title, summary, content, cover_url, category, status, tags, specs, metrics,
@@ -175,5 +175,6 @@ Website giới thiệu doanh nghiệp in tem nhãn và bao bì tại Hà Nội, 
 );
 
 insert into public.social_links (platform, label, url, sort_order) values ('github', 'GitHub', 'https://github.com/QUAGTIEN', 0);
+insert into public.social_links (platform, label, url, sort_order) values ('email', 'Email', 'mailto:quangtienpham4705@gmail.com', 1);
 
 commit;
