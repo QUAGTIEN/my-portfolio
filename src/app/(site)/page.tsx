@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { FeaturedProject } from "@/components/site/FeaturedProject";
 import { Hero } from "@/components/site/Hero";
 import { PersonJsonLd } from "@/components/site/PersonJsonLd";
 import { ProjectCard } from "@/components/site/ProjectCard";
@@ -21,40 +19,26 @@ export default async function HomePage() {
     getSocialLinks(),
   ]);
 
-  const featured = projects.find((p) => p.featured) ?? projects[0];
-  const others = projects.filter((p) => p.id !== featured?.id);
-  const shown = others.slice(0, HOME_PROJECT_LIMIT);
+  const shown = projects.slice(0, HOME_PROJECT_LIMIT);
 
   return (
     <>
       <PersonJsonLd profile={profile} links={links} />
       <Hero profile={profile} />
-      {featured ? <FeaturedProject project={featured} /> : null}
       <Skills groups={groups} />
 
       <section id="projects" className="scroll-mt-28 py-16 md:py-20">
         <SectionHeader
           label="03 · Dự án"
-          title="Mọi thứ khác, mới nhất trước"
-          note={
-            <>
-              Đang hiển thị {shown.length} trên {others.length}
-              {others.length > shown.length ? (
-                <>
-                  {" · "}
-                  <Link href="/projects" className="font-medium text-ink underline underline-offset-4">
-                    Xem tất cả
-                  </Link>
-                </>
-              ) : null}
-            </>
-          }
+          title="Dự án đã thiết kế & triển khai"
+          note="Bấm vào thẻ để xem chi tiết, ảnh thực tế hoặc trải nghiệm web trực tiếp"
         />
         <ProjectGrid
           items={shown.map((p) => ({ id: p.id, tags: p.tags, card: <ProjectCard project={p} /> }))}
+          totalCount={projects.length}
+          showAllLink={projects.length > shown.length}
         />
       </section>
-
     </>
   );
 }
