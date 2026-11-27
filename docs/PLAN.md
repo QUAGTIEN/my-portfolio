@@ -81,8 +81,9 @@ Website portfolio cá nhân cho định hướng **AIoT Engineer**:
 
 **RLS (Row Level Security):**
 - Ai cũng `select` được. Riêng `projects` thì khách chỉ thấy dòng có `published = true`.
-- `insert / update / delete` chỉ cho người dùng đã đăng nhập **và** có email trùng với `app_admin`
-  (hàm `is_admin()` trong `schema.sql`).
+- `insert / update / delete` chỉ cho người dùng đã đăng nhập **và** có email trong `private.app_admin`
+  (hàm `private.is_admin()` trong `schema.sql`; schema `private` không được expose qua REST API).
+- Bucket `media` public: xem ảnh qua URL công khai; chỉ admin được list/upload/sửa/xoá.
 
 ## 6. Chiến lược cache
 
@@ -108,7 +109,12 @@ Mẫu nằm trong `.env.example`. **Không commit `.env.local`.**
   - Dữ liệu mẫu: `src/lib/data/sample.ts`. Hàm đọc (`'use cache'` + `cacheTag`): `src/lib/data/{profile,skills,projects,links}.ts`
   - Tiêu đề hero hỗ trợ cú pháp `*chữ*` (màu nhấn) và `==chữ==` (khối highlight)
   - Dự án chưa có ảnh bìa sẽ tự vẽ màn hình dashboard từ `metrics` và `specs`
-- [ ] **Giai đoạn 2: Kết nối Supabase.** Tạo project, chạy `schema.sql`, seed, chuyển `src/lib/data` sang đọc DB, tạo bucket `media`
+- [x] **Giai đoạn 2: Kết nối Supabase.** Tạo project, chạy `schema.sql`, seed, chuyển `src/lib/data` sang đọc DB, tạo bucket `media`
+  - Project `my-portfolio` (ref `hejoczffggzxwmgmewjp`, ap-southeast-1, gói Free)
+  - Kiểm tra quyền admin nằm ở schema `private` (`private.is_admin()`, `private.app_admin`), không lộ qua API
+  - Policy ghi tách riêng insert/update/delete cho `authenticated`. Advisor: không còn cảnh báo WARN
+  - `src/lib/data/*` đọc Supabase; nếu thiếu biến môi trường thì tự dùng `sample.ts`
+  - **Còn lại:** thêm email admin vào `private.app_admin` (làm ở Giai đoạn 3)
 - [ ] **Giai đoạn 3: Xác thực admin.** `/admin/login`, `src/proxy.ts`, layout admin, đăng xuất
 - [ ] **Giai đoạn 4: CRUD admin.** Profile, Skills (sắp xếp), Projects (upload ảnh, markdown preview), Links, `updateTag`
 - [ ] **Giai đoạn 5: Hoàn thiện.** SEO (metadata, OG image, sitemap, robots), 404, kiểm tra Lighthouse, deploy Vercel, tên miền

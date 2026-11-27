@@ -4,30 +4,38 @@
 -- Chạy lại nhiều lần vẫn an toàn (idempotent) với phần lớn câu lệnh.
 -- =====================================================================
 
--- ---------- Admin ----------------------------------------------------
+-- ---------- Admin (schema private: KHÔNG lộ qua API) -----------------
+create schema if not exists private;
+grant usage on schema private to anon, authenticated;
+
 -- Danh sách email được phép chỉnh sửa nội dung.
-create table if not exists public.app_admin (
+create table if not exists private.app_admin (
   email text primary key
 );
-alter table public.app_admin enable row level security;
--- Không có policy → không ai đọc/ghi được bảng này qua API.
+alter table private.app_admin enable row level security;
+-- Không có policy → không ai đọc/ghi được bảng này qua API (cố ý).
 
-create or replace function public.is_admin()
+create or replace function private.is_admin()
 returns boolean
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
   select exists (
-    select 1 from public.app_admin
+    select 1 from private.app_admin
     where lower(email) = lower(coalesce(auth.jwt() ->> 'email', ''))
   );
 $$;
+revoke all on function private.is_admin() from public;
+grant execute on function private.is_admin() to anon, authenticated;
 
 -- ---------- updated_at helper ----------------------------------------
 create or replace function public.set_updated_at()
-returns trigger language plpgsql as $$
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
 begin
   new.updated_at = now();
   return new;
@@ -143,51 +151,48 @@ create policy "public read" on public.social_links for select using (true);
 
 drop policy if exists "public read published" on public.projects;
 create policy "public read published" on public.projects
-  for select using (published or public.is_admin());
+  for select using (published or (select private.is_admin()));
 
--- Chỉ admin được ghi
-drop policy if exists "admin write" on public.profile;
-create policy "admin write" on public.profile for all
-  using (public.is_admin()) with check (public.is_admin());
-
-drop policy if exists "admin write" on public.skill_groups;
-create policy "admin write" on public.skill_groups for all
-  using (public.is_admin()) with check (public.is_admin());
-
-drop policy if exists "admin write" on public.skills;
-create policy "admin write" on public.skills for all
-  using (public.is_admin()) with check (public.is_admin());
-
-drop policy if exists "admin write" on public.projects;
-create policy "admin write" on public.projects for all
-  using (public.is_admin()) with check (public.is_admin());
-
-drop policy if exists "admin write" on public.social_links;
-create policy "admin write" on public.social_links for all
-  using (public.is_admin()) with check (public.is_admin());
+-- Chỉ admin được ghi (tách insert/update/delete để không trùng policy select)
+do $$
+declare t text;
+begin
+  foreach t in array array['profile','skill_groups','skills','projects','social_links'] loop
+    execute format('drop policy if exists "admin write" on public.%I', t);
+    execute format('drop policy if exists "admin insert" on public.%I', t);
+    execute format('drop policy if exists "admin update" on public.%I', t);
+    execute format('drop policy if exists "admin delete" on public.%I', t);
+    execute format('create policy "admin insert" on public.%I for insert to authenticated with check ((select private.is_admin()))', t);
+    execute format('create policy "admin update" on public.%I for update to authenticated using ((select private.is_admin())) with check ((select private.is_admin()))', t);
+    execute format('create policy "admin delete" on public.%I for delete to authenticated using ((select private.is_admin()))', t);
+  end loop;
+end $$;
 
 -- ---------- Storage: bucket "media" ----------------------------------
 insert into storage.buckets (id, name, public)
 values ('media', 'media', true)
 on conflict (id) do nothing;
 
+-- Bucket public: ai cũng xem được file qua URL công khai, không cần policy select.
+-- Chỉ admin được liệt kê (list) file trong bucket.
 drop policy if exists "media public read" on storage.objects;
-create policy "media public read" on storage.objects
-  for select using (bucket_id = 'media');
+drop policy if exists "media admin list" on storage.objects;
+create policy "media admin list" on storage.objects
+  for select using (bucket_id = 'media' and (select private.is_admin()));
 
 drop policy if exists "media admin write" on storage.objects;
 create policy "media admin write" on storage.objects
-  for insert with check (bucket_id = 'media' and public.is_admin());
+  for insert with check (bucket_id = 'media' and (select private.is_admin()));
 
 drop policy if exists "media admin update" on storage.objects;
 create policy "media admin update" on storage.objects
-  for update using (bucket_id = 'media' and public.is_admin());
+  for update using (bucket_id = 'media' and (select private.is_admin()));
 
 drop policy if exists "media admin delete" on storage.objects;
 create policy "media admin delete" on storage.objects
-  for delete using (bucket_id = 'media' and public.is_admin());
+  for delete using (bucket_id = 'media' and (select private.is_admin()));
 
 -- ---------- Admin email ----------------------------------------------
 -- ĐỔI email bên dưới thành email tài khoản admin của bạn rồi chạy.
-insert into public.app_admin (email) values ('admin@example.com')
+insert into private.app_admin (email) values ('admin@example.com')
 on conflict (email) do nothing;

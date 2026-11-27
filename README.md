@@ -22,16 +22,21 @@ cp .env.example .env.local   # Windows PowerShell: Copy-Item .env.example .env.l
 npm run dev                  # http://localhost:3000
 ```
 
-Trong Giai đoạn 1, giao diện chạy bằng dữ liệu mẫu nên chưa cần Supabase.
+Điền `NEXT_PUBLIC_SUPABASE_URL` và `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` trong `.env.local` để đọc dữ liệu thật (xem mục Supabase bên dưới).
 
-## Cài đặt Supabase (từ Giai đoạn 2)
+## Supabase
+
+Project đang dùng: `my-portfolio` (ref `hejoczffggzxwmgmewjp`, Singapore). Đã chạy `schema.sql` và `seed.sql`.
+
+Nếu chưa có `.env.local`, website **tự dùng dữ liệu mẫu** trong `src/lib/data/sample.ts`.
+
+Dựng lại từ đầu trên một project mới:
 
 1. Tạo project tại [supabase.com](https://supabase.com).
-2. Mở **SQL Editor**, dán và chạy nội dung `supabase/schema.sql`.
-3. Thay email trong dòng `insert into public.app_admin …` ở cuối file bằng email admin của bạn.
-4. **Authentication → Users → Add user** để tạo tài khoản admin với đúng email đó.
-5. **Authentication → Sign In / Providers**: tắt "Allow new users to sign up".
-6. **Project Settings → API**: copy `Project URL` và `Publishable key` (hoặc `anon` key) vào `.env.local`.
+2. Mở **SQL Editor**, chạy `supabase/schema.sql` (sửa email admin ở cuối file trước), rồi chạy `supabase/seed.sql`.
+3. **Authentication → Users → Add user** để tạo tài khoản admin với đúng email đó.
+4. **Authentication → Sign In / Providers**: tắt "Allow new users to sign up".
+5. **Project Settings → API**: copy `Project URL` và `Publishable key` vào `.env.local`.
 
 ## Scripts
 
@@ -44,7 +49,7 @@ Trong Giai đoạn 1, giao diện chạy bằng dữ liệu mẫu nên chưa c�
 
 ## Deploy
 
-Import repo vào [Vercel](https://vercel.com), thêm các biến trong `.env.example` ở mục **Settings → Environment Variables**, rồi deploy.
+Import repo vào [Vercel](https://vercel.com), thêm các biến trong `.env.example` ở mục **Settings → Environment Variables** (giá trị giống `.env.local`, riêng `NEXT_PUBLIC_SITE_URL` là domain thật), rồi deploy.
 
 ## Tiến độ
 
