@@ -65,7 +65,7 @@ export function NavPills({ extra }: { extra?: React.ReactNode }) {
       <nav
         aria-label="Điều hướng chính"
         onMouseLeave={() => setHovered(null)}
-        className="isolate mx-auto hidden items-center gap-0.5 rounded-[14px] border border-steel-line bg-steel p-[5px] shadow-[inset_0_1px_3px_rgb(10_10_10/0.12),inset_0_-1px_0_rgb(255_255_255/0.7)] md:flex"
+        className="isolate mx-auto hidden items-center gap-0.5 rounded-[14px] border border-steel-line bg-steel p-[5px] shadow-[inset_0_1px_3px_rgb(10_10_10/0.12),inset_0_-1px_0_rgb(255_255_255/0.7)] transition-colors duration-300 group-data-[tone=dark]/hdr:border-white/15 group-data-[tone=dark]/hdr:bg-white/10 group-data-[tone=dark]/hdr:shadow-none md:flex"
       >
         {NAV_ITEMS.map((item) => {
           const isActive = current === item.id;
@@ -79,7 +79,11 @@ export function NavPills({ extra }: { extra?: React.ReactNode }) {
               onFocus={() => setHovered(item.id)}
               className={cn(
                 "relative flex items-center gap-2 rounded-[10px] px-4 py-2.5 font-mono text-[12.5px] font-medium tracking-[0.1em] uppercase transition-colors duration-200",
-                isActive ? "text-ink" : isHot ? "bg-white/55 text-ink" : "text-ink/65",
+                isActive
+                  ? "text-ink"
+                  : isHot
+                    ? "bg-white/55 text-ink group-data-[tone=dark]/hdr:bg-white/15 group-data-[tone=dark]/hdr:text-white"
+                    : "text-ink/65 group-data-[tone=dark]/hdr:text-white/75",
               )}
             >
               {isActive ? (
@@ -102,7 +106,7 @@ export function NavPills({ extra }: { extra?: React.ReactNode }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? "Đóng menu" : "Mở menu"}
-        className="ml-auto grid size-10 place-items-center rounded-xl border border-steel-line bg-steel md:hidden"
+        className="ml-auto grid size-10 place-items-center rounded-xl border border-steel-line bg-steel text-ink transition-colors group-data-[tone=dark]/hdr:border-white/15 group-data-[tone=dark]/hdr:bg-white/10 group-data-[tone=dark]/hdr:text-white md:hidden"
       >
         {open ? <X className="size-5" /> : <Menu className="size-5" />}
       </button>

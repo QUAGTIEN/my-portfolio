@@ -16,7 +16,7 @@ function SocialButtons({ links }: { links: SocialLink[] }) {
             {...(l.url.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
             aria-label={l.label}
             title={l.label}
-            className="grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-ink"
+            className="grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-ink group-data-[tone=dark]/hdr:text-white/75 group-data-[tone=dark]/hdr:hover:bg-white/10 group-data-[tone=dark]/hdr:hover:text-white"
           >
             <SocialIcon platform={l.platform} className="size-[17px]" />
           </a>
@@ -29,7 +29,7 @@ function SocialButtons({ links }: { links: SocialLink[] }) {
 function Brand({ name, role }: { name: string; role: string }) {
   return (
     <Link href="/" className="group flex items-center gap-3" aria-label={`${name}, trang chủ`}>
-      <span className="grid size-9 place-items-center rounded-[10px] bg-ink transition-transform duration-300 group-hover:-rotate-6">
+      <span className="grid size-9 place-items-center rounded-[10px] bg-ink transition-transform duration-300 group-hover:-rotate-6 group-data-[tone=dark]/hdr:bg-white/10 group-data-[tone=dark]/hdr:ring-1 group-data-[tone=dark]/hdr:ring-white/15">
         <svg viewBox="0 0 40 40" className="size-6" fill="none" aria-hidden>
           <path d="M11 8v10a6 6 0 0 0 6 6h12M11 32v-8" className="stroke-white" strokeWidth="3" strokeLinecap="round" />
           <circle cx="11" cy="8" r="4" className="fill-ink stroke-white" strokeWidth="3" />
@@ -38,8 +38,10 @@ function Brand({ name, role }: { name: string; role: string }) {
         </svg>
       </span>
       <span className="leading-tight">
-        <span className="block font-display text-[15px] font-semibold tracking-tight">{name}</span>
-        <span className="block font-mono text-[11px] text-muted">{role}</span>
+        <span className="block font-display text-[15px] font-semibold tracking-tight group-data-[tone=dark]/hdr:text-white">
+          {name}
+        </span>
+        <span className="block font-mono text-[11px] text-muted group-data-[tone=dark]/hdr:text-white/60">{role}</span>
       </span>
     </Link>
   );
@@ -50,7 +52,7 @@ function ContactButton({ available }: { available: boolean }) {
   return (
     <Link
       href="/#contact"
-      className="group inline-flex items-center gap-2.5 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink/85"
+      className="group inline-flex items-center gap-2.5 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink/85 group-data-[tone=dark]/hdr:bg-highlight group-data-[tone=dark]/hdr:hover:brightness-110"
       title={available ? "Sẵn sàng nhận việc" : undefined}
     >
       <span className="relative inline-flex size-2" aria-hidden>
