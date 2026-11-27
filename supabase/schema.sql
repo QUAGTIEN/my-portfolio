@@ -91,6 +91,7 @@ create table if not exists public.projects (
   summary     text not null default '',
   content     text not null default '',            -- markdown
   cover_url   text,
+  gallery     text[] not null default '{}',        -- ảnh bổ sung hiển thị trong gallery chi tiết
   category    text not null default '',            -- vd: "Wearable · TinyML"
   status      text not null default 'done'
               check (status in ('building', 'testing', 'live', 'done')),
@@ -109,6 +110,7 @@ create table if not exists public.projects (
   updated_at  timestamptz not null default now()
 );
 alter table public.projects add column if not exists flow text[] not null default '{}';
+alter table public.projects add column if not exists gallery text[] not null default '{}';
 create index if not exists projects_list_idx on public.projects(published, sort_order);
 
 -- ---------- social links ---------------------------------------------

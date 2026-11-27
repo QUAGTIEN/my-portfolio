@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ProjectFlow } from "@/components/site/ProjectFlow";
+import { ProjectGallery } from "@/components/site/ProjectGallery";
 import { ProjectMedia } from "@/components/site/ProjectMedia";
 import { ButtonLink } from "@/components/ui/Button";
 import { Markdown } from "@/components/ui/Markdown";
@@ -83,7 +84,20 @@ async function ProjectDetail({ params }: Pick<PageProps<"/projects/[slug]">, "pa
         </div>
       </header>
 
-      <ProjectMedia project={project} variant="featured" className="mt-12 h-[300px] rounded-[30px] md:h-[520px]" />
+      <ProjectMedia
+        project={project}
+        variant="featured"
+        interactive
+        className={
+          !project.cover_url && project.demo_url
+            ? "mt-12 h-[480px] rounded-[30px] md:h-[640px]"
+            : "mt-12 h-[300px] rounded-[30px] md:h-[520px]"
+        }
+      />
+
+      {project.gallery && project.gallery.length > 0 ? (
+        <ProjectGallery images={project.gallery} title={project.title} />
+      ) : null}
 
       {project.metrics.length > 0 ? (
         <dl className="shadow-soft mt-5 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3">

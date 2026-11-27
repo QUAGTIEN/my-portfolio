@@ -52,6 +52,8 @@ export type Project = {
   summary: string;
   content: string;
   cover_url: string | null;
+  /** Danh sách ảnh bổ sung hiển thị trong thư viện ảnh ở trang chi tiết. */
+  gallery?: string[];
   category: string;
   status: ProjectStatus;
   tags: string[];
