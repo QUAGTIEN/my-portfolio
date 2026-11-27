@@ -61,8 +61,8 @@ export function Hero({ profile }: { profile: Profile }) {
       {/* Màn hình chính: chữ lớn + khối 3D VENTUNO Q lồng nhẹ phía sau/bên phải */}
       <div className="relative grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4">
         <div className="relative z-10">
-          <h1 className="font-display text-[clamp(52px,8.2vw,108px)] leading-[0.96] font-semibold tracking-[-0.04em]">
-            <RiseLine delay={0}>
+          <h1 className="font-display text-[clamp(48px,7vw,94px)] leading-[0.98] font-semibold tracking-[-0.04em]">
+            <RiseLine delay={0} className="sm:whitespace-nowrap">
               {profile.full_name}
               <span className="text-highlight">.</span>
             </RiseLine>

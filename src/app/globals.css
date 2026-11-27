@@ -5,20 +5,20 @@
  * Đổi bảng màu: chỉ sửa các giá trị dưới đây. Xem docs/PLAN.md mục 3.
  */
 @theme {
-  --color-bg: #ededeb;
+  --color-bg: #f7f8fa;
   --color-surface: #ffffff;
   --color-ink: #0a0a0a;
-  --color-muted: #5c5c5c;
-  --color-line: #dadad6;
-  --color-accent: #b83f00;          /* chữ nhỏ: đạt 4.5:1 trên nền và trên trắng */
-  --color-accent-display: #e65400;  /* chữ lớn (tiêu đề, số liệu): đạt 3:1 */
+  --color-muted: #525866;
+  --color-line: #e4e7ec;
+  --color-accent: #c24100;          /* chữ nhỏ: đạt > 4.5:1 trên nền sáng và trên trắng */
+  --color-accent-display: #ea580c;  /* chữ lớn (tiêu đề, số liệu): cam tươi sáng, nổi bật */
   --color-highlight: #ff5f00;       /* nền, pill, khối highlight, chi tiết trang trí */
   --color-on-highlight: #ffffff;
-  --color-tint: #e2e2df;
+  --color-tint: #f1f3f6;
   --color-screen: #0f0f0f;
   --color-online: #16a34a;          /* chấm "sẵn sàng nhận việc" */
-  --color-steel: #dfdfdb;           /* khung menu "nhôm" */
-  --color-steel-line: #d0d0cb;
+  --color-steel: #eef0f4;           /* khung menu "nhôm sáng" */
+  --color-steel-line: #dfe3ea;
 
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
@@ -96,10 +96,10 @@
     scroll-behavior: smooth;
   }
   body {
-    /* Lưới chấm mờ tạo chiều sâu (hoạ tiết, không phải dải màu) */
+    /* Lưới chấm siêu mảnh trên nền sáng hiện đại */
     background-color: var(--color-bg);
     background-image: radial-gradient(
-      color-mix(in srgb, var(--color-ink) 9%, transparent) 1px,
+      color-mix(in srgb, var(--color-ink) 6%, transparent) 1px,
       transparent 1.2px
     );
     background-size: 24px 24px;

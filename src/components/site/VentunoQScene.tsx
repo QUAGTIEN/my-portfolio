@@ -535,8 +535,8 @@ export function VentunoQScene() {
     camera.position.set(0, 2.35, 4.95);
     camera.lookAt(0, 0.05, 0);
 
-    // Ánh sáng studio sạch (không neon)
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xd8d6d0, 1.35);
+    // Ánh sáng studio sáng trong (khớp nền #f7f8fa)
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xe8edf5, 1.45);
     scene.add(hemi);
 
     const key = new THREE.DirectionalLight(0xfffaf2, 2.2);

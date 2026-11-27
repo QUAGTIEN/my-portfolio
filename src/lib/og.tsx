@@ -5,11 +5,11 @@ import { join } from "node:path";
 // Màu phải ghi trực tiếp: ImageResponse (Satori) không đọc được CSS variable của Tailwind.
 // Giữ đồng bộ với token trong src/app/globals.css.
 export const OG = {
-  bg: "#ededeb",
+  bg: "#f7f8fa",
   surface: "#ffffff",
   ink: "#0a0a0a",
-  muted: "#5c5c5c",
-  line: "#dadad6",
+  muted: "#525866",
+  line: "#e4e7ec",
   orange: "#ff5f00",
 } as const;
 
