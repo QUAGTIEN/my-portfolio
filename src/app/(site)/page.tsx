@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { About } from "@/components/site/About";
 import { Contact } from "@/components/site/Contact";
 import { FeaturedProject } from "@/components/site/FeaturedProject";
 import { Hero } from "@/components/site/Hero";
@@ -32,7 +31,6 @@ export default async function HomePage() {
       <PersonJsonLd profile={profile} links={links} />
       <Hero profile={profile} />
       {featured ? <FeaturedProject project={featured} /> : null}
-      <About profile={profile} />
       <Skills groups={groups} />
 
       <section id="projects" className="scroll-mt-28 py-16 md:py-20">

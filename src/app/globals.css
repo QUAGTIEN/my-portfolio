@@ -36,6 +36,37 @@
     0 28px 56px -26px rgb(10 10 10 / 0.32);
 }
 
+/* Chữ trồi lên từ dưới mặt nạ (dùng cho tên và chức danh ở hero). Chạy bằng CSS, không cần JS. */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Quét lộ dần biểu đồ từ trái sang phải */
+@keyframes sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

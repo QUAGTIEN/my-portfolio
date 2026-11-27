@@ -1,16 +1,17 @@
+import Link from "next/link";
 import { Download } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { getSocialLinks } from "@/lib/data/links";
 import { getProfile } from "@/lib/data/profile";
 import type { SocialLink } from "@/lib/types";
 import { HeaderShell } from "./HeaderShell";
-import { Logo } from "./Logo";
 import { NavPills } from "./NavPills";
 import { SocialIcon } from "./SocialIcon";
+import { StatusClock } from "./StatusClock";
 
 function SocialButtons({ links }: { links: SocialLink[] }) {
   return (
-    <ul className="flex items-center gap-1.5">
+    <ul className="flex items-center gap-1">
       {links.map((l) => (
         <li key={l.id}>
           <a
@@ -18,9 +19,9 @@ function SocialButtons({ links }: { links: SocialLink[] }) {
             {...(l.url.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
             aria-label={l.label}
             title={l.label}
-            className="grid size-10 place-items-center rounded-xl border border-line bg-surface text-ink transition hover:-translate-y-0.5 hover:border-highlight hover:bg-highlight hover:text-on-highlight"
+            className="grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-ink"
           >
-            <SocialIcon platform={l.platform} />
+            <SocialIcon platform={l.platform} className="size-[17px]" />
           </a>
         </li>
       ))}
@@ -28,21 +29,40 @@ function SocialButtons({ links }: { links: SocialLink[] }) {
   );
 }
 
+function Brand({ name, role }: { name: string; role: string }) {
+  return (
+    <Link href="/" className="group flex items-center gap-3" aria-label={`${name}, trang chủ`}>
+      <span className="grid size-9 place-items-center rounded-[10px] bg-ink transition-transform duration-300 group-hover:-rotate-6">
+        <svg viewBox="0 0 40 40" className="size-6" fill="none" aria-hidden>
+          <path d="M11 8v10a6 6 0 0 0 6 6h12M11 32v-8" className="stroke-white" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="11" cy="8" r="4" className="fill-ink stroke-white" strokeWidth="3" />
+          <circle cx="11" cy="32" r="4" className="fill-ink stroke-white" strokeWidth="3" />
+          <circle cx="30" cy="24" r="5" className="fill-highlight" />
+        </svg>
+      </span>
+      <span className="leading-tight">
+        <span className="block font-display text-[15px] font-semibold tracking-tight">{name}</span>
+        <span className="block font-mono text-[11px] text-muted">{role}</span>
+      </span>
+    </Link>
+  );
+}
+
 export async function Header() {
   const [profile, links] = await Promise.all([getProfile(), getSocialLinks()]);
   const cta = profile.cv_url ? (
-    <ButtonLink href={profile.cv_url} className="px-4 py-2.5 text-sm">
-      <Download className="size-4" aria-hidden /> CV
+    <ButtonLink href={profile.cv_url} className="px-4 py-2 text-sm">
+      <Download className="size-4" aria-hidden /> Tải CV
     </ButtonLink>
   ) : (
-    <ButtonLink href="/#contact" className="px-4 py-2.5 text-sm">
+    <ButtonLink href="/#contact" className="px-4 py-2 text-sm">
       Liên hệ
     </ButtonLink>
   );
 
   return (
     <HeaderShell>
-      <Logo name={profile.full_name} />
+      <Brand name={profile.full_name} role={profile.role} />
       <NavPills
         extra={
           <div className="flex items-center justify-between gap-3">
@@ -51,11 +71,14 @@ export async function Header() {
           </div>
         }
       />
-      <div className="hidden items-center gap-3 md:flex">
+      <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden xl:block">
+          <StatusClock available={profile.open_to_work} />
+        </div>
+        <span className="hidden h-5 w-px bg-line xl:block" aria-hidden />
         <div className="hidden lg:block">
           <SocialButtons links={links} />
         </div>
-        <span className="hidden h-6 w-px bg-line lg:block" aria-hidden />
         {cta}
       </div>
     </HeaderShell>

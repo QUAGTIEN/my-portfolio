@@ -39,11 +39,11 @@ porfolio/
     │               ├── new/page.tsx       # "/admin/projects/new"
     │               └── [id]/page.tsx      # "/admin/projects/:id"
     ├── components/
-    │   ├── site/              # Header (HeaderShell, NavPills, SocialIcon), Hero (ProfileCard), FeaturedProject,
-    │   │                      # About, Skills, ProjectCard, ProjectGrid (lọc), ProjectMedia, DeviceScreen,
+    │   ├── site/              # Header (HeaderShell, NavPills, StatusClock, SocialIcon), Hero (ProfileCard), FeaturedProject,
+    │   │                      # Skills, ProjectCard, ProjectGrid (lọc), ProjectMedia, DeviceScreen, ProjectFlow,
     │   │                      # Contact, PersonJsonLd, Footer
     │   ├── admin/             # Component admin (Sidebar, forms…)
-    │   └── ui/                # Button, StatusPill/LiveDot, Emphasis, Markdown, Reveal
+    │   └── ui/                # Button, StatusPill/LiveDot, Emphasis, Markdown, Reveal, CountUp, Tilt
     │       └── Placeholder.tsx  # Khung tạm cho trang admin chưa làm, xoá dần theo tiến độ
     ├── lib/
     │   ├── supabase/

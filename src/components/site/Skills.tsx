@@ -48,13 +48,21 @@ export function Skills({ groups }: { groups: SkillGroupWithSkills[] }) {
 
                 <ul className="divide-y divide-line border-t border-line">
                   {g.skills.map((s) => (
-                    <li key={s.id} className="grid gap-x-5 gap-y-0.5 py-3.5 sm:grid-cols-[minmax(0,190px)_1fr]">
-                      <span className="flex items-start gap-2.5 text-[15px] font-semibold">
-                        <span className="mt-[7px] size-1.5 shrink-0 rotate-45 bg-highlight" aria-hidden />
+                    <li
+                      key={s.id}
+                      className="group/row grid gap-x-5 gap-y-0.5 py-3.5 sm:grid-cols-[minmax(0,190px)_1fr]"
+                    >
+                      <span className="flex items-start gap-2.5 text-[15px] font-semibold transition-transform duration-300 group-hover/row:translate-x-1">
+                        <span
+                          className="mt-[7px] size-1.5 shrink-0 rotate-45 bg-highlight transition-transform duration-300 group-hover/row:scale-150 group-hover/row:rotate-[135deg]"
+                          aria-hidden
+                        />
                         {s.name}
                       </span>
                       {s.detail ? (
-                        <span className="pl-4 text-[14px] leading-relaxed text-muted sm:pl-0">{s.detail}</span>
+                        <span className="pl-4 text-[14px] leading-relaxed text-muted transition-colors duration-300 group-hover/row:text-ink sm:pl-0">
+                          {s.detail}
+                        </span>
                       ) : null}
                     </li>
                   ))}

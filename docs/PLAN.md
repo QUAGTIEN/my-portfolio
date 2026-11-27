@@ -134,6 +134,13 @@ Mẫu nằm trong `.env.example`. **Không commit `.env.local`.**
   - Menu nổi: chữ mono in hoa, gạch chân cam trượt theo phần đang xem, icon GitHub/Email/LinkedIn/Facebook, nút CV
   - Kỹ năng dạng danh sách: mỗi kỹ năng 1 câu "đã làm gì" (cột `skills.detail`)
   - Chiều sâu: lưới chấm nền, nét mạch điện, thẻ có viền + bóng mềm, hover nổi lên
+- [x] **Motion + gộp About vào hero (27/11/2026)** — thư viện `motion`
+  - Header: logo ô đen, menu đánh số 01–04 với nền trượt theo chuột, chấm cam mục đang xem, trạng thái "Sẵn sàng nhận việc · giờ TP.HCM", thanh tiến độ cuộn
+  - About gộp vào hero (`#about`): tên + chức danh trồi lên từng dòng, thẻ hồ sơ nghiêng 3D theo chuột, số liệu đếm tăng
+  - Nền hero: đường mạch có "tín hiệu" chạy dọc dây (SVG animateMotion)
+  - Hover: dòng kỹ năng, số liệu, biểu đồ trong thẻ dự án quét lại, chấm dữ liệu "live"
+  - Trang dự án: sơ đồ luồng hệ thống (`projects.flow`) vẽ dần theo thao tác cuộn
+  - Mọi hiệu ứng tắt khi bật prefers-reduced-motion. Lighthouse: Perf 87–90 · A11y 100 · BP 100 · SEO 100
 - [ ] **Giai đoạn 5: Admin.** Đăng nhập (`/admin/login`, `src/proxy.ts`), CRUD Profile / Skills / Projects (upload ảnh, markdown preview) / Links, `updateTag` để trang public cập nhật ngay
 
 ## 9. Câu hỏi còn mở

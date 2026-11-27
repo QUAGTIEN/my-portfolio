@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ProjectFlow } from "@/components/site/ProjectFlow";
 import { ProjectMedia } from "@/components/site/ProjectMedia";
 import { ButtonLink } from "@/components/ui/Button";
 import { Markdown } from "@/components/ui/Markdown";
@@ -85,7 +86,7 @@ async function ProjectDetail({ params }: Pick<PageProps<"/projects/[slug]">, "pa
       <ProjectMedia project={project} variant="featured" className="mt-12 h-[300px] rounded-[30px] md:h-[520px]" />
 
       {project.metrics.length > 0 ? (
-        <dl className="mt-5 grid gap-px overflow-hidden rounded-3xl bg-line sm:grid-cols-3">
+        <dl className="shadow-soft mt-5 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3">
           {project.metrics.map((m) => (
             <div key={m.label} className="flex flex-col bg-surface p-6">
               <dt className="order-2 mt-1 text-sm text-muted">{m.label}</dt>
@@ -95,12 +96,18 @@ async function ProjectDetail({ params }: Pick<PageProps<"/projects/[slug]">, "pa
         </dl>
       ) : null}
 
+      {project.flow.length > 0 ? (
+        <div className="mt-5">
+          <ProjectFlow steps={project.flow} />
+        </div>
+      ) : null}
+
       <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_340px]">
-        <div className="rounded-[26px] bg-surface p-7 md:p-12">
+        <div className="shadow-soft rounded-[26px] border border-line bg-surface p-7 md:p-12">
           <Markdown>{project.content}</Markdown>
         </div>
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-[26px] bg-surface p-6">
+        <aside className="lg:sticky lg:top-28 lg:self-start">
+          <div className="shadow-soft rounded-[26px] border border-line bg-surface p-6">
             <h2 className="mb-2 font-display text-lg font-semibold">Thông số</h2>
             <dl className="border-t border-line">
               {project.specs.map((s) => (

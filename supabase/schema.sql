@@ -97,6 +97,7 @@ create table if not exists public.projects (
   tags        text[] not null default '{}',
   specs       jsonb not null default '[]'::jsonb,  -- [{ "label": "Phần cứng", "value": "ESP32-S3" }]
   metrics     jsonb not null default '[]'::jsonb,  -- [{ "value": "97%", "label": "recall" }]
+  flow        text[] not null default '{}',        -- các bước của hệ thống, vẽ thành sơ đồ
   repo_url    text,
   demo_url    text,
   featured    boolean not null default false,
@@ -107,6 +108,7 @@ create table if not exists public.projects (
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );
+alter table public.projects add column if not exists flow text[] not null default '{}';
 create index if not exists projects_list_idx on public.projects(published, sort_order);
 
 -- ---------- social links ---------------------------------------------

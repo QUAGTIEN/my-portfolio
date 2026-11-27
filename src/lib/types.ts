@@ -57,6 +57,8 @@ export type Project = {
   tags: string[];
   specs: Spec[];
   metrics: Stat[];
+  /** Các bước của hệ thống (vd: Camera → YOLOv8-Pose → BiLSTM → ESP32). */
+  flow: string[];
   repo_url: string | null;
   demo_url: string | null;
   featured: boolean;

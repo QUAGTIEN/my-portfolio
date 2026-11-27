@@ -105,6 +105,7 @@ export const SAMPLE_PROJECTS: Project[] = [
       { label: "Phần cứng", value: "Raspberry Pi · camera · ESP32 (còi, LED, TFT)" },
       { label: "Phần mềm", value: "Python · Flask · React + Supabase" },
     ],
+    flow: ["Camera", "YOLOv8-Pose · khung xương", "BiLSTM · 4 trạng thái", "ESP32 · còi + LED", "Telegram + Dashboard"],
     metrics: [
       { value: "4", label: "trạng thái tư thế" },
       { value: "2 s", label: "cửa sổ chuỗi pose" },
@@ -152,6 +153,7 @@ Một agent chạy trên Raspberry Pi đẩy heartbeat, ca ngã và ảnh lên *
       { label: "Phần cứng", value: "ESP32-WROOM-32D (4 MB Flash)" },
       { label: "Dữ liệu", value: "Chest X-Ray (Kaggle, CC BY 4.0)" },
     ],
+    flow: ["Điện thoại chụp X-quang", "Ảnh xám 64×64", "ESP32 · MobileNetV2 int8", "Kết quả trên trang web"],
     metrics: [
       { value: "346 ms", label: "suy luận / ảnh trên ESP32" },
       { value: "0.950", label: "AUC trên tập test" },
@@ -207,6 +209,7 @@ Một thiết bị sàng lọc viêm phổi giá rẻ, không cần internet: to
       { label: "Backend", value: "Firebase Auth + Firestore · Vercel Functions" },
       { label: "Thời gian", value: "08 — 11/2026" },
     ],
+    flow: ["CRM", "Đơn hàng (PO)", "Thiết kế · Mua hàng · Kho", "Sản xuất · Giao hàng", "Kế toán"],
     metrics: [
       { value: "16", label: "phân hệ nghiệp vụ" },
       { value: "React 19", label: "+ TypeScript" },
@@ -250,6 +253,7 @@ CRM, bán hàng, quản lý bán hàng, thiết kế, mua hàng, kho, sản xu�
       { label: "3D & motion", value: "React Three Fiber · GSAP ScrollTrigger" },
       { label: "Thời gian", value: "10/2026" },
     ],
+    flow: ["Người xem cuộn trang", "GSAP ScrollTrigger", "Camera 3D di chuyển", "Tách lớp vật liệu tem nhãn"],
     metrics: [
       { value: "7", label: "trang chính" },
       { value: "3D", label: "hero theo thao tác cuộn" },

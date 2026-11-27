@@ -7,13 +7,14 @@ type Row = { label: string; value: string };
 function sparkPath(seed: number, points = 24) {
   let v = 50;
   let d = "";
+  let lastY = 30;
   for (let i = 0; i < points; i++) {
     v += Math.sin(i * 0.7 + seed) * 8 + Math.cos(i * 1.3 + seed * 2) * 5;
     const x = ((i / (points - 1)) * 200).toFixed(1);
-    const y = Math.min(58, Math.max(2, 60 - v * 0.6)).toFixed(1);
-    d += `${i ? "L" : "M"}${x} ${y}`;
+    lastY = Math.min(58, Math.max(2, 60 - v * 0.6));
+    d += `${i ? "L" : "M"}${x} ${lastY.toFixed(1)}`;
   }
-  return d;
+  return { d, lastY };
 }
 
 /**
@@ -32,6 +33,7 @@ export function DeviceScreen({
   seed?: number;
   className?: string;
 }) {
+  const spark = sparkPath(seed);
   return (
     <div
       aria-hidden
@@ -53,9 +55,22 @@ export function DeviceScreen({
           </div>
         ))}
       </div>
-      <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="block h-14 w-full px-3 pt-2">
-        <path d={sparkPath(seed)} className="stroke-highlight" strokeWidth="1.6" fill="none" vectorEffect="non-scaling-stroke" />
-      </svg>
+      <div className="relative mx-3 mt-2 h-12">
+        <svg
+          viewBox="0 0 200 60"
+          preserveAspectRatio="none"
+          className="block size-full group-hover:motion-safe:animate-[sweep_1.1s_cubic-bezier(0.16,1,0.3,1)]"
+        >
+          <path d={spark.d} className="stroke-highlight" strokeWidth="1.6" fill="none" vectorEffect="non-scaling-stroke" />
+        </svg>
+        {/* Điểm dữ liệu mới nhất "đang chạy" */}
+        <span
+          className="absolute -right-1 size-2 -translate-y-1/2 rounded-full bg-highlight"
+          style={{ top: `${(spark.lastY / 60) * 100}%` }}
+        >
+          <span className="absolute inset-0 rounded-full bg-highlight motion-safe:animate-ping" />
+        </span>
+      </div>
       <div className="px-3 pt-1 pb-3">
         {rows.slice(0, 3).map((r, i) => (
           <div key={r.label} className="flex justify-between gap-2 border-t border-white/[0.07] py-1 text-[7.5px] text-white/55">

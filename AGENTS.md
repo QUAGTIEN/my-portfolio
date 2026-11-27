@@ -16,7 +16,7 @@ Read `docs/PLAN.md` (goals, stack, roadmap) and `docs/STRUCTURE.md` (folders, co
 ## Stack
 
 Next.js 16.4 (App Router, `cacheComponents: true`) · React 19 · TypeScript · Tailwind CSS v4 ·
-Supabase (Postgres, Auth, Storage) via `@supabase/ssr` · react-hook-form + zod · Vercel.
+Supabase (Postgres, Auth, Storage) via `@supabase/ssr` · react-hook-form + zod · `motion` · Vercel.
 
 ## Commands
 
@@ -48,6 +48,7 @@ Supabase (Postgres, Auth, Storage) via `@supabase/ssr` · react-hook-form + zod 
 - Visual style: light, editorial, flat. Large tight headings (Be Vietnam Pro 600), rounded cards
   (`rounded-3xl`), pill nav, black buttons, a highlight colour for status pills. **No neon, no glow,
   no decorative gradients.** Reference: `mockups/v2/index.html`.
+- Motion: purposeful and subtle (import from `motion/react`). Avoid gimmicks that look AI-generated (floating binary, glows, spinning orbits). Every animation must respect prefers-reduced-motion; keep server HTML readable without JS.
 - Font: Be Vietnam Pro (supports Vietnamese diacritics). Do not switch to a font without the `vietnamese` subset.
 - Data access goes through `src/lib/data/*`. Mutations go through Server Actions in `src/lib/actions/*`.
   Every action re-checks that the caller is the admin and never trusts the proxy alone.

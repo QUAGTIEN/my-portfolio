@@ -27,29 +27,29 @@ delete from public.skill_groups;
 delete from public.projects;
 delete from public.social_links;
 
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('47a1d861-e9b7-412b-ae71-c4ec9e77bd85', 'Embedded', 'Firmware cho vi điều khiển và phần cứng cảnh báo tại chỗ.', 'cpu', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('47a1d861-e9b7-412b-ae71-c4ec9e77bd85', 'C/C++ · ESP32', 'Firmware có web server và WiFi riêng, quản lý RAM để chạy model AI trên chip.', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('47a1d861-e9b7-412b-ae71-c4ec9e77bd85', 'PlatformIO', 'Build, nạp, đọc Serial và tự động đánh giá model qua cổng USB.', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('47a1d861-e9b7-412b-ae71-c4ec9e77bd85', 'Ngoại vi', 'Còi, LED, màn hình TFT ST7735 cho hộp cảnh báo té ngã.', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('47a1d861-e9b7-412b-ae71-c4ec9e77bd85', 'Raspberry Pi · Linux', 'Chạy nhận diện realtime với camera, Flask và agent tự khởi động bằng systemd.', 3);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('16864de1-449d-4e51-b550-6372d0c33d84', 'Edge AI', 'Đưa model từ notebook xuống thiết bị có vài trăm KB RAM.', 'brain', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('16864de1-449d-4e51-b550-6372d0c33d84', 'TensorFlow / Keras', 'Train MobileNetV2 phân loại ảnh X-quang 64×64.', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('16864de1-449d-4e51-b550-6372d0c33d84', 'Quantization int8', 'Nén model còn 630 KB, chọn ngưỡng trên tập val, 99.2% khớp nhãn với laptop.', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('16864de1-449d-4e51-b550-6372d0c33d84', 'TFLite Micro', 'Suy luận trên ESP32-WROOM khoảng 346 ms/ảnh, chia RAM tĩnh và heap.', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('16864de1-449d-4e51-b550-6372d0c33d84', 'PyTorch', 'Huấn luyện BiLSTM (FallNet) phân loại chuỗi tư thế.', 3);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('2358eb39-a9ba-41ac-b50f-1c383225696e', 'Computer Vision', 'Hiểu chuyển động của con người từ video theo thời gian thực.', 'eye', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('2358eb39-a9ba-41ac-b50f-1c383225696e', 'YOLOv8-Pose', 'Trích khung xương cho nhiều người cùng lúc từ camera.', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('2358eb39-a9ba-41ac-b50f-1c383225696e', 'Pose tracking', 'Theo dõi từng người độc lập, 66 đặc trưng mỗi bước thời gian.', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('2358eb39-a9ba-41ac-b50f-1c383225696e', 'BiLSTM', 'Phân loại 4 trạng thái từ cửa sổ 2 giây, chia tập tránh rò rỉ dữ liệu.', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('2358eb39-a9ba-41ac-b50f-1c383225696e', 'OpenCV · Python', 'Đọc camera và video, vẽ kết quả, chụp ảnh hiện trường gửi Telegram.', 3);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('5b309b94-87f4-4167-8404-951573615c81', 'Web & Cloud', 'Dashboard và web app để đưa dữ liệu thiết bị tới người dùng.', 'cloud', 3);
-insert into public.skills (group_id, name, detail, sort_order) values ('5b309b94-87f4-4167-8404-951573615c81', 'React · Next.js · TypeScript', 'Dashboard giám sát té ngã, ERP 16 phân hệ và chính portfolio này.', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('5b309b94-87f4-4167-8404-951573615c81', 'Supabase', 'Postgres, Auth, Storage, RLS cho dashboard thiết bị và portfolio.', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('5b309b94-87f4-4167-8404-951573615c81', 'Firebase', 'Auth và Firestore với security rules cho hệ thống ERP.', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('5b309b94-87f4-4167-8404-951573615c81', 'Vercel', 'Deploy web app và serverless functions.', 3);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('3f5f93ee-b618-4270-89d0-4c6ad06285f9', 'Embedded', 'Firmware cho vi điều khiển và phần cứng cảnh báo tại chỗ.', 'cpu', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('3f5f93ee-b618-4270-89d0-4c6ad06285f9', 'C/C++ · ESP32', 'Firmware có web server và WiFi riêng, quản lý RAM để chạy model AI trên chip.', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('3f5f93ee-b618-4270-89d0-4c6ad06285f9', 'PlatformIO', 'Build, nạp, đọc Serial và tự động đánh giá model qua cổng USB.', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('3f5f93ee-b618-4270-89d0-4c6ad06285f9', 'Ngoại vi', 'Còi, LED, màn hình TFT ST7735 cho hộp cảnh báo té ngã.', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('3f5f93ee-b618-4270-89d0-4c6ad06285f9', 'Raspberry Pi · Linux', 'Chạy nhận diện realtime với camera, Flask và agent tự khởi động bằng systemd.', 3);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('4aab44e2-e518-4681-b657-85e53fbad4cb', 'Edge AI', 'Đưa model từ notebook xuống thiết bị có vài trăm KB RAM.', 'brain', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('4aab44e2-e518-4681-b657-85e53fbad4cb', 'TensorFlow / Keras', 'Train MobileNetV2 phân loại ảnh X-quang 64×64.', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('4aab44e2-e518-4681-b657-85e53fbad4cb', 'Quantization int8', 'Nén model còn 630 KB, chọn ngưỡng trên tập val, 99.2% khớp nhãn với laptop.', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('4aab44e2-e518-4681-b657-85e53fbad4cb', 'TFLite Micro', 'Suy luận trên ESP32-WROOM khoảng 346 ms/ảnh, chia RAM tĩnh và heap.', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('4aab44e2-e518-4681-b657-85e53fbad4cb', 'PyTorch', 'Huấn luyện BiLSTM (FallNet) phân loại chuỗi tư thế.', 3);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('acf41d29-d83b-4931-a8f1-2628de077879', 'Computer Vision', 'Hiểu chuyển động của con người từ video theo thời gian thực.', 'eye', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('acf41d29-d83b-4931-a8f1-2628de077879', 'YOLOv8-Pose', 'Trích khung xương cho nhiều người cùng lúc từ camera.', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('acf41d29-d83b-4931-a8f1-2628de077879', 'Pose tracking', 'Theo dõi từng người độc lập, 66 đặc trưng mỗi bước thời gian.', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('acf41d29-d83b-4931-a8f1-2628de077879', 'BiLSTM', 'Phân loại 4 trạng thái từ cửa sổ 2 giây, chia tập tránh rò rỉ dữ liệu.', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('acf41d29-d83b-4931-a8f1-2628de077879', 'OpenCV · Python', 'Đọc camera và video, vẽ kết quả, chụp ảnh hiện trường gửi Telegram.', 3);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('a65a2e43-3bc9-4ea2-bf43-4bb101cb4a94', 'Web & Cloud', 'Dashboard và web app để đưa dữ liệu thiết bị tới người dùng.', 'cloud', 3);
+insert into public.skills (group_id, name, detail, sort_order) values ('a65a2e43-3bc9-4ea2-bf43-4bb101cb4a94', 'React · Next.js · TypeScript', 'Dashboard giám sát té ngã, ERP 16 phân hệ và chính portfolio này.', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('a65a2e43-3bc9-4ea2-bf43-4bb101cb4a94', 'Supabase', 'Postgres, Auth, Storage, RLS cho dashboard thiết bị và portfolio.', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('a65a2e43-3bc9-4ea2-bf43-4bb101cb4a94', 'Firebase', 'Auth và Firestore với security rules cho hệ thống ERP.', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('a65a2e43-3bc9-4ea2-bf43-4bb101cb4a94', 'Vercel', 'Deploy web app và serverless functions.', 3);
 
 insert into public.projects
-  (slug, title, summary, content, cover_url, category, status, tags, specs, metrics,
+  (slug, title, summary, content, cover_url, category, status, tags, specs, metrics, flow,
    repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
 values (
   'fall-detection-system', 'Fall Detection System', 'Phát hiện té ngã cho nhiều người cùng lúc bằng YOLOv8-Pose và BiLSTM. Cảnh báo tại chỗ qua ESP32, gửi ảnh hiện trường qua Telegram và theo dõi trên dashboard realtime.',
@@ -75,11 +75,12 @@ Một agent chạy trên Raspberry Pi đẩy heartbeat, ca ngã và ảnh lên *
   null, 'Computer Vision · AIoT', 'done', array['Computer Vision', 'Edge AI', 'ESP32', 'Raspberry Pi']::text[],
   '[{"label":"Loại","value":"Hệ thống giám sát · AIoT"},{"label":"Mô hình","value":"YOLOv8n-Pose + BiLSTM (FallNet)"},{"label":"Phần cứng","value":"Raspberry Pi · camera · ESP32 (còi, LED, TFT)"},{"label":"Phần mềm","value":"Python · Flask · React + Supabase"}]'::jsonb,
   '[{"value":"4","label":"trạng thái tư thế"},{"value":"2 s","label":"cửa sổ chuỗi pose"},{"value":"10 s","label":"gửi ảnh qua Telegram"}]'::jsonb,
+  array['Camera', 'YOLOv8-Pose · khung xương', 'BiLSTM · 4 trạng thái', 'ESP32 · còi + LED', 'Telegram + Dashboard']::text[],
   null, null, true, true, 0,
   null, null
 );
 insert into public.projects
-  (slug, title, summary, content, cover_url, category, status, tags, specs, metrics,
+  (slug, title, summary, content, cover_url, category, status, tags, specs, metrics, flow,
    repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
 values (
   'pneumonia-detection-esp32', 'Pneumonia Detection on ESP32', 'Mô hình MobileNetV2 int8 chỉ 630 KB chạy trực tiếp trên ESP32. Điện thoại kết nối WiFi của chip, chụp ảnh X-quang và nhận kết quả sau khoảng 350 ms.',
@@ -114,11 +115,12 @@ Một thiết bị sàng lọc viêm phổi giá rẻ, không cần internet: to
   null, 'TinyML · Medical AI', 'done', array['TinyML', 'Edge AI', 'ESP32']::text[],
   '[{"label":"Loại","value":"TinyML · Y tế"},{"label":"Mô hình","value":"MobileNetV2 int8 · 630 KB"},{"label":"Phần cứng","value":"ESP32-WROOM-32D (4 MB Flash)"},{"label":"Dữ liệu","value":"Chest X-Ray (Kaggle, CC BY 4.0)"}]'::jsonb,
   '[{"value":"346 ms","label":"suy luận / ảnh trên ESP32"},{"value":"0.950","label":"AUC trên tập test"},{"value":"98.5%","label":"recall viêm phổi"}]'::jsonb,
+  array['Điện thoại chụp X-quang', 'Ảnh xám 64×64', 'ESP32 · MobileNetV2 int8', 'Kết quả trên trang web']::text[],
   'https://github.com/QUAGTIEN/pneumonia-cv', null, false, true, 1,
   '2026-10-29', '2026-11-10'
 );
 insert into public.projects
-  (slug, title, summary, content, cover_url, category, status, tags, specs, metrics,
+  (slug, title, summary, content, cover_url, category, status, tags, specs, metrics, flow,
    repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
 values (
   'sunflower-erp', 'Sunflower ERP', 'Hệ thống ERP nội bộ cho doanh nghiệp tem nhãn, chạy trọn quy trình từ CRM, đơn hàng, thiết kế, mua hàng, kho, sản xuất đến giao hàng và kế toán.',
@@ -140,11 +142,12 @@ CRM, bán hàng, quản lý bán hàng, thiết kế, mua hàng, kho, sản xu�
   null, 'Web App · ERP', 'live', array['Web App', 'React', 'Firebase']::text[],
   '[{"label":"Loại","value":"Web app nội bộ (ERP)"},{"label":"Frontend","value":"React 19 · TypeScript · Vite"},{"label":"Backend","value":"Firebase Auth + Firestore · Vercel Functions"},{"label":"Thời gian","value":"08 — 11/2026"}]'::jsonb,
   '[{"value":"16","label":"phân hệ nghiệp vụ"},{"value":"React 19","label":"+ TypeScript"},{"value":"Live","label":"trên Vercel"}]'::jsonb,
+  array['CRM', 'Đơn hàng (PO)', 'Thiết kế · Mua hàng · Kho', 'Sản xuất · Giao hàng', 'Kế toán']::text[],
   'https://github.com/QUAGTIEN/sunflower-erp', 'https://sunflower-erp-alpha.vercel.app', false, true, 2,
   '2026-08-08', null
 );
 insert into public.projects
-  (slug, title, summary, content, cover_url, category, status, tags, specs, metrics,
+  (slug, title, summary, content, cover_url, category, status, tags, specs, metrics, flow,
    repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
 values (
   'sunflower-corporate-website', 'Sunflower Corporate Website', 'Website doanh nghiệp B2B cho công ty tem nhãn, có hero 3D cuộn tem nhãn chuyển động theo thao tác cuộn trang.',
@@ -164,6 +167,7 @@ Website giới thiệu doanh nghiệp in tem nhãn và bao bì tại Hà Nội, 
   null, 'Web · 3D', 'live', array['Web App', 'Next.js', 'Three.js']::text[],
   '[{"label":"Loại","value":"Website doanh nghiệp B2B"},{"label":"Stack","value":"Next.js 15 · TypeScript · Tailwind"},{"label":"3D & motion","value":"React Three Fiber · GSAP ScrollTrigger"},{"label":"Thời gian","value":"10/2026"}]'::jsonb,
   '[{"value":"7","label":"trang chính"},{"value":"3D","label":"hero theo thao tác cuộn"},{"value":"Live","label":"trên Vercel"}]'::jsonb,
+  array['Người xem cuộn trang', 'GSAP ScrollTrigger', 'Camera 3D di chuyển', 'Tách lớp vật liệu tem nhãn']::text[],
   'https://github.com/QUAGTIEN/landing-page-sunflower', 'https://landing-page-sunflower.vercel.app', false, true, 3,
   '2026-10-26', null
 );

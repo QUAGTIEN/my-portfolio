@@ -14,7 +14,7 @@ export function FeaturedProject({ project }: { project: Project }) {
         Dự án nổi bật
       </p>
       <Reveal>
-        <article className="shadow-lift grid overflow-hidden rounded-[30px] border border-line bg-surface lg:grid-cols-[1.15fr_0.85fr]">
+        <article className="shadow-lift group grid overflow-hidden rounded-[30px] border border-line bg-surface lg:grid-cols-[1.15fr_0.85fr]">
           <div className="relative">
             <ProjectMedia project={project} variant="featured" className="h-[340px] lg:h-full lg:min-h-[540px]" />
             {metric ? (
