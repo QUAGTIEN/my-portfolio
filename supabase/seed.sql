@@ -1,25 +1,25 @@
 -- =====================================================================
--- Dữ liệu mẫu (sinh tự động từ src/lib/data/sample.ts).
+-- Nội dung portfolio (sinh tự động từ src/lib/data/sample.ts).
 -- Chạy SAU schema.sql. Chạy lại sẽ XOÁ và nạp lại kỹ năng, dự án, liên kết.
 -- =====================================================================
 begin;
 
 update public.profile set
   full_name = 'Quang Tiến',
-  role = 'AIoT Engineer',
-  headline = 'Thiết bị tôi thiết kế, lập trình và *đưa vào* ==vận hành==',
-  intro = 'Tôi xây hệ thống nhúng có trí tuệ nhân tạo: chọn cảm biến, viết firmware, nén model xuống vi điều khiển và nối tất cả lên cloud.',
-  bio = 'Tôi thích đưa model deep learning xuống những con chip chỉ có **vài trăm KB RAM**, để thiết bị tự ra quyết định mà không cần internet.
+  role = 'AI / Embedded Engineer',
+  headline = 'Tôi đưa *AI* từ mô hình xuống ==thiết bị thật==',
+  intro = 'Sinh viên Kỹ thuật Điều khiển và Tự động hoá, Trường Đại học Quốc tế – ĐHQG TP.HCM. Tôi huấn luyện và nén model, viết firmware cho ESP32, rồi nối kết quả lên dashboard web.',
+  bio = 'Tôi thích những hệ thống mà AI không chỉ nằm trong notebook, mà chạy được trên **ESP32, Raspberry Pi** và tạo ra phản ứng ở thế giới thật.
 
-Bắt đầu từ việc nháy một con LED với Arduino năm 2023, giờ tôi làm cả chuỗi: thiết kế mạch, viết firmware, huấn luyện và lượng tử hoá model, dựng hạ tầng MQTT cho hàng trăm node.
+Gần đây tôi nén một mô hình nhận diện viêm phổi xuống 630 KB để chạy ngay trên ESP32, và xây hệ thống phát hiện té ngã nhiều người bằng YOLOv8-Pose kết hợp BiLSTM, có còi báo tại chỗ, ảnh gửi qua Telegram và dashboard theo dõi realtime.
 
-Hiện tại tôi tập trung vào TinyML trên ESP32-S3 và computer vision trên Jetson.',
+Ngoài phần nhúng, tôi cũng làm web: một hệ thống ERP nội bộ và website doanh nghiệp có hero 3D, dùng React, Next.js, Firebase và Supabase.',
   avatar_url = null,
   location = 'TP.HCM',
   cv_url = null,
   open_to_work = true,
-  hero_stats = '[{"value":"12+","label":"thiết bị đã build"},{"value":"200+","label":"node đang vận hành"},{"value":"18KB","label":"model nhỏ nhất"},{"value":"12ms","label":"suy luận trên MCU"}]'::jsonb,
-  facts = '[{"label":"Học vấn","value":"Đại học XYZ"},{"label":"Chuyên ngành","value":"Kỹ thuật máy tính"},{"label":"Ngôn ngữ","value":"Việt · Anh"}]'::jsonb
+  hero_stats = '[{"value":"630KB","label":"model AI chạy trên ESP32"},{"value":"346ms","label":"suy luận 1 ảnh X-quang"},{"value":"98.5%","label":"recall viêm phổi"},{"value":"16","label":"phân hệ ERP đã xây"}]'::jsonb,
+  facts = '[{"label":"Trường","value":"ĐH Quốc tế – ĐHQG TP.HCM"},{"label":"Chuyên ngành","value":"Kỹ thuật Điều khiển & Tự động hoá"},{"label":"Định hướng","value":"AI / Embedded"}]'::jsonb
 where id = 1;
 
 delete from public.skills;
@@ -27,140 +27,153 @@ delete from public.skill_groups;
 delete from public.projects;
 delete from public.social_links;
 
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('3705038d-dfc7-4e36-ac05-ea6e9a444acd', 'Embedded', 'Firmware thời gian thực, tiết kiệm năng lượng, cập nhật OTA.', 'cpu', 0);
-insert into public.skills (group_id, name, sort_order) values ('3705038d-dfc7-4e36-ac05-ea6e9a444acd', 'C/C++', 0);
-insert into public.skills (group_id, name, sort_order) values ('3705038d-dfc7-4e36-ac05-ea6e9a444acd', 'FreeRTOS', 1);
-insert into public.skills (group_id, name, sort_order) values ('3705038d-dfc7-4e36-ac05-ea6e9a444acd', 'ESP-IDF', 2);
-insert into public.skills (group_id, name, sort_order) values ('3705038d-dfc7-4e36-ac05-ea6e9a444acd', 'STM32', 3);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('cac61882-7974-49c5-8a9e-1b556ccfaecb', 'Edge AI', 'Huấn luyện, lượng tử hoá và triển khai model nhỏ gọn.', 'brain', 1);
-insert into public.skills (group_id, name, sort_order) values ('cac61882-7974-49c5-8a9e-1b556ccfaecb', 'PyTorch', 0);
-insert into public.skills (group_id, name, sort_order) values ('cac61882-7974-49c5-8a9e-1b556ccfaecb', 'TFLite Micro', 1);
-insert into public.skills (group_id, name, sort_order) values ('cac61882-7974-49c5-8a9e-1b556ccfaecb', 'TensorRT', 2);
-insert into public.skills (group_id, name, sort_order) values ('cac61882-7974-49c5-8a9e-1b556ccfaecb', 'YOLO', 3);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('6f96f2f7-5e37-4f9f-adf2-035be66d1944', 'Kết nối', 'Giao thức không dây và truyền thông giữa các thiết bị.', 'wifi', 2);
-insert into public.skills (group_id, name, sort_order) values ('6f96f2f7-5e37-4f9f-adf2-035be66d1944', 'MQTT', 0);
-insert into public.skills (group_id, name, sort_order) values ('6f96f2f7-5e37-4f9f-adf2-035be66d1944', 'LoRa', 1);
-insert into public.skills (group_id, name, sort_order) values ('6f96f2f7-5e37-4f9f-adf2-035be66d1944', 'BLE', 2);
-insert into public.skills (group_id, name, sort_order) values ('6f96f2f7-5e37-4f9f-adf2-035be66d1944', 'Modbus', 3);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('eeb34b48-a340-4982-8376-b1aac2298edb', 'Cloud & Web', 'Thu thập, lưu trữ và trực quan hoá dữ liệu.', 'cloud', 3);
-insert into public.skills (group_id, name, sort_order) values ('eeb34b48-a340-4982-8376-b1aac2298edb', 'Supabase', 0);
-insert into public.skills (group_id, name, sort_order) values ('eeb34b48-a340-4982-8376-b1aac2298edb', 'Docker', 1);
-insert into public.skills (group_id, name, sort_order) values ('eeb34b48-a340-4982-8376-b1aac2298edb', 'Grafana', 2);
-insert into public.skills (group_id, name, sort_order) values ('eeb34b48-a340-4982-8376-b1aac2298edb', 'Next.js', 3);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('153e2f83-629a-4e61-883f-648d24bd389d', 'Embedded', 'Firmware cho vi điều khiển, giao tiếp ngoại vi và web server trên chip.', 'cpu', 0);
+insert into public.skills (group_id, name, sort_order) values ('153e2f83-629a-4e61-883f-648d24bd389d', 'C/C++', 0);
+insert into public.skills (group_id, name, sort_order) values ('153e2f83-629a-4e61-883f-648d24bd389d', 'ESP32', 1);
+insert into public.skills (group_id, name, sort_order) values ('153e2f83-629a-4e61-883f-648d24bd389d', 'PlatformIO', 2);
+insert into public.skills (group_id, name, sort_order) values ('153e2f83-629a-4e61-883f-648d24bd389d', 'FreeRTOS', 3);
+insert into public.skills (group_id, name, sort_order) values ('153e2f83-629a-4e61-883f-648d24bd389d', 'I2C · SPI · UART', 4);
+insert into public.skills (group_id, name, sort_order) values ('153e2f83-629a-4e61-883f-648d24bd389d', 'Raspberry Pi', 5);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('68495aee-87a8-40a1-9ef3-72f4181c6048', 'Edge AI', 'Huấn luyện, lượng tử hoá int8 và triển khai model lên thiết bị nhỏ.', 'brain', 1);
+insert into public.skills (group_id, name, sort_order) values ('68495aee-87a8-40a1-9ef3-72f4181c6048', 'TensorFlow / Keras', 0);
+insert into public.skills (group_id, name, sort_order) values ('68495aee-87a8-40a1-9ef3-72f4181c6048', 'TFLite Micro', 1);
+insert into public.skills (group_id, name, sort_order) values ('68495aee-87a8-40a1-9ef3-72f4181c6048', 'PyTorch', 2);
+insert into public.skills (group_id, name, sort_order) values ('68495aee-87a8-40a1-9ef3-72f4181c6048', 'Quantization int8', 3);
+insert into public.skills (group_id, name, sort_order) values ('68495aee-87a8-40a1-9ef3-72f4181c6048', 'MobileNetV2', 4);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('9977f9af-4ea4-4260-b906-dc6352ecceec', 'Computer Vision', 'Nhận diện tư thế, theo dõi nhiều người và phân loại chuỗi thời gian.', 'eye', 2);
+insert into public.skills (group_id, name, sort_order) values ('9977f9af-4ea4-4260-b906-dc6352ecceec', 'OpenCV', 0);
+insert into public.skills (group_id, name, sort_order) values ('9977f9af-4ea4-4260-b906-dc6352ecceec', 'YOLOv8-Pose', 1);
+insert into public.skills (group_id, name, sort_order) values ('9977f9af-4ea4-4260-b906-dc6352ecceec', 'BiLSTM', 2);
+insert into public.skills (group_id, name, sort_order) values ('9977f9af-4ea4-4260-b906-dc6352ecceec', 'Pose tracking', 3);
+insert into public.skills (group_id, name, sort_order) values ('9977f9af-4ea4-4260-b906-dc6352ecceec', 'Python', 4);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('25b9ab06-7c7c-465f-8cf6-4ff6a743c0da', 'Web & Cloud', 'Dashboard, web app và hạ tầng dữ liệu cho hệ thống IoT.', 'cloud', 3);
+insert into public.skills (group_id, name, sort_order) values ('25b9ab06-7c7c-465f-8cf6-4ff6a743c0da', 'React', 0);
+insert into public.skills (group_id, name, sort_order) values ('25b9ab06-7c7c-465f-8cf6-4ff6a743c0da', 'Next.js', 1);
+insert into public.skills (group_id, name, sort_order) values ('25b9ab06-7c7c-465f-8cf6-4ff6a743c0da', 'TypeScript', 2);
+insert into public.skills (group_id, name, sort_order) values ('25b9ab06-7c7c-465f-8cf6-4ff6a743c0da', 'Supabase', 3);
+insert into public.skills (group_id, name, sort_order) values ('25b9ab06-7c7c-465f-8cf6-4ff6a743c0da', 'Firebase', 4);
+insert into public.skills (group_id, name, sort_order) values ('25b9ab06-7c7c-465f-8cf6-4ff6a743c0da', 'Vercel', 5);
 
 insert into public.projects
   (slug, title, summary, content, cover_url, category, status, tags, specs, metrics,
    repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
 values (
-  'fall-detection-wearable', 'Fall Detection Wearable', 'Vòng đeo tay phát hiện té ngã cho người cao tuổi. Model 1D-CNN chạy ngay trên ESP32-S3, gửi cảnh báo qua BLE và MQTT tới app người thân.',
+  'fall-detection-system', 'Fall Detection System', 'Phát hiện té ngã cho nhiều người cùng lúc bằng YOLOv8-Pose và BiLSTM. Cảnh báo tại chỗ qua ESP32, gửi ảnh hiện trường qua Telegram và theo dõi trên dashboard realtime.',
   '## Bài toán
 
-Người cao tuổi sống một mình có thể bị té ngã mà không ai biết. Các thiết bị thương mại đắt và phụ thuộc vào cloud.
+Người cao tuổi hoặc bệnh nhân có thể bị ngã khi ở một mình. Hệ thống cần nhận ra ca ngã ngay lập tức, phân biệt được với việc ngồi hay nằm bình thường, và báo cho người thân kèm bằng chứng.
 
-## Giải pháp
+## Cách hoạt động
 
-- Vòng đeo tay dùng **IMU 6 trục** lấy mẫu 100 Hz.
-- Model **1D-CNN** lượng tử hoá INT8, chạy trực tiếp trên ESP32-S3 với thư viện ESP-NN.
-- Khi phát hiện té ngã, thiết bị rung, gửi cảnh báo qua BLE tới điện thoại và qua MQTT tới dashboard.
+- **YOLOv8n-Pose** trích xuất khung xương cho **nhiều người cùng lúc**, mỗi người được theo dõi độc lập.
+- Mỗi người có một cửa sổ **2 giây** chuỗi tư thế, biến thành **66 đặc trưng** mỗi bước.
+- Mạng **BiLSTM (FallNet)** phân loại 4 trạng thái: `normal`, `sit`, `lie`, `fall`.
+- Dữ liệu train gộp nhiều nguồn (FallVision, GMDCSA24, CCTV, video tự quay) và chia tập để **không rò rỉ dữ liệu**.
 
-## Kết quả
+## Cảnh báo 2 tầng
+
+1. **Ngay lập tức:** gửi lệnh tới **ESP32** để bật còi, đèn LED đỏ và hiển thị trên màn hình TFT.
+2. **Sau 10 giây:** nếu người ngã vẫn bất động, hệ thống chụp ảnh hiện trường và gửi kèm thời điểm ngã qua **Telegram Bot**.
+
+## Dashboard
+
+Một agent chạy trên Raspberry Pi đẩy heartbeat, ca ngã và ảnh lên **Supabase**. Website quản trị (React + Vite) hiển thị camera trực tiếp, xác suất 4 tư thế theo thời gian thực, lịch sử ca ngã, thống kê và trạng thái thiết bị. Khi mất mạng, ca ngã được lưu tạm và gửi bù khi có mạng lại.',
+  null, 'Computer Vision · AIoT', 'done', array['Computer Vision', 'Edge AI', 'ESP32', 'Raspberry Pi']::text[],
+  '[{"label":"Loại","value":"Hệ thống giám sát · AIoT"},{"label":"Mô hình","value":"YOLOv8n-Pose + BiLSTM (FallNet)"},{"label":"Phần cứng","value":"Raspberry Pi · camera · ESP32 (còi, LED, TFT)"},{"label":"Phần mềm","value":"Python · Flask · React + Supabase"}]'::jsonb,
+  '[{"value":"4","label":"trạng thái tư thế"},{"value":"2 s","label":"cửa sổ chuỗi pose"},{"value":"10 s","label":"gửi ảnh qua Telegram"}]'::jsonb,
+  null, null, true, true, 0,
+  null, null
+);
+insert into public.projects
+  (slug, title, summary, content, cover_url, category, status, tags, specs, metrics,
+   repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
+values (
+  'pneumonia-detection-esp32', 'Pneumonia Detection on ESP32', 'Mô hình MobileNetV2 int8 chỉ 630 KB chạy trực tiếp trên ESP32. Điện thoại kết nối WiFi của chip, chụp ảnh X-quang và nhận kết quả sau khoảng 350 ms.',
+  '## Ý tưởng
+
+Một thiết bị sàng lọc viêm phổi giá rẻ, không cần internet: toàn bộ AI chạy trên một con **ESP32-WROOM-32D**. ESP32 tự phát WiFi, điện thoại vào trang web của chip, chụp phim X-quang và nhận kết quả **Bình thường**, **Không chắc chắn** hoặc **Nghi viêm phổi**.
+
+## Pipeline
+
+1. Chia dữ liệu theo bệnh nhân thành train / val / test.
+2. Thu ảnh về 64×64, train **MobileNetV2**.
+3. Lượng tử hoá **int8**, chọn ngưỡng và vùng "không chắc chắn" trên tập val.
+4. Xuất model và giao diện web thành file `.h` cho firmware (PlatformIO + TFLite Micro).
+5. Gửi 624 ảnh test xuống ESP32 thật qua USB để so với kết quả trên laptop.
+
+## Thách thức kỹ thuật
+
+- **Bộ nhớ:** model cần khoảng 125 KB RAM nhưng ESP32 không có vùng liền mạch đủ lớn, nên tách thành 66 KB RAM tĩnh và khoảng 72 KB lấy từ heap.
+- **Chuẩn hoá nằm trong model:** ESP32 chỉ đưa pixel thô vào, không cần xử lý ảnh trên chip.
+- **Tự kiểm tra khi khởi động:** chạy 2 ảnh mẫu và so với kết quả trên laptop.
+
+## Kết quả (624 ảnh test)
 
 | Chỉ số | Giá trị |
 |---|---|
-| Recall | 97% |
-| Thời gian suy luận | 12 ms |
-| Kích thước model | 18 KB |
-| Thời lượng pin | ~5 ngày |
-
-## Bài học
-
-Lượng tử hoá INT8 làm giảm độ chính xác 1.2% nhưng tăng tốc gấp 3 lần. Dữ liệu thật từ người cao tuổi khác nhiều so với dữ liệu mô phỏng.',
-  null, 'Wearable · TinyML', 'testing', array['TinyML', 'ESP32', 'BLE']::text[],
-  '[{"label":"Loại","value":"Thiết bị đeo · TinyML"},{"label":"Vai trò","value":"Phần cứng, firmware, model"},{"label":"Phần cứng","value":"ESP32-S3 · IMU 6 trục · pin 300 mAh"},{"label":"Thời gian","value":"Tháng 9 — 11/2026"}]'::jsonb,
-  '[{"value":"12 ms","label":"inference"},{"value":"97%","label":"recall"},{"value":"18 KB","label":"model"}]'::jsonb,
-  'https://github.com/username', null, true, true, 0,
-  '2026-09-01', null
+| Accuracy | 0.846 |
+| AUC | 0.950 |
+| Recall viêm phổi | 0.985 |
+| Recall bình thường | 0.615 |
+| ESP32 khớp nhãn với laptop | 99.2% |
+| Thời gian chạy | ~346 ms / ảnh |',
+  null, 'TinyML · Medical AI', 'done', array['TinyML', 'Edge AI', 'ESP32']::text[],
+  '[{"label":"Loại","value":"TinyML · Y tế"},{"label":"Mô hình","value":"MobileNetV2 int8 · 630 KB"},{"label":"Phần cứng","value":"ESP32-WROOM-32D (4 MB Flash)"},{"label":"Dữ liệu","value":"Chest X-Ray (Kaggle, CC BY 4.0)"}]'::jsonb,
+  '[{"value":"346 ms","label":"suy luận / ảnh trên ESP32"},{"value":"0.950","label":"AUC trên tập test"},{"value":"98.5%","label":"recall viêm phổi"}]'::jsonb,
+  'https://github.com/QUAGTIEN/pneumonia-cv', null, false, true, 1,
+  '2026-10-29', '2026-11-10'
 );
 insert into public.projects
   (slug, title, summary, content, cover_url, category, status, tags, specs, metrics,
    repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
 values (
-  'smart-farm-monitor', 'Smart Farm Monitor', 'Mạng cảm biến LoRa cho nhà kính, dự đoán thời điểm tưới bằng LSTM.',
+  'sunflower-erp', 'Sunflower ERP', 'Hệ thống ERP nội bộ cho doanh nghiệp tem nhãn, chạy trọn quy trình từ CRM, đơn hàng, thiết kế, mua hàng, kho, sản xuất đến giao hàng và kế toán.',
   '## Tổng quan
 
-16 node cảm biến độ ẩm đất, nhiệt độ và ánh sáng gửi dữ liệu qua LoRa về gateway Raspberry Pi. Gateway chạy model LSTM dự đoán độ ẩm 6 giờ tới để quyết định thời điểm tưới.
+ERP nội bộ cho quy trình kinh doanh và sản xuất tem nhãn của Sunflower:
 
-## Điểm nổi bật
+**CRM → đơn hàng (PO) → thiết kế / mua hàng / kho / sản xuất → giao hàng → kế toán.**
 
-- Node ngủ sâu giữa các lần đo, chạy **6 tháng** với 2 pin AA.
-- Dashboard Grafana cho nông dân theo dõi trên điện thoại.
-- Giải Nhất hội nghị nghiên cứu khoa học sinh viên.',
-  null, 'Agritech · LoRa', 'live', array['IoT Network', 'LoRa', 'LSTM']::text[],
-  '[{"label":"Loại","value":"Mạng cảm biến · Agritech"},{"label":"Vai trò","value":"Trưởng nhóm, firmware, gateway"},{"label":"Phần cứng","value":"ESP32 · SX1276 · Raspberry Pi 4"},{"label":"Thời gian","value":"2025"}]'::jsonb,
-  '[{"value":"94%","label":"accuracy"},{"value":"6 tháng","label":"pin / node"},{"value":"2 km","label":"range"}]'::jsonb,
-  'https://github.com/username', null, false, true, 1,
-  '2025-02-01', '2025-08-01'
+## Các phân hệ
+
+CRM, bán hàng, quản lý bán hàng, thiết kế, mua hàng, kho, sản xuất, giao hàng, kế toán, chấm công, lịch làm việc, chat nội bộ, bản đồ thương mại, danh mục, dashboard và quản trị.
+
+## Kỹ thuật
+
+- SPA **React 19 + TypeScript + Vite**, tổ chức theo từng phân hệ nghiệp vụ.
+- **Firebase Auth + Firestore** với security rules, **Vercel Functions** cho các nghiệp vụ ghi sổ cần transaction.
+- Test bằng `node:test`, phân quyền màn hình theo vai trò.',
+  null, 'Web App · ERP', 'live', array['Web App', 'React', 'Firebase']::text[],
+  '[{"label":"Loại","value":"Web app nội bộ (ERP)"},{"label":"Frontend","value":"React 19 · TypeScript · Vite"},{"label":"Backend","value":"Firebase Auth + Firestore · Vercel Functions"},{"label":"Thời gian","value":"08 — 11/2026"}]'::jsonb,
+  '[{"value":"16","label":"phân hệ nghiệp vụ"},{"value":"React 19","label":"+ TypeScript"},{"value":"Live","label":"trên Vercel"}]'::jsonb,
+  'https://github.com/QUAGTIEN/sunflower-erp', 'https://sunflower-erp-alpha.vercel.app', false, true, 2,
+  '2026-08-08', null
 );
 insert into public.projects
   (slug, title, summary, content, cover_url, category, status, tags, specs, metrics,
    repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
 values (
-  'vision-qc-line', 'Vision QC Line', 'Phát hiện lỗi sản phẩm trên băng chuyền với YOLOv8 + TensorRT trên Jetson.',
+  'sunflower-corporate-website', 'Sunflower Corporate Website', 'Website doanh nghiệp B2B cho công ty tem nhãn, có hero 3D cuộn tem nhãn chuyển động theo thao tác cuộn trang.',
   '## Tổng quan
 
-Camera chụp sản phẩm trên băng chuyền, YOLOv8n đã tối ưu bằng **TensorRT INT8** phát hiện trầy xước và móp méo, rồi điều khiển cơ cấu gạt sản phẩm lỗi.
+Website giới thiệu doanh nghiệp in tem nhãn và bao bì tại Hà Nội, mục tiêu tạo niềm tin, giới thiệu sản phẩm, năng lực và nhận yêu cầu báo giá.
 
-## Tối ưu
+## Thiết kế
 
-- Từ 9 FPS (PyTorch FP32) lên **31 FPS** (TensorRT INT8).
-- Tự gán nhãn bán tự động để giảm thời gian chuẩn bị dữ liệu.',
-  null, 'Vision · Jetson', 'testing', array['Computer Vision', 'Jetson', 'YOLO']::text[],
-  '[{"label":"Loại","value":"Kiểm tra chất lượng · Computer Vision"},{"label":"Vai trò","value":"Huấn luyện model, tối ưu, triển khai"},{"label":"Phần cứng","value":"Jetson Orin Nano · camera công nghiệp"},{"label":"Thời gian","value":"2026"}]'::jsonb,
-  '[{"value":"31 FPS","label":"realtime"},{"value":"0.89","label":"mAP50"},{"value":"10 W","label":"power"}]'::jsonb,
-  'https://github.com/username', null, false, true, 2,
-  '2026-03-01', null
-);
-insert into public.projects
-  (slug, title, summary, content, cover_url, category, status, tags, specs, metrics,
-   repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
-values (
-  'offline-voice-control', 'Offline Voice Control', 'Nhận diện 8 từ khoá tiếng Việt offline, đồng bộ trạng thái với Home Assistant.',
-  '## Tổng quan
+- Phong cách **Refined Industrial Minimalism**: tông ngà, be, xám ấm và than chì, gọn và rõ.
+- **Hero 3D**: một cuộn tem nhãn chân thực trong không gian studio, camera và các lớp vật liệu tách ra theo thao tác cuộn trang.
+- 7 trang: Trang chủ, Giới thiệu, Sản phẩm, Giải pháp, Năng lực, Dự án, Liên hệ & báo giá.
 
-Thiết bị nhận lệnh như "bật đèn", "tắt quạt" hoàn toàn offline. Model keyword spotting dùng đặc trưng MFCC, chạy trên ESP32-S3, gửi lệnh qua MQTT tới Home Assistant.
+## Kỹ thuật
 
-## Dữ liệu
-
-Tự thu hơn 3.000 mẫu giọng nói từ 20 người, thêm nhiễu nền để model chạy ổn trong nhà thật.',
-  null, 'Smart home · KWS', 'done', array['TinyML', 'Smart Home', 'MQTT']::text[],
-  '[{"label":"Loại","value":"Nhận diện giọng nói · Smart home"},{"label":"Vai trò","value":"Thu dữ liệu, model, firmware"},{"label":"Phần cứng","value":"ESP32-S3 · micro I2S INMP441"},{"label":"Thời gian","value":"2025"}]'::jsonb,
-  '[{"value":"<150 ms","label":"phản hồi"},{"value":"8","label":"từ khoá"},{"value":"0","label":"cloud call"}]'::jsonb,
-  'https://github.com/username', null, false, true, 3,
-  '2025-09-01', '2025-12-01'
-);
-insert into public.projects
-  (slug, title, summary, content, cover_url, category, status, tags, specs, metrics,
-   repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
-values (
-  'air-quality-node', 'Air Quality Node', 'Trạm đo bụi mịn PM2.5 và CO₂ chạy năng lượng mặt trời, dự báo chất lượng không khí.',
-  '## Tổng quan
-
-Trạm quan trắc nhỏ gọn đặt ngoài trời, tự cấp nguồn bằng pin mặt trời. Dữ liệu gửi lên Supabase để vẽ bản đồ chất lượng không khí theo khu vực.
-
-## Đang làm
-
-- Thiết kế PCB phiên bản 2 trên KiCad.
-- Thử model dự báo PM2.5 trước 3 giờ.',
-  null, 'Environment · Solar', 'building', array['IoT Network', 'Solar', 'Forecasting']::text[],
-  '[{"label":"Loại","value":"Trạm quan trắc môi trường"},{"label":"Vai trò","value":"Thiết kế PCB, firmware"},{"label":"Phần cứng","value":"ESP32-C6 · PMS7003 · SCD40 · pin mặt trời 6 W"},{"label":"Thời gian","value":"2026 — nay"}]'::jsonb,
-  '[{"value":"PM2.5","label":"· CO₂ · nhiệt độ"},{"value":"6 W","label":"solar"},{"value":"5 phút","label":"chu kỳ đo"}]'::jsonb,
-  'https://github.com/username', null, false, true, 4,
-  '2026-10-01', null
+**Next.js 15**, **React Three Fiber** + Drei cho 3D, **GSAP ScrollTrigger** cho chuyển động, Tailwind CSS cho giao diện.',
+  null, 'Web · 3D', 'live', array['Web App', 'Next.js', 'Three.js']::text[],
+  '[{"label":"Loại","value":"Website doanh nghiệp B2B"},{"label":"Stack","value":"Next.js 15 · TypeScript · Tailwind"},{"label":"3D & motion","value":"React Three Fiber · GSAP ScrollTrigger"},{"label":"Thời gian","value":"10/2026"}]'::jsonb,
+  '[{"value":"7","label":"trang chính"},{"value":"3D","label":"hero theo thao tác cuộn"},{"value":"Live","label":"trên Vercel"}]'::jsonb,
+  'https://github.com/QUAGTIEN/landing-page-sunflower', 'https://landing-page-sunflower.vercel.app', false, true, 3,
+  '2026-10-26', null
 );
 
-insert into public.social_links (platform, label, url, sort_order) values ('github', 'GitHub', 'https://github.com/username', 0);
-insert into public.social_links (platform, label, url, sort_order) values ('linkedin', 'LinkedIn', 'https://linkedin.com/in/username', 1);
-insert into public.social_links (platform, label, url, sort_order) values ('facebook', 'Facebook', 'https://facebook.com/username', 2);
-insert into public.social_links (platform, label, url, sort_order) values ('email', 'Email', 'mailto:you@example.com', 3);
+insert into public.social_links (platform, label, url, sort_order) values ('github', 'GitHub', 'https://github.com/QUAGTIEN', 0);
 
 commit;

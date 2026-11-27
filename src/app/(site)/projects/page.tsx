@@ -25,8 +25,8 @@ export default async function ProjectsPage() {
           Dự án tôi đã thiết kế, build và <span className="text-accent">triển khai</span>
         </h1>
         <p className="text-lg leading-relaxed text-muted">
-          Thiết bị đeo, mạng cảm biến, computer vision và smart home. Mỗi thẻ ghi rõ dự án là gì, tôi
-          làm phần nào và kết quả đo được.
+          AI chạy trên vi điều khiển, computer vision và các web app thực tế. Mỗi thẻ ghi rõ dự án là
+          gì, dùng công nghệ nào và kết quả đo được.
         </p>
       </div>
       <ProjectGrid

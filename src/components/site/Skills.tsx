@@ -1,4 +1,4 @@
-import { BrainCircuit, Cloud, Code, Cpu, Wifi, type LucideIcon } from "lucide-react";
+import { BrainCircuit, Cloud, Code, Cpu, ScanEye, Wifi, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import type { SkillGroupWithSkills } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -11,6 +11,7 @@ const ICONS: Record<string, LucideIcon> = {
   wifi: Wifi,
   cloud: Cloud,
   code: Code,
+  eye: ScanEye,
 };
 
 export function Skills({ groups }: { groups: SkillGroupWithSkills[] }) {
@@ -19,7 +20,7 @@ export function Skills({ groups }: { groups: SkillGroupWithSkills[] }) {
       <SectionHeader
         label="02 · Kỹ năng"
         title="Từ con chip đến đám mây"
-        note={`${groups.length} lớp của một hệ thống AIoT`}
+        note={`${groups.length} nhóm kỹ năng chính`}
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {groups.map((g, i) => {

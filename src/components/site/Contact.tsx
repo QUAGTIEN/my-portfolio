@@ -24,7 +24,7 @@ export function Contact({ links }: { links: SocialLink[] }) {
               Cùng xây một thiết bị <span className="text-highlight">thông minh hơn.</span>
             </h2>
             <p className="mt-5 mb-8 max-w-md text-[17px] leading-relaxed text-white/60">
-              Tôi đang tìm cơ hội thực tập và fresher về Embedded AI / IoT. Nhắn tôi qua bất kỳ kênh nào bên cạnh.
+              Tôi đang tìm cơ hội về AI / Embedded. Nhắn tôi qua bất kỳ kênh nào bên cạnh.
             </p>
             {email ? (
               <ButtonLink href={email.url} variant="highlight">

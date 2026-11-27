@@ -13,15 +13,18 @@ const components: Components = {
   ),
   p: ({ children }) => <p className="mb-4 text-[17px] leading-relaxed text-muted">{children}</p>,
   strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
-  ul: ({ children }) => <ul className="mb-5 space-y-2 text-[17px] text-muted">{children}</ul>,
-  ol: ({ children }) => (
-    <ol className="mb-5 list-decimal space-y-2 pl-5 text-[17px] text-muted">{children}</ol>
-  ),
-  li: ({ children }) => (
-    <li className="relative pl-5 before:absolute before:top-[0.7em] before:left-0 before:h-0.5 before:w-2.5 before:bg-highlight">
+  // Gạch cam chỉ cho danh sách không đánh số; danh sách đánh số dùng số mặc định.
+  ul: ({ children }) => (
+    <ul className="mb-5 space-y-2 text-[17px] text-muted [&>li]:relative [&>li]:pl-5 [&>li]:before:absolute [&>li]:before:top-[0.7em] [&>li]:before:left-0 [&>li]:before:h-0.5 [&>li]:before:w-2.5 [&>li]:before:bg-highlight">
       {children}
-    </li>
+    </ul>
   ),
+  ol: ({ children }) => (
+    <ol className="mb-5 list-decimal space-y-2 pl-5 text-[17px] text-muted marker:font-semibold marker:text-accent">
+      {children}
+    </ol>
+  ),
+  li: ({ children }) => <li>{children}</li>,
   a: ({ href, children }) => (
     <a href={href} className="font-medium text-ink underline decoration-highlight decoration-2 underline-offset-4">
       {children}

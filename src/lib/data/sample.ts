@@ -1,5 +1,5 @@
-// Dữ liệu mẫu cho Giai đoạn 1. Giai đoạn 2 sẽ thay bằng dữ liệu đọc từ Supabase.
-// Toàn bộ nội dung dưới đây là MẪU, cần thay bằng thông tin thật.
+// Nội dung portfolio. Dùng khi chưa cấu hình Supabase, và là nguồn để sinh supabase/seed.sql.
+// Khi đã có Supabase, nội dung hiển thị được đọc từ database (sửa trong Table Editor hoặc trang admin).
 import type { Profile, Project, SkillGroupWithSkills, SocialLink } from "@/lib/types";
 
 const NOW = "2026-11-27T00:00:00.000Z";
@@ -7,95 +7,87 @@ const NOW = "2026-11-27T00:00:00.000Z";
 export const SAMPLE_PROFILE: Profile = {
   id: 1,
   full_name: "Quang Tiến",
-  role: "AIoT Engineer",
-  headline: "Thiết bị tôi thiết kế, lập trình và *đưa vào* ==vận hành==",
+  role: "AI / Embedded Engineer",
+  headline: "Tôi đưa *AI* từ mô hình xuống ==thiết bị thật==",
   intro:
-    "Tôi xây hệ thống nhúng có trí tuệ nhân tạo: chọn cảm biến, viết firmware, nén model xuống vi điều khiển và nối tất cả lên cloud.",
+    "Sinh viên Kỹ thuật Điều khiển và Tự động hoá, Trường Đại học Quốc tế – ĐHQG TP.HCM. Tôi huấn luyện và nén model, viết firmware cho ESP32, rồi nối kết quả lên dashboard web.",
   bio: [
-    "Tôi thích đưa model deep learning xuống những con chip chỉ có **vài trăm KB RAM**, để thiết bị tự ra quyết định mà không cần internet.",
-    "Bắt đầu từ việc nháy một con LED với Arduino năm 2023, giờ tôi làm cả chuỗi: thiết kế mạch, viết firmware, huấn luyện và lượng tử hoá model, dựng hạ tầng MQTT cho hàng trăm node.",
-    "Hiện tại tôi tập trung vào TinyML trên ESP32-S3 và computer vision trên Jetson.",
+    "Tôi thích những hệ thống mà AI không chỉ nằm trong notebook, mà chạy được trên **ESP32, Raspberry Pi** và tạo ra phản ứng ở thế giới thật.",
+    "Gần đây tôi nén một mô hình nhận diện viêm phổi xuống 630 KB để chạy ngay trên ESP32, và xây hệ thống phát hiện té ngã nhiều người bằng YOLOv8-Pose kết hợp BiLSTM, có còi báo tại chỗ, ảnh gửi qua Telegram và dashboard theo dõi realtime.",
+    "Ngoài phần nhúng, tôi cũng làm web: một hệ thống ERP nội bộ và website doanh nghiệp có hero 3D, dùng React, Next.js, Firebase và Supabase.",
   ].join("\n\n"),
   avatar_url: null,
   location: "TP.HCM",
   cv_url: null,
   open_to_work: true,
   hero_stats: [
-    { value: "12+", label: "thiết bị đã build" },
-    { value: "200+", label: "node đang vận hành" },
-    { value: "18KB", label: "model nhỏ nhất" },
-    { value: "12ms", label: "suy luận trên MCU" },
+    { value: "630KB", label: "model AI chạy trên ESP32" },
+    { value: "346ms", label: "suy luận 1 ảnh X-quang" },
+    { value: "98.5%", label: "recall viêm phổi" },
+    { value: "16", label: "phân hệ ERP đã xây" },
   ],
   facts: [
-    { label: "Học vấn", value: "Đại học XYZ" },
-    { label: "Chuyên ngành", value: "Kỹ thuật máy tính" },
-    { label: "Ngôn ngữ", value: "Việt · Anh" },
+    { label: "Trường", value: "ĐH Quốc tế – ĐHQG TP.HCM" },
+    { label: "Chuyên ngành", value: "Kỹ thuật Điều khiển & Tự động hoá" },
+    { label: "Định hướng", value: "AI / Embedded" },
   ],
   updated_at: NOW,
 };
 
+function group(
+  id: string,
+  name: string,
+  description: string,
+  icon: string,
+  sort_order: number,
+  skills: string[],
+): SkillGroupWithSkills {
+  return {
+    id,
+    name,
+    description,
+    icon,
+    sort_order,
+    updated_at: NOW,
+    skills: skills.map((s, i) => ({ id: `${id}-${i}`, group_id: id, name: s, sort_order: i })),
+  };
+}
+
 export const SAMPLE_SKILL_GROUPS: SkillGroupWithSkills[] = [
-  {
-    id: "sg-embedded",
-    name: "Embedded",
-    description: "Firmware thời gian thực, tiết kiệm năng lượng, cập nhật OTA.",
-    icon: "cpu",
-    sort_order: 0,
-    updated_at: NOW,
-    skills: ["C/C++", "FreeRTOS", "ESP-IDF", "STM32"].map((name, i) => ({
-      id: `s-emb-${i}`,
-      group_id: "sg-embedded",
-      name,
-      sort_order: i,
-    })),
-  },
-  {
-    id: "sg-edge-ai",
-    name: "Edge AI",
-    description: "Huấn luyện, lượng tử hoá và triển khai model nhỏ gọn.",
-    icon: "brain",
-    sort_order: 1,
-    updated_at: NOW,
-    skills: ["PyTorch", "TFLite Micro", "TensorRT", "YOLO"].map((name, i) => ({
-      id: `s-ai-${i}`,
-      group_id: "sg-edge-ai",
-      name,
-      sort_order: i,
-    })),
-  },
-  {
-    id: "sg-connectivity",
-    name: "Kết nối",
-    description: "Giao thức không dây và truyền thông giữa các thiết bị.",
-    icon: "wifi",
-    sort_order: 2,
-    updated_at: NOW,
-    skills: ["MQTT", "LoRa", "BLE", "Modbus"].map((name, i) => ({
-      id: `s-con-${i}`,
-      group_id: "sg-connectivity",
-      name,
-      sort_order: i,
-    })),
-  },
-  {
-    id: "sg-cloud",
-    name: "Cloud & Web",
-    description: "Thu thập, lưu trữ và trực quan hoá dữ liệu.",
-    icon: "cloud",
-    sort_order: 3,
-    updated_at: NOW,
-    skills: ["Supabase", "Docker", "Grafana", "Next.js"].map((name, i) => ({
-      id: `s-cl-${i}`,
-      group_id: "sg-cloud",
-      name,
-      sort_order: i,
-    })),
-  },
+  group("sg-embedded", "Embedded", "Firmware cho vi điều khiển, giao tiếp ngoại vi và web server trên chip.", "cpu", 0, [
+    "C/C++",
+    "ESP32",
+    "PlatformIO",
+    "FreeRTOS",
+    "I2C · SPI · UART",
+    "Raspberry Pi",
+  ]),
+  group("sg-edge-ai", "Edge AI", "Huấn luyện, lượng tử hoá int8 và triển khai model lên thiết bị nhỏ.", "brain", 1, [
+    "TensorFlow / Keras",
+    "TFLite Micro",
+    "PyTorch",
+    "Quantization int8",
+    "MobileNetV2",
+  ]),
+  group("sg-vision", "Computer Vision", "Nhận diện tư thế, theo dõi nhiều người và phân loại chuỗi thời gian.", "eye", 2, [
+    "OpenCV",
+    "YOLOv8-Pose",
+    "BiLSTM",
+    "Pose tracking",
+    "Python",
+  ]),
+  group("sg-web", "Web & Cloud", "Dashboard, web app và hạ tầng dữ liệu cho hệ thống IoT.", "cloud", 3, [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Supabase",
+    "Firebase",
+    "Vercel",
+  ]),
 ];
 
 const base = {
   cover_url: null,
-  repo_url: "https://github.com/username",
   demo_url: null,
   published: true,
   created_at: NOW,
@@ -106,188 +98,191 @@ export const SAMPLE_PROJECTS: Project[] = [
   {
     ...base,
     id: "p-fall",
-    slug: "fall-detection-wearable",
-    title: "Fall Detection Wearable",
+    slug: "fall-detection-system",
+    title: "Fall Detection System",
     summary:
-      "Vòng đeo tay phát hiện té ngã cho người cao tuổi. Model 1D-CNN chạy ngay trên ESP32-S3, gửi cảnh báo qua BLE và MQTT tới app người thân.",
-    category: "Wearable · TinyML",
-    status: "testing",
-    tags: ["TinyML", "ESP32", "BLE"],
+      "Phát hiện té ngã cho nhiều người cùng lúc bằng YOLOv8-Pose và BiLSTM. Cảnh báo tại chỗ qua ESP32, gửi ảnh hiện trường qua Telegram và theo dõi trên dashboard realtime.",
+    category: "Computer Vision · AIoT",
+    status: "done",
+    tags: ["Computer Vision", "Edge AI", "ESP32", "Raspberry Pi"],
     specs: [
-      { label: "Loại", value: "Thiết bị đeo · TinyML" },
-      { label: "Vai trò", value: "Phần cứng, firmware, model" },
-      { label: "Phần cứng", value: "ESP32-S3 · IMU 6 trục · pin 300 mAh" },
-      { label: "Thời gian", value: "Tháng 9 — 11/2026" },
+      { label: "Loại", value: "Hệ thống giám sát · AIoT" },
+      { label: "Mô hình", value: "YOLOv8n-Pose + BiLSTM (FallNet)" },
+      { label: "Phần cứng", value: "Raspberry Pi · camera · ESP32 (còi, LED, TFT)" },
+      { label: "Phần mềm", value: "Python · Flask · React + Supabase" },
     ],
     metrics: [
-      { value: "12 ms", label: "inference" },
-      { value: "97%", label: "recall" },
-      { value: "18 KB", label: "model" },
+      { value: "4", label: "trạng thái tư thế" },
+      { value: "2 s", label: "cửa sổ chuỗi pose" },
+      { value: "10 s", label: "gửi ảnh qua Telegram" },
     ],
+    // Repo đang private: để null cho tới khi repo được public.
+    repo_url: null,
     featured: true,
     sort_order: 0,
-    started_at: "2026-09-01",
+    started_at: null,
     ended_at: null,
     content: `## Bài toán
 
-Người cao tuổi sống một mình có thể bị té ngã mà không ai biết. Các thiết bị thương mại đắt và phụ thuộc vào cloud.
+Người cao tuổi hoặc bệnh nhân có thể bị ngã khi ở một mình. Hệ thống cần nhận ra ca ngã ngay lập tức, phân biệt được với việc ngồi hay nằm bình thường, và báo cho người thân kèm bằng chứng.
 
-## Giải pháp
+## Cách hoạt động
 
-- Vòng đeo tay dùng **IMU 6 trục** lấy mẫu 100 Hz.
-- Model **1D-CNN** lượng tử hoá INT8, chạy trực tiếp trên ESP32-S3 với thư viện ESP-NN.
-- Khi phát hiện té ngã, thiết bị rung, gửi cảnh báo qua BLE tới điện thoại và qua MQTT tới dashboard.
+- **YOLOv8n-Pose** trích xuất khung xương cho **nhiều người cùng lúc**, mỗi người được theo dõi độc lập.
+- Mỗi người có một cửa sổ **2 giây** chuỗi tư thế, biến thành **66 đặc trưng** mỗi bước.
+- Mạng **BiLSTM (FallNet)** phân loại 4 trạng thái: \`normal\`, \`sit\`, \`lie\`, \`fall\`.
+- Dữ liệu train gộp nhiều nguồn (FallVision, GMDCSA24, CCTV, video tự quay) và chia tập để **không rò rỉ dữ liệu**.
 
-## Kết quả
+## Cảnh báo 2 tầng
+
+1. **Ngay lập tức:** gửi lệnh tới **ESP32** để bật còi, đèn LED đỏ và hiển thị trên màn hình TFT.
+2. **Sau 10 giây:** nếu người ngã vẫn bất động, hệ thống chụp ảnh hiện trường và gửi kèm thời điểm ngã qua **Telegram Bot**.
+
+## Dashboard
+
+Một agent chạy trên Raspberry Pi đẩy heartbeat, ca ngã và ảnh lên **Supabase**. Website quản trị (React + Vite) hiển thị camera trực tiếp, xác suất 4 tư thế theo thời gian thực, lịch sử ca ngã, thống kê và trạng thái thiết bị. Khi mất mạng, ca ngã được lưu tạm và gửi bù khi có mạng lại.`,
+  },
+  {
+    ...base,
+    id: "p-pneumonia",
+    slug: "pneumonia-detection-esp32",
+    title: "Pneumonia Detection on ESP32",
+    summary:
+      "Mô hình MobileNetV2 int8 chỉ 630 KB chạy trực tiếp trên ESP32. Điện thoại kết nối WiFi của chip, chụp ảnh X-quang và nhận kết quả sau khoảng 350 ms.",
+    category: "TinyML · Medical AI",
+    status: "done",
+    tags: ["TinyML", "Edge AI", "ESP32"],
+    specs: [
+      { label: "Loại", value: "TinyML · Y tế" },
+      { label: "Mô hình", value: "MobileNetV2 int8 · 630 KB" },
+      { label: "Phần cứng", value: "ESP32-WROOM-32D (4 MB Flash)" },
+      { label: "Dữ liệu", value: "Chest X-Ray (Kaggle, CC BY 4.0)" },
+    ],
+    metrics: [
+      { value: "346 ms", label: "suy luận / ảnh trên ESP32" },
+      { value: "0.950", label: "AUC trên tập test" },
+      { value: "98.5%", label: "recall viêm phổi" },
+    ],
+    repo_url: "https://github.com/QUAGTIEN/pneumonia-cv",
+    featured: false,
+    sort_order: 1,
+    started_at: "2026-10-29",
+    ended_at: "2026-11-10",
+    content: `## Ý tưởng
+
+Một thiết bị sàng lọc viêm phổi giá rẻ, không cần internet: toàn bộ AI chạy trên một con **ESP32-WROOM-32D**. ESP32 tự phát WiFi, điện thoại vào trang web của chip, chụp phim X-quang và nhận kết quả **Bình thường**, **Không chắc chắn** hoặc **Nghi viêm phổi**.
+
+## Pipeline
+
+1. Chia dữ liệu theo bệnh nhân thành train / val / test.
+2. Thu ảnh về 64×64, train **MobileNetV2**.
+3. Lượng tử hoá **int8**, chọn ngưỡng và vùng "không chắc chắn" trên tập val.
+4. Xuất model và giao diện web thành file \`.h\` cho firmware (PlatformIO + TFLite Micro).
+5. Gửi 624 ảnh test xuống ESP32 thật qua USB để so với kết quả trên laptop.
+
+## Thách thức kỹ thuật
+
+- **Bộ nhớ:** model cần khoảng 125 KB RAM nhưng ESP32 không có vùng liền mạch đủ lớn, nên tách thành 66 KB RAM tĩnh và khoảng 72 KB lấy từ heap.
+- **Chuẩn hoá nằm trong model:** ESP32 chỉ đưa pixel thô vào, không cần xử lý ảnh trên chip.
+- **Tự kiểm tra khi khởi động:** chạy 2 ảnh mẫu và so với kết quả trên laptop.
+
+## Kết quả (624 ảnh test)
 
 | Chỉ số | Giá trị |
 |---|---|
-| Recall | 97% |
-| Thời gian suy luận | 12 ms |
-| Kích thước model | 18 KB |
-| Thời lượng pin | ~5 ngày |
-
-## Bài học
-
-Lượng tử hoá INT8 làm giảm độ chính xác 1.2% nhưng tăng tốc gấp 3 lần. Dữ liệu thật từ người cao tuổi khác nhiều so với dữ liệu mô phỏng.`,
+| Accuracy | 0.846 |
+| AUC | 0.950 |
+| Recall viêm phổi | 0.985 |
+| Recall bình thường | 0.615 |
+| ESP32 khớp nhãn với laptop | 99.2% |
+| Thời gian chạy | ~346 ms / ảnh |`,
   },
   {
     ...base,
-    id: "p-farm",
-    slug: "smart-farm-monitor",
-    title: "Smart Farm Monitor",
-    summary: "Mạng cảm biến LoRa cho nhà kính, dự đoán thời điểm tưới bằng LSTM.",
-    category: "Agritech · LoRa",
+    id: "p-erp",
+    slug: "sunflower-erp",
+    title: "Sunflower ERP",
+    summary:
+      "Hệ thống ERP nội bộ cho doanh nghiệp tem nhãn, chạy trọn quy trình từ CRM, đơn hàng, thiết kế, mua hàng, kho, sản xuất đến giao hàng và kế toán.",
+    category: "Web App · ERP",
     status: "live",
-    tags: ["IoT Network", "LoRa", "LSTM"],
+    tags: ["Web App", "React", "Firebase"],
     specs: [
-      { label: "Loại", value: "Mạng cảm biến · Agritech" },
-      { label: "Vai trò", value: "Trưởng nhóm, firmware, gateway" },
-      { label: "Phần cứng", value: "ESP32 · SX1276 · Raspberry Pi 4" },
-      { label: "Thời gian", value: "2025" },
+      { label: "Loại", value: "Web app nội bộ (ERP)" },
+      { label: "Frontend", value: "React 19 · TypeScript · Vite" },
+      { label: "Backend", value: "Firebase Auth + Firestore · Vercel Functions" },
+      { label: "Thời gian", value: "08 — 11/2026" },
     ],
     metrics: [
-      { value: "94%", label: "accuracy" },
-      { value: "6 tháng", label: "pin / node" },
-      { value: "2 km", label: "range" },
+      { value: "16", label: "phân hệ nghiệp vụ" },
+      { value: "React 19", label: "+ TypeScript" },
+      { value: "Live", label: "trên Vercel" },
     ],
-    featured: false,
-    sort_order: 1,
-    started_at: "2025-02-01",
-    ended_at: "2025-08-01",
-    content: `## Tổng quan
-
-16 node cảm biến độ ẩm đất, nhiệt độ và ánh sáng gửi dữ liệu qua LoRa về gateway Raspberry Pi. Gateway chạy model LSTM dự đoán độ ẩm 6 giờ tới để quyết định thời điểm tưới.
-
-## Điểm nổi bật
-
-- Node ngủ sâu giữa các lần đo, chạy **6 tháng** với 2 pin AA.
-- Dashboard Grafana cho nông dân theo dõi trên điện thoại.
-- Giải Nhất hội nghị nghiên cứu khoa học sinh viên.`,
-  },
-  {
-    ...base,
-    id: "p-vision",
-    slug: "vision-qc-line",
-    title: "Vision QC Line",
-    summary: "Phát hiện lỗi sản phẩm trên băng chuyền với YOLOv8 + TensorRT trên Jetson.",
-    category: "Vision · Jetson",
-    status: "testing",
-    tags: ["Computer Vision", "Jetson", "YOLO"],
-    specs: [
-      { label: "Loại", value: "Kiểm tra chất lượng · Computer Vision" },
-      { label: "Vai trò", value: "Huấn luyện model, tối ưu, triển khai" },
-      { label: "Phần cứng", value: "Jetson Orin Nano · camera công nghiệp" },
-      { label: "Thời gian", value: "2026" },
-    ],
-    metrics: [
-      { value: "31 FPS", label: "realtime" },
-      { value: "0.89", label: "mAP50" },
-      { value: "10 W", label: "power" },
-    ],
+    repo_url: "https://github.com/QUAGTIEN/sunflower-erp",
+    demo_url: "https://sunflower-erp-alpha.vercel.app",
     featured: false,
     sort_order: 2,
-    started_at: "2026-03-01",
+    started_at: "2026-08-08",
     ended_at: null,
     content: `## Tổng quan
 
-Camera chụp sản phẩm trên băng chuyền, YOLOv8n đã tối ưu bằng **TensorRT INT8** phát hiện trầy xước và móp méo, rồi điều khiển cơ cấu gạt sản phẩm lỗi.
+ERP nội bộ cho quy trình kinh doanh và sản xuất tem nhãn của Sunflower:
 
-## Tối ưu
+**CRM → đơn hàng (PO) → thiết kế / mua hàng / kho / sản xuất → giao hàng → kế toán.**
 
-- Từ 9 FPS (PyTorch FP32) lên **31 FPS** (TensorRT INT8).
-- Tự gán nhãn bán tự động để giảm thời gian chuẩn bị dữ liệu.`,
+## Các phân hệ
+
+CRM, bán hàng, quản lý bán hàng, thiết kế, mua hàng, kho, sản xuất, giao hàng, kế toán, chấm công, lịch làm việc, chat nội bộ, bản đồ thương mại, danh mục, dashboard và quản trị.
+
+## Kỹ thuật
+
+- SPA **React 19 + TypeScript + Vite**, tổ chức theo từng phân hệ nghiệp vụ.
+- **Firebase Auth + Firestore** với security rules, **Vercel Functions** cho các nghiệp vụ ghi sổ cần transaction.
+- Test bằng \`node:test\`, phân quyền màn hình theo vai trò.`,
   },
   {
     ...base,
-    id: "p-voice",
-    slug: "offline-voice-control",
-    title: "Offline Voice Control",
-    summary: "Nhận diện 8 từ khoá tiếng Việt offline, đồng bộ trạng thái với Home Assistant.",
-    category: "Smart home · KWS",
-    status: "done",
-    tags: ["TinyML", "Smart Home", "MQTT"],
+    id: "p-landing",
+    slug: "sunflower-corporate-website",
+    title: "Sunflower Corporate Website",
+    summary:
+      "Website doanh nghiệp B2B cho công ty tem nhãn, có hero 3D cuộn tem nhãn chuyển động theo thao tác cuộn trang.",
+    category: "Web · 3D",
+    status: "live",
+    tags: ["Web App", "Next.js", "Three.js"],
     specs: [
-      { label: "Loại", value: "Nhận diện giọng nói · Smart home" },
-      { label: "Vai trò", value: "Thu dữ liệu, model, firmware" },
-      { label: "Phần cứng", value: "ESP32-S3 · micro I2S INMP441" },
-      { label: "Thời gian", value: "2025" },
+      { label: "Loại", value: "Website doanh nghiệp B2B" },
+      { label: "Stack", value: "Next.js 15 · TypeScript · Tailwind" },
+      { label: "3D & motion", value: "React Three Fiber · GSAP ScrollTrigger" },
+      { label: "Thời gian", value: "10/2026" },
     ],
     metrics: [
-      { value: "<150 ms", label: "phản hồi" },
-      { value: "8", label: "từ khoá" },
-      { value: "0", label: "cloud call" },
+      { value: "7", label: "trang chính" },
+      { value: "3D", label: "hero theo thao tác cuộn" },
+      { value: "Live", label: "trên Vercel" },
     ],
+    repo_url: "https://github.com/QUAGTIEN/landing-page-sunflower",
+    demo_url: "https://landing-page-sunflower.vercel.app",
     featured: false,
     sort_order: 3,
-    started_at: "2025-09-01",
-    ended_at: "2025-12-01",
-    content: `## Tổng quan
-
-Thiết bị nhận lệnh như "bật đèn", "tắt quạt" hoàn toàn offline. Model keyword spotting dùng đặc trưng MFCC, chạy trên ESP32-S3, gửi lệnh qua MQTT tới Home Assistant.
-
-## Dữ liệu
-
-Tự thu hơn 3.000 mẫu giọng nói từ 20 người, thêm nhiễu nền để model chạy ổn trong nhà thật.`,
-  },
-  {
-    ...base,
-    id: "p-air",
-    slug: "air-quality-node",
-    title: "Air Quality Node",
-    summary: "Trạm đo bụi mịn PM2.5 và CO₂ chạy năng lượng mặt trời, dự báo chất lượng không khí.",
-    category: "Environment · Solar",
-    status: "building",
-    tags: ["IoT Network", "Solar", "Forecasting"],
-    specs: [
-      { label: "Loại", value: "Trạm quan trắc môi trường" },
-      { label: "Vai trò", value: "Thiết kế PCB, firmware" },
-      { label: "Phần cứng", value: "ESP32-C6 · PMS7003 · SCD40 · pin mặt trời 6 W" },
-      { label: "Thời gian", value: "2026 — nay" },
-    ],
-    metrics: [
-      { value: "PM2.5", label: "· CO₂ · nhiệt độ" },
-      { value: "6 W", label: "solar" },
-      { value: "5 phút", label: "chu kỳ đo" },
-    ],
-    featured: false,
-    sort_order: 4,
-    started_at: "2026-10-01",
+    started_at: "2026-10-26",
     ended_at: null,
     content: `## Tổng quan
 
-Trạm quan trắc nhỏ gọn đặt ngoài trời, tự cấp nguồn bằng pin mặt trời. Dữ liệu gửi lên Supabase để vẽ bản đồ chất lượng không khí theo khu vực.
+Website giới thiệu doanh nghiệp in tem nhãn và bao bì tại Hà Nội, mục tiêu tạo niềm tin, giới thiệu sản phẩm, năng lực và nhận yêu cầu báo giá.
 
-## Đang làm
+## Thiết kế
 
-- Thiết kế PCB phiên bản 2 trên KiCad.
-- Thử model dự báo PM2.5 trước 3 giờ.`,
+- Phong cách **Refined Industrial Minimalism**: tông ngà, be, xám ấm và than chì, gọn và rõ.
+- **Hero 3D**: một cuộn tem nhãn chân thực trong không gian studio, camera và các lớp vật liệu tách ra theo thao tác cuộn trang.
+- 7 trang: Trang chủ, Giới thiệu, Sản phẩm, Giải pháp, Năng lực, Dự án, Liên hệ & báo giá.
+
+## Kỹ thuật
+
+**Next.js 15**, **React Three Fiber** + Drei cho 3D, **GSAP ScrollTrigger** cho chuyển động, Tailwind CSS cho giao diện.`,
   },
 ];
 
 export const SAMPLE_LINKS: SocialLink[] = [
-  { id: "l-gh", platform: "github", label: "GitHub", url: "https://github.com/username", sort_order: 0 },
-  { id: "l-in", platform: "linkedin", label: "LinkedIn", url: "https://linkedin.com/in/username", sort_order: 1 },
-  { id: "l-fb", platform: "facebook", label: "Facebook", url: "https://facebook.com/username", sort_order: 2 },
-  { id: "l-mail", platform: "email", label: "Email", url: "mailto:you@example.com", sort_order: 3 },
+  { id: "l-gh", platform: "github", label: "GitHub", url: "https://github.com/QUAGTIEN", sort_order: 0 },
 ];
