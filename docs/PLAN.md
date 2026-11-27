@@ -114,10 +114,14 @@ Mẫu nằm trong `.env.example`. **Không commit `.env.local`.**
   - Kiểm tra quyền admin nằm ở schema `private` (`private.is_admin()`, `private.app_admin`), không lộ qua API
   - Policy ghi tách riêng insert/update/delete cho `authenticated`. Advisor: không còn cảnh báo WARN
   - `src/lib/data/*` đọc Supabase; nếu thiếu biến môi trường thì tự dùng `sample.ts`
-  - **Còn lại:** thêm email admin vào `private.app_admin` (làm ở Giai đoạn 3)
-- [ ] **Giai đoạn 3: Xác thực admin.** `/admin/login`, `src/proxy.ts`, layout admin, đăng xuất
-- [ ] **Giai đoạn 4: CRUD admin.** Profile, Skills (sắp xếp), Projects (upload ảnh, markdown preview), Links, `updateTag`
-- [ ] **Giai đoạn 5: Hoàn thiện.** SEO (metadata, OG image, sitemap, robots), 404, kiểm tra Lighthouse, deploy Vercel, tên miền
+  - **Còn lại:** thêm email admin vào `private.app_admin` (làm ở Giai đoạn 5)
+
+> **Thứ tự mới (27/11/2026):** hoàn thiện website public trước, phần admin làm sau cùng.
+> Trong lúc chưa có admin, nội dung được sửa trực tiếp trong Supabase → Table Editor.
+
+- [ ] **Giai đoạn 3: Nội dung thật.** Thay dữ liệu mẫu bằng thông tin thật: hồ sơ, ảnh chân dung, CV, dự án, ảnh dự án, link mạng xã hội
+- [ ] **Giai đoạn 4: Hoàn thiện website + deploy.** SEO (metadata, OG image, sitemap, robots), favicon, 404, kiểm tra Lighthouse và accessibility, deploy Vercel, tên miền
+- [ ] **Giai đoạn 5: Admin.** Đăng nhập (`/admin/login`, `src/proxy.ts`), CRUD Profile / Skills / Projects (upload ảnh, markdown preview) / Links, `updateTag` để trang public cập nhật ngay
 
 ## 9. Câu hỏi còn mở
 
