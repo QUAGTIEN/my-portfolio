@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, Download, FileText, MapPin } from "lucide-react";
+import { ArrowRight, Download, FileText } from "lucide-react";
 import type { Profile } from "@/lib/types";
 import { Jetson3DShowcase } from "./Jetson3DShowcase";
 
@@ -42,19 +42,14 @@ export function Hero({ profile }: { profile: Profile }) {
       <div className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-1 flex-col justify-center px-5 pt-28 pb-8 md:px-12 md:pt-32">
         <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4">
           <div className="relative z-10">
-            <div className="motion-safe:animate-[fade-up_0.65s_cubic-bezier(0.16,1,0.3,1)_both] inline-flex items-center gap-2 rounded-full border border-highlight/45 bg-highlight/15 px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.12em] text-white/95 uppercase backdrop-blur-sm">
-              <span className="size-1.5 rounded-full bg-highlight" aria-hidden />
-              AI · Embedded · Robotics
-            </div>
-
-            <h1 className="mt-5 font-display text-[clamp(48px,7.2vw,96px)] leading-[0.98] font-semibold tracking-[-0.04em] text-white">
+            <h1 className="font-display text-[clamp(52px,7.6vw,100px)] leading-[0.98] font-semibold tracking-[-0.04em] text-white">
               <RiseLine delay={0} className="sm:whitespace-nowrap">
                 {profile.full_name}
                 <span className="text-highlight">.</span>
               </RiseLine>
               <RiseLine
                 delay={70}
-                className="mt-1.5 text-[clamp(28px,4.4vw,56px)] leading-[1.06] tracking-[-0.035em] text-white/70"
+                className="mt-2 text-[clamp(30px,4.5vw,58px)] leading-[1.06] tracking-[-0.035em] text-white/70"
               >
                 {profile.role}
                 <span className="text-highlight">.</span>
@@ -62,27 +57,8 @@ export function Hero({ profile }: { profile: Profile }) {
             </h1>
 
             <div
-              className="motion-safe:animate-[fade-up_0.75s_cubic-bezier(0.16,1,0.3,1)_both] mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[12.5px] text-white/75"
-              style={{ animationDelay: "130ms" }}
-            >
-              {profile.open_to_work ? (
-                <span className="inline-flex items-center gap-2 text-white">
-                  <span className="size-2 rounded-full bg-online" aria-hidden />
-                  Open to work
-                </span>
-              ) : null}
-              {profile.location ? (
-                <span className="inline-flex items-center gap-1">
-                  <MapPin className="size-3.5 text-highlight" aria-hidden />
-                  {profile.location}
-                </span>
-              ) : null}
-              <span>EDGE AI · ESP32 · COMPUTER VISION</span>
-            </div>
-
-            <div
-              className="motion-safe:animate-[fade-up_0.8s_cubic-bezier(0.16,1,0.3,1)_both] mt-8 flex flex-wrap gap-3"
-              style={{ animationDelay: "200ms" }}
+              className="motion-safe:animate-[fade-up_0.8s_cubic-bezier(0.16,1,0.3,1)_both] mt-9 flex flex-wrap gap-3"
+              style={{ animationDelay: "160ms" }}
             >
               <a
                 href="#projects"
@@ -110,14 +86,14 @@ export function Hero({ profile }: { profile: Profile }) {
             </div>
           </div>
 
-          {/* Khối ảnh thật NVIDIA Jetson Nano tách nền + hiệu ứng 3D Parallax đa lớp */}
+          {/* Khối ảnh thật NVIDIA Jetson Nano cầm kéo xoay & nghiêng 3D */}
           <div className="relative z-10 lg:-ml-4">
             <Jetson3DShowcase />
           </div>
         </div>
       </div>
 
-      {/* Thanh thông tin cá nhân kính tối/trắng gọn gàng neo sát đáy màn hình Hero */}
+      {/* Thanh thông tin cá nhân gọn gàng neo sát đáy màn hình Hero */}
       <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 pb-7 md:px-12 md:pb-10">
         <div className="flex flex-col gap-5 rounded-[24px] border border-white/15 bg-surface/95 p-5 text-ink shadow-[0_24px_60px_-20px_rgb(0_0_0/0.55)] backdrop-blur-md sm:flex-row sm:items-center md:px-8 md:py-5">
           {profile.avatar_url ? (

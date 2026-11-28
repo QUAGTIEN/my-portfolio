@@ -29,12 +29,12 @@ function SocialButtons({ links }: { links: SocialLink[] }) {
 function Brand({ name, role }: { name: string; role: string }) {
   return (
     <Link href="/" className="group flex items-center gap-3" aria-label={`${name}, trang chủ`}>
-      <span className="grid size-9 place-items-center rounded-[10px] bg-ink transition-transform duration-300 group-hover:-rotate-6 group-data-[tone=dark]/hdr:bg-white/10 group-data-[tone=dark]/hdr:ring-1 group-data-[tone=dark]/hdr:ring-white/15">
-        <svg viewBox="0 0 40 40" className="size-6" fill="none" aria-hidden>
-          <path d="M11 8v10a6 6 0 0 0 6 6h12M11 32v-8" className="stroke-white" strokeWidth="3" strokeLinecap="round" />
-          <circle cx="11" cy="8" r="4" className="fill-ink stroke-white" strokeWidth="3" />
-          <circle cx="11" cy="32" r="4" className="fill-ink stroke-white" strokeWidth="3" />
-          <circle cx="30" cy="24" r="5" className="fill-highlight" />
+      <span className="grid size-9 place-items-center rounded-[10px] bg-ink transition-transform duration-300 group-hover:-rotate-6 group-data-[tone=dark]/hdr:bg-white/10 group-data-[tone=dark]/hdr:ring-1 group-data-[tone=dark]/hdr:ring-white/20">
+        <svg viewBox="0 0 64 64" className="size-7" fill="none" aria-hidden>
+          <circle cx="23.5" cy="31.5" r="11.5" className="stroke-white" strokeWidth="5.4" />
+          <path d="M27.5 36.5L35 44" className="stroke-highlight" strokeWidth="5.4" strokeLinecap="round" />
+          <path d="M36 20H52.5M44.25 20V44" className="stroke-white" strokeWidth="5.4" strokeLinecap="round" />
+          <circle cx="51.5" cy="42.5" r="3" className="fill-highlight" />
         </svg>
       </span>
       <span className="leading-tight">

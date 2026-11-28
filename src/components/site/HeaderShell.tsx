@@ -41,11 +41,9 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
         "group/hdr sticky top-0 z-40 border-b backdrop-blur-xl transition-[background-color,border-color,color] duration-300",
         overDark
           ? scrolled
-            ? "border-white/10 bg-screen/75 text-white"
+            ? "border-white/10 bg-screen/80 text-white shadow-[0_8px_28px_-12px_rgb(0_0_0/0.6)]"
             : "border-transparent bg-screen/0 text-white"
-          : scrolled
-            ? "border-line bg-bg/90 text-ink"
-            : "border-transparent bg-bg/0 text-ink",
+          : "border-line bg-surface/95 text-ink shadow-[0_6px_24px_-12px_rgb(10_10_10/0.14)]",
       )}
     >
       <div className="relative mx-auto flex h-[68px] max-w-[1240px] items-center gap-4 px-5 md:px-12">{children}</div>

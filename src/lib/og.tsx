@@ -28,14 +28,15 @@ export async function ogFonts() {
   ];
 }
 
-/** Logo mạch điện (giống components/site/Logo.tsx). */
+/** Logo monogram QT (giống src/app/icon.svg và Header.tsx). */
 export function OgLogo({ size = 44 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
-      <path d="M10 8v10a6 6 0 0 0 6 6h14M10 32v-8" stroke={OG.ink} strokeWidth="3" strokeLinecap="round" />
-      <circle cx="10" cy="8" r="4.5" fill={OG.bg} stroke={OG.ink} strokeWidth="3" />
-      <circle cx="10" cy="32" r="4.5" fill={OG.bg} stroke={OG.ink} strokeWidth="3" />
-      <circle cx="31" cy="24" r="5.5" fill={OG.orange} />
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none">
+      <rect width="64" height="64" rx="16" fill={OG.ink} />
+      <circle cx="23.5" cy="31.5" r="11.5" stroke="#ffffff" strokeWidth="5.2" />
+      <path d="M27.5 36.5L35 44" stroke={OG.orange} strokeWidth="5.2" strokeLinecap="round" />
+      <path d="M36 20H52.5M44.25 20V44" stroke="#ffffff" strokeWidth="5.2" strokeLinecap="round" />
+      <circle cx="51.5" cy="42.5" r="2.8" fill={OG.orange} />
     </svg>
   );
 }

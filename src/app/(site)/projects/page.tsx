@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProjectCard } from "@/components/site/ProjectCard";
+import { getProjectDomains, ProjectCard } from "@/components/site/ProjectCard";
 import { ProjectGrid } from "@/components/site/ProjectGrid";
 import { getProjects } from "@/lib/data/projects";
 
@@ -36,8 +36,12 @@ export default async function ProjectsPage() {
         </p>
       </div>
       <ProjectGrid
-        maxFilters={6}
-        items={projects.map((p) => ({ id: p.id, tags: p.tags, card: <ProjectCard project={p} /> }))}
+        items={projects.map((p, i) => ({
+          id: p.id,
+          domains: getProjectDomains(p),
+          card: <ProjectCard project={p} index={i} />,
+          wideCard: <ProjectCard project={p} index={i} wide />,
+        }))}
       />
     </section>
   );
