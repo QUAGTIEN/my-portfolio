@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Download, FileText, MapPin } from "lucide-react";
 import type { Profile } from "@/lib/types";
-import { Hero3DBoard } from "./Hero3DBoard";
+import { Jetson3DShowcase } from "./Jetson3DShowcase";
 
 /** Một dòng chữ trồi lên từ dưới mặt nạ. */
 function RiseLine({ children, delay, className }: { children: React.ReactNode; delay: number; className?: string }) {
@@ -110,15 +110,9 @@ export function Hero({ profile }: { profile: Profile }) {
             </div>
           </div>
 
-          {/* Khối 3D VENTUNO Q nổi ở tiền cảnh bên phải */}
-          <div className="relative z-10 lg:-ml-8">
-            <div className="pointer-events-none absolute top-0 right-0 z-20 hidden rounded-2xl border border-white/15 bg-screen/75 px-3.5 py-2 font-mono text-[10.5px] backdrop-blur-md sm:block">
-              <span className="block text-white/50">HARDWARE · 3D</span>
-              <span className="mt-0.5 flex items-center gap-1.5 font-semibold text-white">
-                VENTUNO Q · 40 TOPS <span className="text-online">OK</span>
-              </span>
-            </div>
-            <Hero3DBoard />
+          {/* Khối ảnh thật NVIDIA Jetson Nano tách nền + hiệu ứng 3D Parallax đa lớp */}
+          <div className="relative z-10 lg:-ml-4">
+            <Jetson3DShowcase />
           </div>
         </div>
       </div>
