@@ -48,7 +48,6 @@ export default async function HomePage() {
             id: p.id,
             domains: getProjectDomains(p),
             card: <ProjectCard project={p} index={i} />,
-            wideCard: <ProjectCard project={p} index={i} wide />,
           }))}
           totalCount={projects.length}
           showAllLink={projects.length > shown.length}

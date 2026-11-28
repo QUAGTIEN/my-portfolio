@@ -9,7 +9,6 @@ export type GridItem = {
   id: string;
   domains: ProjectDomain[];
   card: React.ReactNode;
-  wideCard?: React.ReactNode;
 };
 
 const FILTERS: { id: "all" | ProjectDomain; label: string }[] = [
@@ -20,7 +19,7 @@ const FILTERS: { id: "all" | ProjectDomain; label: string }[] = [
 ];
 
 /**
- * Lưới dự án Bento bất đối xứng kết hợp bộ lọc 4 nhóm chuẩn:
+ * Lưới dự án 3 cột bằng nhau (đồng đều, dễ quét mắt) kết hợp bộ lọc 4 nhóm chuẩn:
  * Tất cả · Dự án IT · IoT · Edge AI.
  */
 export function ProjectGrid({
@@ -36,23 +35,6 @@ export function ProjectGrid({
 
   const visible = filter === "all" ? items : items.filter((it) => it.domains.includes(filter));
   const total = totalCount ?? items.length;
-  const useBento = filter === "all" && visible.length >= 4;
-
-  // Nhịp Bento 12 cột: hàng 1 (7+5), hàng 2 (5+7), hàng 3 (6+6) — không thừa ô trống
-  const spanClass = (i: number) => {
-    if (!useBento) return "lg:col-span-6";
-    const pattern = [
-      "lg:col-span-7",
-      "lg:col-span-5",
-      "lg:col-span-5",
-      "lg:col-span-7",
-      "lg:col-span-6",
-      "lg:col-span-6",
-    ];
-    return pattern[i % pattern.length];
-  };
-
-  const isWideSlot = (i: number) => useBento && (i % 6 === 0 || i % 6 === 3);
 
   return (
     <>
@@ -96,15 +78,12 @@ export function ProjectGrid({
         </p>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-12">
-        {visible.map((it, i) => {
-          const wide = isWideSlot(i);
-          return (
-            <div key={it.id} className={spanClass(i)}>
-              {wide && it.wideCard ? it.wideCard : it.card}
-            </div>
-          );
-        })}
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {visible.map((it) => (
+          <div key={it.id} className="h-full">
+            {it.card}
+          </div>
+        ))}
       </div>
 
       {visible.length === 0 ? <p className="py-10 text-center text-muted">Chưa có dự án nào trong nhóm này.</p> : null}
