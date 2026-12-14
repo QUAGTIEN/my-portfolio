@@ -48,6 +48,16 @@ export default async function HomePage() {
             id: p.id,
             domains: getProjectDomains(p),
             card: <ProjectCard project={p} index={i} />,
+            ring: {
+              id: p.id,
+              slug: p.slug,
+              title: p.title,
+              summary: p.summary,
+              category: p.category,
+              cover_url: p.cover_url,
+              demo_url: p.demo_url,
+              metric: p.metrics[0],
+            },
           }))}
           totalCount={projects.length}
           showAllLink={projects.length > shown.length}
