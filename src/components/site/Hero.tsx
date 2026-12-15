@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Download, FileText } from "lucide-react";
 import type { Profile } from "@/lib/types";
-import { Jetson3DShowcase } from "./Jetson3DShowcase";
+import { RoboticWireframeHero } from "./RoboticWireframeHero";
 
 /** Một dòng chữ trồi lên từ dưới mặt nạ. */
 function RiseLine({ children, delay, className }: { children: React.ReactNode; delay: number; className?: string }) {
@@ -24,7 +24,7 @@ export function Hero({ profile }: { profile: Profile }) {
       data-surface="dark"
       className="relative left-1/2 -mt-[68px] -ml-[50vw] flex min-h-[100svh] w-screen flex-col justify-between overflow-hidden bg-screen text-white"
     >
-      {/* Lớp ảnh nền vi mạch AI phủ toàn màn hình (sáng rõ ở nửa phải, tối mượt ở nửa trái) */}
+      {/* Lớp ảnh nền vi mạch AI phủ toàn màn hình */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <Image
           src="/images/hero-ai-chip.webp"
@@ -32,15 +32,15 @@ export function Hero({ profile }: { profile: Profile }) {
           fill
           priority
           sizes="100vw"
-          className="scale-[1.03] object-cover object-center opacity-80 blur-[2px]"
+          className="scale-[1.03] object-cover object-center opacity-65 blur-[2.5px]"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(95deg,rgb(10_13_18/0.9)_0%,rgb(10_13_18/0.74)_42%,rgb(10_13_18/0.30)_76%,rgb(10_13_18/0.52)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_13_18/0.55)_0%,transparent_24%,transparent_72%,rgb(10_13_18/0.82)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(95deg,rgb(10_13_18/0.92)_0%,rgb(10_13_18/0.78)_44%,rgb(10_13_18/0.45)_78%,rgb(10_13_18/0.62)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_13_18/0.58)_0%,transparent_24%,transparent_72%,rgb(10_13_18/0.88)_100%)]" />
       </div>
 
       {/* Nội dung chính căn giữa theo lưới 1240px */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-1 flex-col justify-center px-5 pt-28 pb-8 md:px-12 md:pt-32">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-1 flex-col justify-center px-5 pt-24 pb-4 md:px-12 md:pt-28">
+        <div className="grid items-center gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-4">
           <div className="relative z-10">
             <h1 className="font-display text-[clamp(52px,7.6vw,100px)] leading-[0.98] font-semibold tracking-[-0.04em] text-white">
               <RiseLine delay={0} className="sm:whitespace-nowrap">
@@ -86,34 +86,36 @@ export function Hero({ profile }: { profile: Profile }) {
             </div>
           </div>
 
-          {/* Khối ảnh thật NVIDIA Jetson Nano cầm kéo xoay & nghiêng 3D */}
-          <div className="relative z-10 lg:-ml-4">
-            <Jetson3DShowcase />
+          {/* Khối 3D Cánh tay robot kim loại bạc kẹp quả cầu Wireframe xoay 360° chứa lõi chip */}
+          <div className="relative z-10 lg:-mr-6">
+            <RoboticWireframeHero />
           </div>
         </div>
       </div>
 
-      {/* Thanh thông tin cá nhân gọn gàng neo sát đáy màn hình Hero */}
+      {/* Thanh thông tin cá nhân kính tối mờ hài hòa với nền Hero */}
       <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 pb-7 md:px-12 md:pb-10">
-        <div className="flex flex-col gap-5 rounded-[24px] border border-white/15 bg-surface/95 p-5 text-ink shadow-[0_24px_60px_-20px_rgb(0_0_0/0.55)] backdrop-blur-md sm:flex-row sm:items-center md:px-8 md:py-5">
+        <div className="flex flex-col gap-5 rounded-[24px] border border-white/15 bg-white/[0.06] p-5 text-white shadow-[0_24px_60px_-20px_rgb(0_0_0/0.55)] backdrop-blur-xl sm:flex-row sm:items-center md:px-8 md:py-5">
           {profile.avatar_url ? (
-            <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl border border-line bg-tint sm:size-18">
+            <div className="relative size-14 shrink-0 overflow-hidden rounded-2xl border border-white/20 bg-white/10 sm:size-16">
               <Image
                 src={profile.avatar_url}
                 alt={`Ảnh ${profile.full_name}`}
                 fill
                 priority
-                sizes="72px"
+                sizes="64px"
                 className="object-cover"
               />
             </div>
           ) : null}
 
-          <dl className="grid min-w-0 flex-1 gap-4 sm:grid-cols-3 sm:gap-8">
-            {profile.facts.map((f) => (
-              <div key={f.label} className="min-w-0">
-                <dt className="font-mono text-[11px] font-medium tracking-[0.12em] text-accent uppercase">{f.label}</dt>
-                <dd className="mt-1 text-[15px] leading-snug font-medium text-ink">{f.value}</dd>
+          <dl className="grid min-w-0 flex-1 gap-4 sm:grid-cols-3 sm:gap-8 sm:divide-x sm:divide-white/12">
+            {profile.facts.map((f, i) => (
+              <div key={f.label} className={i > 0 ? "min-w-0 sm:pl-8" : "min-w-0"}>
+                <dt className="font-mono text-[10.5px] font-medium tracking-[0.14em] text-highlight uppercase">
+                  {f.label}
+                </dt>
+                <dd className="mt-1 text-[14.5px] leading-snug font-medium text-white/95">{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -122,7 +124,7 @@ export function Hero({ profile }: { profile: Profile }) {
             <a
               href={profile.cv_url}
               download
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-line px-4 py-2.5 font-mono text-xs font-medium text-ink transition hover:border-highlight hover:text-accent"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 font-mono text-xs font-medium text-white transition hover:border-highlight hover:text-highlight"
             >
               <Download className="size-3.5" aria-hidden /> Tải CV
             </a>
