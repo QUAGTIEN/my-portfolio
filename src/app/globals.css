@@ -5,24 +5,49 @@
  * Đổi bảng màu: chỉ sửa các giá trị dưới đây. Xem docs/PLAN.md mục 3.
  */
 @theme {
-  --color-bg: #f7f8fa;
+  --color-bg: #fffaf3;              /* trắng kem ấm, để màu cam tươi hơn */
   --color-surface: #ffffff;
   --color-ink: #0a0a0a;
-  --color-muted: #525866;
-  --color-line: #e4e7ec;
+  --color-muted: #5c554e;
+  --color-line: #efe5d8;
   --color-accent: #c24100;          /* chữ nhỏ: đạt > 4.5:1 trên nền sáng và trên trắng */
   --color-accent-display: #ea580c;  /* chữ lớn (tiêu đề, số liệu): cam tươi sáng, nổi bật */
   --color-highlight: #ff5f00;       /* nền, pill, khối highlight, chi tiết trang trí */
   --color-on-highlight: #ffffff;
-  --color-tint: #f1f3f6;
+  --color-tint: #fbf1e5;
   --color-screen: #0f0f0f;
   --color-online: #16a34a;          /* chấm "sẵn sàng nhận việc" */
-  --color-steel: #eef0f4;           /* khung menu "nhôm sáng" */
-  --color-steel-line: #dfe3ea;
+  --color-steel: #f8efe4;           /* khung menu sáng */
+  --color-steel-line: #ecdfce;
 
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
+}
+
+/*
+ * Màu riêng cho từng nhóm kỹ năng. --hue: mảng màu tươi (chữ trên đó dùng text-ink),
+ * --hue-soft: nền nhạt, --hue-deep: chữ và cạnh đậm (đạt > 4.5:1 trên --hue-soft).
+ */
+@utility hue-orange {
+  --hue: #ff6a13;
+  --hue-soft: #fff1e6;
+  --hue-deep: #b03c00;
+}
+@utility hue-teal {
+  --hue: #16bfae;
+  --hue-soft: #e4f9f5;
+  --hue-deep: #0a675d;
+}
+@utility hue-blue {
+  --hue: #559fff;
+  --hue-soft: #eaf3ff;
+  --hue-deep: #1c52ad;
+}
+@utility hue-yellow {
+  --hue: #ffc021;
+  --hue-soft: #fff7dd;
+  --hue-deep: #805200;
 }
 
 /* Bóng mềm 2 lớp cho thẻ: viền tiếp xúc + bóng đổ rộng */

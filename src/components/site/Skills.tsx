@@ -16,7 +16,7 @@ export function Skills({ groups }: { groups: SkillGroupWithSkills[] }) {
           </h2>
         </div>
         <p className="font-mono text-xs text-muted md:text-right">
-          Kéo ngang hoặc bấm vào màn hình để xoay 3D · Rê chuột để tạm dừng
+          Kéo ngang hoặc bấm vào thẻ để xoay<span className="hidden md:inline"> · Rê chuột để tạm dừng</span>
         </p>
       </Reveal>
       <SkillsCarousel3D groups={groups} />

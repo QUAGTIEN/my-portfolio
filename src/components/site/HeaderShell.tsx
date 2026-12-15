@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 /**
  * Khung header:
  * - Trên trang chủ khi đang ở vùng Hero tối: trong suốt, chữ trắng (data-tone="dark").
- * - Khi cuộn xuống qua Hero hoặc ở các trang con nền sáng: nền sáng mờ #f7f8fa/90, chữ đen.
+ * - Khi cuộn xuống qua Hero hoặc ở các trang con nền sáng: nền kem đặc (không để hero tối lộ xám qua lớp mờ), chữ đen.
  */
 export function HeaderShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -43,7 +43,7 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
           ? scrolled
             ? "border-white/10 bg-screen/80 text-white shadow-[0_8px_28px_-12px_rgb(0_0_0/0.6)]"
             : "border-transparent bg-screen/0 text-white"
-          : "border-line bg-surface/95 text-ink shadow-[0_6px_24px_-12px_rgb(10_10_10/0.14)]",
+          : "border-line bg-bg text-ink shadow-[0_6px_24px_-12px_rgb(10_10_10/0.14)]",
       )}
     >
       <div className="relative mx-auto flex h-[68px] max-w-[1240px] items-center gap-4 px-5 md:px-12">{children}</div>
