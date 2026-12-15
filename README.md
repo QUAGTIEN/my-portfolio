@@ -26,7 +26,7 @@ npm run dev                  # http://localhost:3000
 
 ## Supabase
 
-Project đang dùng: `my-portfolio` (ref `hejoczffggzxwmgmewjp`, Singapore). Đã chạy `schema.sql` và `seed.sql`.
+Project đang dùng: `porfolio` (ref `imtbomvxggqdbtonkwlp`, eu-west-1). Đã chạy `schema.sql` và `seed.sql`.
 
 Nếu chưa có `.env.local`, website **tự dùng dữ liệu mẫu** trong `src/lib/data/sample.ts`.
 

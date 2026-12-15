@@ -111,7 +111,7 @@ Mẫu nằm trong `.env.example`. **Không commit `.env.local`.**
   - Tiêu đề hero hỗ trợ cú pháp `*chữ*` (màu nhấn) và `==chữ==` (khối highlight)
   - Dự án chưa có ảnh bìa sẽ tự vẽ màn hình dashboard từ `metrics` và `specs`
 - [x] **Giai đoạn 2: Kết nối Supabase.** Tạo project, chạy `schema.sql`, seed, chuyển `src/lib/data` sang đọc DB, tạo bucket `media`
-  - Project `my-portfolio` (ref `hejoczffggzxwmgmewjp`, ap-southeast-1, gói Free)
+  - Project `porfolio` (ref `imtbomvxggqdbtonkwlp`, eu-west-1, gói Free)
   - Kiểm tra quyền admin nằm ở schema `private` (`private.is_admin()`, `private.app_admin`), không lộ qua API
   - Policy ghi tách riêng insert/update/delete cho `authenticated`. Advisor: không còn cảnh báo WARN
   - `src/lib/data/*` đọc Supabase; nếu thiếu biến môi trường thì tự dùng `sample.ts`

@@ -218,7 +218,7 @@ Robot di động sáu bánh dùng để gom rác trên mặt đất. Chổi qué
 ## Cơ khí
 
 - Hệ treo **rocker-bogie** giúp sáu bánh bám đất khi địa hình không phẳng.
-- Toàn bộ khung, hệ treo, băng chuyền và cụm chổi được dựng mô hình 3D trước khi lắp.
+- Khung, hệ treo, băng chuyền và cụm chổi đều có mô hình 3D.
 
 ## Điều khiển
 
