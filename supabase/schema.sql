@@ -135,6 +135,12 @@ drop trigger if exists projects_updated on public.projects;
 create trigger projects_updated before update on public.projects
   for each row execute function public.set_updated_at();
 
+-- ---------- API grants -----------------------------------------------
+-- Dự án Supabase mới không tự cấp quyền bảng cho API. RLS bên dưới vẫn quyết định từng dòng.
+grant usage on schema public to anon, authenticated;
+grant select on public.profile, public.skill_groups, public.skills, public.projects, public.social_links to anon, authenticated;
+grant insert, update, delete on public.profile, public.skill_groups, public.skills, public.projects, public.social_links to authenticated;
+
 -- ---------- Row Level Security ---------------------------------------
 alter table public.profile      enable row level security;
 alter table public.skill_groups enable row level security;

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Download, FileText } from "lucide-react";
 import type { Profile } from "@/lib/types";
-import { RoboticWireframeHero } from "./RoboticWireframeHero";
+import { HeroRobot } from "./hero-robot/HeroRobot";
 
 /** Một dòng chữ trồi lên từ dưới mặt nạ. */
 function RiseLine({ children, delay, className }: { children: React.ReactNode; delay: number; className?: string }) {
@@ -38,10 +38,10 @@ export function Hero({ profile }: { profile: Profile }) {
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_13_18/0.58)_0%,transparent_24%,transparent_72%,rgb(10_13_18/0.88)_100%)]" />
       </div>
 
-      {/* Nội dung chính căn giữa theo lưới 1240px */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-1 flex-col justify-center px-5 pt-24 pb-4 md:px-12 md:pt-28">
-        <div className="grid items-center gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-4">
-          <div className="relative z-10">
+      {/* Nội dung chính căn giữa theo lưới 1240px. Trên desktop, khối 3D nằm dưới lớp này nên phần trống phải cho chuột đi qua. */}
+      <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[1240px] flex-col justify-center px-5 pt-24 pb-4 md:px-12 md:pt-28 lg:flex-1">
+        <div className="grid items-center lg:grid-cols-[0.95fr_1.05fr]">
+          <div className="pointer-events-auto relative">
             <h1 className="font-display text-[clamp(52px,7.6vw,100px)] leading-[0.98] font-semibold tracking-[-0.04em] text-white">
               <RiseLine delay={0} className="sm:whitespace-nowrap">
                 {profile.full_name}
@@ -85,12 +85,12 @@ export function Hero({ profile }: { profile: Profile }) {
               ) : null}
             </div>
           </div>
-
-          {/* Khối 3D Cánh tay robot kim loại bạc kẹp quả cầu Wireframe xoay 360° chứa lõi chip */}
-          <div className="relative z-10 lg:-mr-6">
-            <RoboticWireframeHero />
-          </div>
         </div>
+      </div>
+
+      {/* Robot 3D: khối riêng trên di động, tràn mép phải màn hình trên desktop */}
+      <div className="relative min-h-[400px] w-full flex-1 [mask-image:linear-gradient(black_80%,transparent_97%)] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[62%]">
+        <HeroRobot />
       </div>
 
       {/* Thanh thông tin cá nhân kính tối mờ hài hòa với nền Hero */}
