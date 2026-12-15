@@ -24,11 +24,11 @@ export function ProjectGallery({ images, title }: { images: string[]; title: str
   if (images.length === 0) return null;
 
   return (
-    <section className="mt-8" aria-label="Hình ảnh thực tế dự án">
+    <section className="mt-8" aria-label="Hình ảnh dự án">
       <div className="mb-3 flex items-center justify-between gap-3">
         <p className="flex items-center gap-2.5 font-mono text-[12px] font-medium tracking-[0.16em] text-accent uppercase">
           <span className="size-2 bg-highlight" aria-hidden />
-          Hình ảnh thực tế ({images.length})
+          Hình ảnh ({images.length})
         </p>
         <button
           type="button"

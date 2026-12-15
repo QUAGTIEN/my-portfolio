@@ -7,7 +7,7 @@ type Variant = "dark" | "light" | "muted" | "highlight";
 const VARIANTS: Record<Variant, string> = {
   dark: "bg-ink text-white hover:bg-ink/85",
   light: "bg-surface text-ink hover:bg-surface/70",
-  muted: "bg-bg text-ink hover:bg-line",
+  muted: "bg-tint text-ink hover:bg-line",
   highlight: "bg-highlight text-on-highlight hover:bg-highlight/90",
 };
 

@@ -68,7 +68,7 @@ export async function Footer() {
 
           <div>
             <ColTitle>Dự án</ColTitle>
-            {projects.slice(0, 5).map((p) => (
+            {projects.slice(0, 6).map((p) => (
               <Link key={p.id} href={`/projects/${p.slug}`} className={linkClass}>
                 {p.title}
               </Link>

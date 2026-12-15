@@ -13,7 +13,7 @@ update public.profile set
 
 Gần đây tôi nén một mô hình nhận diện viêm phổi xuống 630 KB để chạy ngay trên ESP32, xây hệ thống phát hiện té ngã nhiều người bằng YOLOv8-Pose kết hợp BiLSTM và chế tạo xe robot FPV dò line dùng ESP32-CAM.
 
-Ngoài phần nhúng, tôi cũng xây dựng web app thực tế: hệ thống ERP nội bộ 16 phân hệ, website doanh nghiệp có hero 3D và nền tảng dữ liệu cộng đồng bằng React, Next.js, Firebase và Supabase.',
+Ngoài phần nhúng, tôi cũng xây dựng web app thực tế: hệ thống ERP nội bộ 16 phân hệ và website doanh nghiệp có hero 3D bằng React, Next.js, Firebase và Supabase.',
   avatar_url = '/images/quang-tien.webp',
   location = 'TP.HCM',
   cv_url = null,
@@ -27,32 +27,32 @@ delete from public.skill_groups;
 delete from public.projects;
 delete from public.social_links;
 
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'Embedded', 'Firmware cho vi điều khiển và phần cứng cảnh báo tại chỗ.', 'cpu', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'C/C++ · ESP32', 'Firmware có web server và WiFi riêng, quản lý RAM để chạy model AI trên chip.', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'PlatformIO', 'Build, nạp, đọc Serial và tự động đánh giá model qua cổng USB.', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'Ngoại vi', 'Còi, LED, màn hình TFT ST7735, cảm biến siêu âm HC-SR04, dò line IR và mạch L298N.', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'Raspberry Pi · Linux', 'Chạy nhận diện realtime với camera, Flask và agent tự khởi động bằng systemd.', 3);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'Edge AI', 'Đưa model từ notebook xuống thiết bị có vài trăm KB RAM.', 'brain', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'TensorFlow / Keras', 'Train MobileNetV2 phân loại ảnh X-quang 64×64.', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'Quantization int8', 'Nén model còn 630 KB, chọn ngưỡng trên tập val, 99.2% khớp nhãn với laptop.', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'TFLite Micro', 'Suy luận trên ESP32-WROOM khoảng 346 ms/ảnh, chia RAM tĩnh và heap.', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'PyTorch', 'Huấn luyện BiLSTM (FallNet) phân loại chuỗi tư thế.', 3);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'Computer Vision', 'Hiểu chuyển động của con người từ video theo thời gian thực.', 'eye', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'YOLOv8-Pose', 'Trích khung xương cho nhiều người cùng lúc từ camera.', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'Pose tracking', 'Theo dõi từng người độc lập, 66 đặc trưng mỗi bước thời gian.', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'BiLSTM', 'Phân loại 4 trạng thái từ cửa sổ 2 giây, chia tập tránh rò rỉ dữ liệu.', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'OpenCV · Python', 'Đọc camera và video, vẽ kết quả, chụp ảnh hiện trường gửi Telegram.', 3);
-insert into public.skill_groups (id, name, description, icon, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'Web & Cloud', 'Dashboard và web app để đưa dữ liệu thiết bị tới người dùng.', 'cloud', 3);
-insert into public.skills (group_id, name, detail, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'React · Next.js · TypeScript', 'Dashboard giám sát té ngã, ERP 16 phân hệ, web B2B 3D và portfolio này.', 0);
-insert into public.skills (group_id, name, detail, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'Supabase', 'Postgres, Auth, Storage, RLS cho dashboard thiết bị và portfolio.', 1);
-insert into public.skills (group_id, name, detail, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'Firebase', 'Auth và Firestore với security rules cho hệ thống ERP.', 2);
-insert into public.skills (group_id, name, detail, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'Vercel', 'Deploy web app và serverless functions.', 3);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'Embedded', 'Lập trình thiết bị chạy được ngoài đời thật.', 'cpu', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'C/C++ · ESP32', 'Firmware và web server trên chip', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'PlatformIO', 'Build, nạp và kiểm thử tự động', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'Ngoại vi', 'Cảm biến, màn hình, còi, động cơ', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('57fa8ccf-555c-4dc5-94fd-aa7035b68613', 'Raspberry Pi · Linux', 'Chạy AI với camera, tự khởi động', 3);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'Edge AI', 'Đưa AI vào con chip nhỏ, không cần máy chủ.', 'brain', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'TensorFlow / Keras', 'Huấn luyện MobileNetV2', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'Quantization int8', 'Nén model còn 630 KB', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'TFLite Micro', 'Chạy trên ESP32, 346 ms mỗi ảnh', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('3d1e1511-e3bf-4fcd-bbee-a5654be9dba6', 'PyTorch', 'Huấn luyện BiLSTM chuỗi tư thế', 3);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'Computer Vision', 'Giúp máy hiểu chuyển động của con người.', 'eye', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'YOLOv8-Pose', 'Trích khung xương nhiều người', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'Pose tracking', 'Theo dõi riêng từng người', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'BiLSTM', 'Phân loại 4 trạng thái tư thế', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('03f05ded-19fa-43f9-9352-4b0ee080e658', 'OpenCV · Python', 'Xử lý camera và video', 3);
+insert into public.skill_groups (id, name, description, icon, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'Web & Cloud', 'Đưa dữ liệu thiết bị lên web cho người dùng.', 'cloud', 3);
+insert into public.skills (group_id, name, detail, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'React · Next.js · TypeScript', 'Dashboard, ERP và web 3D', 0);
+insert into public.skills (group_id, name, detail, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'Supabase', 'Dữ liệu, đăng nhập, phân quyền', 1);
+insert into public.skills (group_id, name, detail, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'Firebase', 'Dữ liệu và bảo mật cho ERP', 2);
+insert into public.skills (group_id, name, detail, sort_order) values ('6a863de5-1d73-4f2f-90e3-3640d520c613', 'Vercel', 'Triển khai web và API', 3);
 
 insert into public.projects
   (slug, title, summary, content, cover_url, gallery, category, status, tags, specs, metrics, flow,
    repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
 values (
-  'fall-detection-system', 'Fall Detection System', 'Phát hiện té ngã cho nhiều người cùng lúc bằng YOLOv8-Pose và BiLSTM. Cảnh báo tại chỗ qua ESP32, gửi ảnh hiện trường qua Telegram và theo dõi trên dashboard realtime.',
+  'fall-detection-system', 'Fall Detection System', 'Camera nhận ra người bị ngã, bật còi tại chỗ và gửi ảnh cho người thân qua Telegram.',
   '## Bài toán
 
 Người cao tuổi hoặc bệnh nhân có thể bị ngã khi ở một mình. Hệ thống cần nhận ra ca ngã ngay lập tức, phân biệt được với việc ngồi hay nằm bình thường, và báo cho người thân kèm bằng chứng.
@@ -72,7 +72,7 @@ Người cao tuổi hoặc bệnh nhân có thể bị ngã khi ở một mình.
 ## Dashboard
 
 Một agent chạy trên Raspberry Pi đẩy heartbeat, ca ngã và ảnh lên **Supabase**. Website quản trị (React + Vite) hiển thị camera trực tiếp, xác suất 4 tư thế theo thời gian thực, lịch sử ca ngã, thống kê và trạng thái thiết bị. Khi mất mạng, ca ngã được lưu tạm và gửi bù khi có mạng lại.',
-  '/images/projects/fall-detection.webp', array[]::text[], 'Computer Vision · AIoT', 'done', array['Computer Vision', 'Edge AI', 'ESP32', 'Raspberry Pi']::text[],
+  '/images/projects/fall-detection.webp', array['/images/projects/fall-dashboard.webp', '/images/projects/fall-mobile.webp']::text[], 'Computer Vision · AIoT', 'done', array['Computer Vision', 'Edge AI', 'ESP32', 'Raspberry Pi']::text[],
   '[{"label":"Loại","value":"Hệ thống giám sát · AIoT"},{"label":"Mô hình","value":"YOLOv8n-Pose + BiLSTM (FallNet)"},{"label":"Phần cứng","value":"Raspberry Pi · camera · ESP32 (còi, LED, TFT)"},{"label":"Phần mềm","value":"Python · Flask · React + Supabase"}]'::jsonb,
   '[{"value":"4","label":"trạng thái tư thế"},{"value":"2 s","label":"cửa sổ chuỗi pose"},{"value":"10 s","label":"gửi ảnh qua Telegram"}]'::jsonb,
   array['Camera', 'YOLOv8-Pose · khung xương', 'BiLSTM · 4 trạng thái', 'ESP32 · còi + LED', 'Telegram + Dashboard']::text[],
@@ -84,7 +84,7 @@ insert into public.projects
   (slug, title, summary, content, cover_url, gallery, category, status, tags, specs, metrics, flow,
    repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
 values (
-  'pneumonia-detection-esp32', 'Pneumonia Detection on ESP32', 'Mô hình MobileNetV2 int8 chỉ 630 KB chạy trực tiếp trên ESP32. Điện thoại kết nối WiFi của chip, chụp ảnh X-quang và nhận kết quả sau khoảng 350 ms.',
+  'pneumonia-detection-esp32', 'Pneumonia Detection on ESP32', 'Chip ESP32 tự phân tích ảnh X-quang phổi trong khoảng 350 ms, không cần Internet.',
   '## Ý tưởng
 
 Một thiết bị sàng lọc viêm phổi giá rẻ, không cần internet: toàn bộ AI chạy trên một con **ESP32-WROOM-32D**. ESP32 tự phát WiFi, điện thoại vào trang web của chip, chụp phim X-quang và nhận kết quả **Bình thường**, **Không chắc chắn** hoặc **Nghi viêm phổi**.
@@ -113,7 +113,7 @@ Một thiết bị sàng lọc viêm phổi giá rẻ, không cần internet: to
 | Recall bình thường | 0.615 |
 | ESP32 khớp nhãn với laptop | 99.2% |
 | Thời gian chạy | ~346 ms / ảnh |',
-  '/images/projects/pneumonia-esp32.webp', array[]::text[], 'TinyML · Medical AI', 'done', array['TinyML', 'Edge AI', 'ESP32']::text[],
+  '/images/projects/pneumonia-esp32.webp', array['/images/projects/pneumonia-xray.webp', '/images/projects/pneumonia-confusion.webp', '/images/projects/pneumonia-training.webp']::text[], 'TinyML · Medical AI', 'done', array['TinyML', 'Edge AI', 'ESP32']::text[],
   '[{"label":"Loại","value":"TinyML · Y tế"},{"label":"Mô hình","value":"MobileNetV2 int8 · 630 KB"},{"label":"Phần cứng","value":"ESP32-WROOM-32D (4 MB Flash)"},{"label":"Dữ liệu","value":"Chest X-Ray (Kaggle, CC BY 4.0)"}]'::jsonb,
   '[{"value":"346 ms","label":"suy luận / ảnh trên ESP32"},{"value":"0.950","label":"AUC trên tập test"},{"value":"98.5%","label":"recall viêm phổi"}]'::jsonb,
   array['Điện thoại chụp X-quang', 'Ảnh xám 64×64', 'ESP32 · MobileNetV2 int8', 'Kết quả trên trang web']::text[],
@@ -125,7 +125,7 @@ insert into public.projects
   (slug, title, summary, content, cover_url, gallery, category, status, tags, specs, metrics, flow,
    repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
 values (
-  'fpv-line-following-robot', 'FPV Line-Following Robot', 'Xe robot 4 bánh tích hợp ESP32-CAM truyền hình ảnh góc nhìn thứ nhất (FPV) kèm vạch căn đường, đo khoảng cách vật cản HC-SR04 và chuyển linh hoạt giữa lái tay (Manual) với tự động dò line.',
+  'fpv-line-following-robot', 'FPV Line-Following Robot', 'Xe robot truyền hình trực tiếp, lái bằng điện thoại hoặc tự chạy theo vạch.',
   '## Tổng quan
 
 Xe robot 4 bánh tự thiết kế và lắp ráp phần cứng hoàn chỉnh, kết hợp **ESP32-CAM** truyền hình ảnh góc nhìn thứ nhất (FPV) về giao diện web điều khiển trên điện thoại theo thời gian thực.
@@ -141,9 +141,7 @@ Xe robot 4 bánh tự thiết kế và lắp ráp phần cứng hoàn chỉnh, k
 - Hiển thị luồng camera trực tiếp kèm **lưới căn đường (Guide overlay)** có thể bật/tắt và tinh chỉnh vị trí (`W-`, `W+`, `B-`, `B+`, `UP/DOWN`, `RESET`, `LED`).
 - Chuyển tức thì giữa 2 chế độ **MANUAL** (cụm phím điều hướng + nút dừng khẩn `STOP`) và **LINE** (tự động bám line).
 - Hai thanh trượt chỉnh tốc độ độc lập cho từng chế độ (**Manual speed** và **Line speed**).',
-  '/images/projects/fpv-robot-cover.webp',
-  array['/images/projects/fpv-robot-cover.webp', '/images/projects/fpv-robot-led.webp', '/images/projects/fpv-robot-ui.webp']::text[],
-  'Robotics · Embedded', 'done', array['Robotics', 'ESP32', 'Embedded']::text[],
+  '/images/projects/fpv-robot-cover.webp', array['/images/projects/fpv-robot-cover.webp', '/images/projects/fpv-robot-led.webp', '/images/projects/fpv-robot-ui.webp']::text[], 'Robotics · Embedded', 'done', array['Robotics', 'ESP32', 'Embedded']::text[],
   '[{"label":"Loại","value":"Xe robot tự hành & điều khiển FPV"},{"label":"Vi điều khiển","value":"ESP32 + ESP32-CAM"},{"label":"Cảm biến","value":"Siêu âm HC-SR04 · Dò line IR 5 mắt"},{"label":"Truyền động","value":"L298N · 4 động cơ DC · Pin 18650"}]'::jsonb,
   '[{"value":"2 chế độ","label":"Manual & tự dò line"},{"value":"FPV","label":"stream camera + vạch căn"},{"value":"HC-SR04","label":"đo khoảng cách realtime"}]'::jsonb,
   array['ESP32-CAM · FPV', 'HC-SR04 + IR 5 mắt', 'ESP32 · điều khiển', 'L298N · 4 động cơ', 'Web UI · Manual / Line']::text[],
@@ -155,7 +153,7 @@ insert into public.projects
   (slug, title, summary, content, cover_url, gallery, category, status, tags, specs, metrics, flow,
    repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
 values (
-  'sunflower-erp', 'Sunflower ERP', 'Hệ thống ERP nội bộ cho doanh nghiệp tem nhãn, chạy trọn quy trình từ CRM, bản đồ thương mại toàn quốc, phân loại 61 tiêu chí khách hàng, đơn hàng, thiết kế, kho, sản xuất đến kế toán.',
+  'sunflower-erp', 'Sunflower ERP', 'Phần mềm quản lý trọn quy trình sản xuất tem nhãn, từ khách hàng đến kế toán.',
   '## Tổng quan
 
 ERP nội bộ cho quy trình kinh doanh và sản xuất tem nhãn của Sunflower:
@@ -174,9 +172,7 @@ ERP nội bộ cho quy trình kinh doanh và sản xuất tem nhãn của Sunflo
 - SPA **React 19 + TypeScript + Vite**, tổ chức theo từng phân hệ nghiệp vụ.
 - **Firebase Auth + Firestore** với security rules, **Vercel Functions** cho các nghiệp vụ ghi sổ cần transaction.
 - Test bằng `node:test`, phân quyền màn hình theo vai trò.',
-  '/images/projects/sunflower-erp-dashboard.webp',
-  array['/images/projects/sunflower-erp-dashboard.webp', '/images/projects/sunflower-erp-map.webp', '/images/projects/sunflower-erp-customer-form.webp', '/images/projects/sunflower-erp-classification.webp']::text[],
-  'Web App · ERP', 'live', array['Web App', 'React', 'Firebase']::text[],
+  '/images/projects/sunflower-erp-dashboard.webp', array['/images/projects/sunflower-erp-dashboard.webp', '/images/projects/sunflower-erp-map.webp', '/images/projects/sunflower-erp-customer-form.webp', '/images/projects/sunflower-erp-classification.webp']::text[], 'Web App · ERP', 'live', array['Web App', 'React', 'Firebase']::text[],
   '[{"label":"Loại","value":"Web app nội bộ (ERP)"},{"label":"Frontend","value":"React 19 · TypeScript · Vite"},{"label":"Backend","value":"Firebase Auth + Firestore · Vercel Functions"},{"label":"Thời gian","value":"08 — 11/2026"}]'::jsonb,
   '[{"value":"16","label":"phân hệ nghiệp vụ"},{"value":"61","label":"tiêu chí phân loại khách"},{"value":"Live","label":"trên Vercel"}]'::jsonb,
   array['CRM', 'Đơn hàng (PO)', 'Thiết kế · Mua hàng · Kho', 'Sản xuất · Giao hàng', 'Kế toán']::text[],
@@ -188,7 +184,7 @@ insert into public.projects
   (slug, title, summary, content, cover_url, gallery, category, status, tags, specs, metrics, flow,
    repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
 values (
-  'sunflower-corporate-website', 'Sunflower Corporate Website', 'Website doanh nghiệp B2B cho công ty tem nhãn, có hero 3D cuộn tem nhãn chuyển động theo thao tác cuộn trang. Có thể lướt và trải nghiệm trực tiếp ngay bên dưới.',
+  'sunflower-corporate-website', 'Sunflower Corporate Website', 'Website công ty tem nhãn với cuộn tem 3D chuyển động theo thao tác cuộn trang.',
   '## Tổng quan
 
 Website giới thiệu doanh nghiệp in tem nhãn và bao bì tại Hà Nội, mục tiêu tạo niềm tin, giới thiệu sản phẩm, năng lực và nhận yêu cầu báo giá.
@@ -214,26 +210,31 @@ insert into public.projects
   (slug, title, summary, content, cover_url, gallery, category, status, tags, specs, metrics, flow,
    repo_url, demo_url, featured, published, sort_order, started_at, ended_at)
 values (
-  'safer-communities-united', 'Safer Communities United', 'Nền tảng vận động chính sách công và dữ liệu cộng đồng tại Florida, tích hợp thư viện 124 tài liệu công khai, đối chiếu bản đồ GIS, so sánh khung quy hoạch và 3 biểu mẫu tham gia trực tuyến.',
+  'robot-phan-loai-rac', 'Robot phân loại rác', 'Robot sáu bánh có pin mặt trời, dùng chổi quét và băng chuyền để gom rác vào thùng phân loại.',
   '## Tổng quan
 
-Website vận động chính sách công & giáo dục cộng đồng của tổ chức phi lợi nhuận **Safer Communities United** (Hillsborough County, Florida), trình bày minh bạch các dữ liệu hạ tầng giao thông, nguồn nước/hầm tự hoại và mật độ quy hoạch dân cư.
+Robot di động sáu bánh dùng để gom rác trên mặt đất. Chổi quét ở đầu xe đưa rác lên băng chuyền, băng chuyền chuyển rác về thùng chứa phía sau. Tấm pin mặt trời đặt trên nóc xe.
 
-## Tính năng chính
+## Cơ khí
 
-- **Evidence Library tương tác (124 tài liệu):** Lọc đa tiêu chí theo chủ đề, loại nguồn, cơ quan ban hành, năm, tìm kiếm từ khoá và phân trang, dẫn trực tiếp tới dữ liệu công khai từ Hillsborough County ArcGIS REST và Florida Health FLWMI.
-- **Đối chiếu bản đồ GIS & So sánh quy hoạch:** Phóng to bản đồ GIS độ phân giải cao (tỷ lệ đất bảo tồn, thửa đất, hệ thống tự hoại) và bảng đối chiếu trực tiếp hai khung quy hoạch.
-- **Cổng hành động cộng đồng (Take Action):** Tích hợp 3 biểu mẫu hoàn chỉnh gồm *Supporter Application*, *Share Your Story* (hỗ trợ tải ảnh/tệp) và *Community Petition*.
+- Hệ treo **rocker-bogie** giúp sáu bánh bám đất khi địa hình không phẳng.
+- Toàn bộ khung, hệ treo, băng chuyền và cụm chổi được dựng mô hình 3D trước khi lắp.
 
-## Thiết kế & Kỹ thuật
+## Điều khiển
 
-- Phong cách biên tập báo chí điều tra (nền giấy ấm, màu nhấn burgundy, phối font Merriweather + Anton + Inter) nhấn mạnh sự tin cậy và khả năng đọc dữ liệu dài.
-- Xây dựng bằng **Next.js**, tối ưu ảnh WebP và preload font `next/font`, triển khai trên **Vercel**.',
-  null, array[]::text[], 'Web · Civic Platform', 'live', array['Web App', 'Next.js', 'TypeScript']::text[],
-  '[{"label":"Loại","value":"Nền tảng vận động & dữ liệu công khai"},{"label":"Stack","value":"Next.js · TypeScript · Tailwind CSS"},{"label":"Tính năng","value":"Evidence Library (124 hồ sơ) · GIS Lightbox · 3 biểu mẫu"},{"label":"Deploy","value":"Vercel (Live)"}]'::jsonb,
-  '[{"value":"124","label":"tài liệu Evidence Library"},{"value":"7+","label":"trang chuyên sâu & đối chiếu"},{"value":"Live","label":"trên Vercel"}]'::jsonb,
-  array['4 vấn đề trọng tâm', 'Đối chiếu bản đồ GIS', 'Thư viện 124 tài liệu', 'So sánh 2 quy hoạch', 'Take Action · Kiến nghị']::text[],
-  null, 'https://safer-communities-united.vercel.app/', false, true, 5,
+- **Arduino Mega** điều khiển 6 động cơ qua 3 mạch L298N và 4 servo lái.
+- Firmware tính góc lái và tốc độ từng bánh để đi thẳng, rẽ và xoay tại chỗ.
+- Nhận lệnh từ **Raspberry Pi** qua USB hoặc từ điện thoại qua Bluetooth HC-05.
+- Có nút dừng khẩn, đo pin và cảm biến vật cản phía trước.
+
+## Đang phát triển
+
+Phần nhận diện và phân loại rác bằng camera trên Raspberry Pi.',
+  '/images/projects/trash-robot.webp', array['/images/projects/trash-robot.webp', '/images/projects/trash-robot-3d.webp']::text[], 'Robotics · Embedded', 'building', array['Robotics', 'Embedded', 'Raspberry Pi']::text[],
+  '[{"label":"Loại","value":"Robot di động gom rác"},{"label":"Khung gầm","value":"6 bánh · hệ treo rocker-bogie"},{"label":"Điều khiển","value":"Arduino Mega · Raspberry Pi"},{"label":"Truyền động","value":"6 động cơ · 3 L298N · 4 servo lái MG996R"}]'::jsonb,
+  '[{"value":"6","label":"bánh dẫn động"},{"value":"4","label":"servo lái"},{"value":"2","label":"kênh nhận lệnh: Pi và điện thoại"}]'::jsonb,
+  array['Chổi quét', 'Băng chuyền', 'Thùng phân loại']::text[],
+  null, null, false, true, 5,
   null, null
 );
 

@@ -134,7 +134,7 @@ async function ProjectDetail({ params }: Pick<PageProps<"/projects/[slug]">, "pa
             {project.tags.length > 0 ? (
               <ul className="mt-5 flex flex-wrap gap-1.5">
                 {project.tags.map((t) => (
-                  <li key={t} className="rounded-lg bg-bg px-2.5 py-1 text-xs font-medium">
+                  <li key={t} className="rounded-lg bg-tint px-2.5 py-1 text-xs font-medium">
                     {t}
                   </li>
                 ))}

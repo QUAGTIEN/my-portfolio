@@ -31,7 +31,7 @@ const components: Components = {
     </a>
   ),
   code: ({ children }) => (
-    <code className="rounded-md bg-bg px-1.5 py-0.5 font-mono text-[0.9em] text-ink">{children}</code>
+    <code className="rounded-md bg-tint px-1.5 py-0.5 font-mono text-[0.9em] text-ink">{children}</code>
   ),
   table: ({ children }) => (
     <div className="mb-6 overflow-x-auto rounded-2xl border border-line">
@@ -39,7 +39,7 @@ const components: Components = {
     </div>
   ),
   th: ({ children }) => (
-    <th className="border-b border-line bg-bg px-4 py-3 text-[13px] font-medium text-muted">{children}</th>
+    <th className="border-b border-line bg-tint px-4 py-3 text-[13px] font-medium text-muted">{children}</th>
   ),
   td: ({ children }) => <td className="border-b border-line px-4 py-3 font-medium last:font-mono">{children}</td>,
 };

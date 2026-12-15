@@ -5,49 +5,24 @@
  * Đổi bảng màu: chỉ sửa các giá trị dưới đây. Xem docs/PLAN.md mục 3.
  */
 @theme {
-  --color-bg: #fffaf3;              /* trắng kem ấm, để màu cam tươi hơn */
+  --color-bg: #ffffff;                  /* trắng tinh */
   --color-surface: #ffffff;
   --color-ink: #0a0a0a;
-  --color-muted: #5c554e;
-  --color-line: #efe5d8;
-  --color-accent: #c24100;          /* chữ nhỏ: đạt > 4.5:1 trên nền sáng và trên trắng */
-  --color-accent-display: #ea580c;  /* chữ lớn (tiêu đề, số liệu): cam tươi sáng, nổi bật */
+  --color-muted: #4a4a4e;
+  --color-line: #dcdce0;
+  --color-accent: #c93400;          /* chữ nhỏ: đạt > 4.5:1 trên nền trắng */
+  --color-accent-display: #f04e00;  /* chữ lớn (tiêu đề, số liệu): cam đậm */
   --color-highlight: #ff5f00;       /* nền, pill, khối highlight, chi tiết trang trí */
   --color-on-highlight: #ffffff;
-  --color-tint: #fbf1e5;
+  --color-tint: #f1f1f3;
   --color-screen: #0f0f0f;
   --color-online: #16a34a;          /* chấm "sẵn sàng nhận việc" */
-  --color-steel: #f8efe4;           /* khung menu sáng */
-  --color-steel-line: #ecdfce;
+  --color-steel: #f4f4f5;           /* khung menu sáng */
+  --color-steel-line: #e2e2e5;
 
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
-}
-
-/*
- * Màu riêng cho từng nhóm kỹ năng. --hue: mảng màu tươi (chữ trên đó dùng text-ink),
- * --hue-soft: nền nhạt, --hue-deep: chữ và cạnh đậm (đạt > 4.5:1 trên --hue-soft).
- */
-@utility hue-orange {
-  --hue: #ff6a13;
-  --hue-soft: #fff1e6;
-  --hue-deep: #b03c00;
-}
-@utility hue-teal {
-  --hue: #16bfae;
-  --hue-soft: #e4f9f5;
-  --hue-deep: #0a675d;
-}
-@utility hue-blue {
-  --hue: #559fff;
-  --hue-soft: #eaf3ff;
-  --hue-deep: #1c52ad;
-}
-@utility hue-yellow {
-  --hue: #ffc021;
-  --hue-soft: #fff7dd;
-  --hue-deep: #805200;
 }
 
 /* Bóng mềm 2 lớp cho thẻ: viền tiếp xúc + bóng đổ rộng */
@@ -61,28 +36,6 @@
   box-shadow:
     0 1px 2px rgb(10 10 10 / 0.05),
     0 28px 56px -26px rgb(10 10 10 / 0.32);
-}
-
-@layer components {
-  /* ===== Hiệu ứng nền theo chuột (components/site/CursorGlow.tsx) ===== */
-  /* Lưới chấm cam sáng quanh con trỏ, nằm sau nội dung (z-index âm), khớp với lưới chấm của nền */
-  .cursor-glow {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s;
-    background-image: radial-gradient(var(--color-highlight) 1.3px, transparent 1.6px);
-    background-size: 24px 24px;
-    background-position: 0 calc(var(--sy, 0px) * -1);
-    mask-image: radial-gradient(
-      160px circle at var(--mx, -999px) var(--my, -999px),
-      black,
-      rgb(0 0 0 / 0.5) 45%,
-      transparent
-    );
-  }
 }
 
 /* Chữ trồi lên từ dưới mặt nạ (dùng cho tên và chức danh ở hero). Chạy bằng CSS, không cần JS. */
@@ -121,13 +74,7 @@
     scroll-behavior: smooth;
   }
   body {
-    /* Lưới chấm siêu mảnh trên nền sáng hiện đại */
     background-color: var(--color-bg);
-    background-image: radial-gradient(
-      color-mix(in srgb, var(--color-ink) 6%, transparent) 1px,
-      transparent 1.2px
-    );
-    background-size: 24px 24px;
     overflow-x: clip;
     color: var(--color-ink);
     font-family: var(--font-sans);

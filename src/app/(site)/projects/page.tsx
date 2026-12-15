@@ -31,25 +31,15 @@ export default async function ProjectsPage() {
           Dự án tôi đã thiết kế, build và <span className="text-accent-display">triển khai</span>
         </h1>
         <p className="text-lg leading-relaxed text-muted">
-          AI chạy trên vi điều khiển, computer vision và các web app thực tế. Mỗi thẻ ghi rõ dự án là
-          gì, dùng công nghệ nào và kết quả đo được.
+          AI chạy trên vi điều khiển, computer vision và các web app thực tế. Bấm vào từng dự án để xem
+          cách hoạt động, công nghệ và kết quả đo được.
         </p>
       </div>
       <ProjectGrid
-        items={projects.map((p, i) => ({
+        items={projects.map((p) => ({
           id: p.id,
           domains: getProjectDomains(p),
-          card: <ProjectCard project={p} index={i} />,
-          ring: {
-            id: p.id,
-            slug: p.slug,
-            title: p.title,
-            summary: p.summary,
-            category: p.category,
-            cover_url: p.cover_url,
-            demo_url: p.demo_url,
-            metric: p.metrics[0],
-          },
+          card: <ProjectCard project={p} />,
         }))}
       />
     </section>
