@@ -1,11 +1,12 @@
 import * as THREE from "three";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { buildComponents, buildGlass, buildWireframe } from "./ball";
+import { buildGlass, buildWireframe } from "./ball";
+import { buildCity } from "./city";
 import { BALL_RADIUS, buildRobot, collectParts } from "./robot";
 
-/** Forearm level, gripper pointing down: the ball hangs under the wrist. */
-const POSE = [0, 8, -14, 0, -78, 62] as const;
+/** Forearm level, gripper pointing down, fingers at the sides so the front of the ball stays open. */
+const POSE = [0, 8, -14, 0, -78, 152] as const;
 /** Turns the robot so the forearm reaches towards the viewer and to the left. */
 const ROBOT_TURN = THREE.MathUtils.degToRad(128);
 const FOV = 33;
@@ -25,13 +26,13 @@ function buildStudio() {
     mesh.scale.set(...size);
     scene.add(mesh);
   };
-  add(0.1, [0, 0, 0], [20, 12, 20], THREE.BackSide);
-  add(0.32, [0, -5.9, 0], [20, 0.1, 20]); // floor bounce
-  add(7, [-2, 5.5, 2], [7, 0.1, 3]); // overhead softbox
-  add(6, [-9, 1.5, 3], [0.1, 6, 2.2]); // left strip
-  add(3.5, [9, 1, 1], [0.1, 7, 1.6]); // right strip
-  add(0.95, [2.5, 1.5, 9.5], [5, 4, 0.1]); // front fill
-  add(5, [4, 2, -9.5], [2, 7, 0.1]); // back rim
+  add(0.035, [0, 0, 0], [20, 12, 20], THREE.BackSide);
+  add(0.08, [0, -5.9, 0], [20, 0.1, 20]); // floor bounce
+  add(6, [-2, 5.5, 2], [7, 0.1, 3]); // overhead softbox
+  add(5.5, [-9, 1.5, 3], [0.1, 6, 2.2]); // left strip
+  add(4, [9, 1, 1], [0.1, 7, 1.6]); // right strip
+  add(0.3, [2.5, 1.5, 9.5], [5, 4, 0.1]); // front fill
+  add(8, [4, 2, -9.5], [2, 7, 0.1]); // back rim
   return {
     scene,
     dispose: () => {
@@ -89,25 +90,26 @@ export async function createHeroScene(
   const metalMaterial = (color: number, roughness: number) =>
     track(new THREE.MeshPhysicalMaterial({ color, metalness: 0.92, roughness, clearcoat: 0.3, clearcoatRoughness: 0.3 }));
   const robot = buildRobot(collectParts(robotFile.scene), {
-    body: metalMaterial(0xd4d8de, 0.28),
-    joint: metalMaterial(0xaab0b8, 0.32),
-    finger: metalMaterial(0xe2e5ea, 0.24),
-    pad: metalMaterial(0x8b9199, 0.38),
+    body: metalMaterial(0x4b5058, 0.33),
+    joint: metalMaterial(0x2e3238, 0.37),
+    finger: metalMaterial(0x747a83, 0.3),
+    pad: metalMaterial(0x26292e, 0.38),
   });
   robot.root.rotation.y = ROBOT_TURN;
   robot.setPose(POSE);
   scene.add(robot.root);
 
-  const spin = new THREE.Group();
-  const components = buildComponents(collectParts(partsFile.scene), track);
-  components.update(0);
-  spin.add(buildWireframe(track), components.group);
-  robot.ball.add(buildGlass(track), spin);
+  // "stand" keeps the city upright although it hangs from the gripper.
+  const stand = new THREE.Group();
+  const city = buildCity(collectParts(partsFile.scene), track);
+  city.update(0);
+  stand.add(buildWireframe(track), city.group);
+  robot.ball.add(buildGlass(track, scene.environment), stand);
 
   robot.root.updateMatrixWorld(true);
   const ballCenter = robot.ball.getWorldPosition(new THREE.Vector3());
 
-  const key = new THREE.DirectionalLight(0xffffff, 1.5);
+  const key = new THREE.DirectionalLight(0xffffff, 0.9);
   key.position.copy(ballCenter).add(new THREE.Vector3(-1.4, 2.2, 1.8));
   key.target.position.copy(ballCenter);
   key.castShadow = true;
@@ -115,12 +117,18 @@ export async function createHeroScene(
   key.shadow.bias = -0.0006;
   key.shadow.normalBias = 0.006;
   Object.assign(key.shadow.camera, { left: -1.4, right: 1.4, top: 1.4, bottom: -1.4, near: 0.5, far: 6 });
-  const warm = new THREE.DirectionalLight(0xff7a2e, 0.9);
+  const warm = new THREE.DirectionalLight(0xff7a2e, 1.4);
   warm.position.copy(ballCenter).add(new THREE.Vector3(2, -0.6, -1.6));
   warm.target = key.target;
   const inside = new THREE.PointLight(0xfff1e2, 0.35, BALL_RADIUS * 3, 1.6);
   inside.position.copy(ballCenter).add(new THREE.Vector3(-0.02, 0.06, 0.1));
-  scene.add(key, key.target, warm, inside);
+  // Cool rim picks up the colour of the circuit board in the background photo.
+  const cool = new THREE.DirectionalLight(0x5fb4d6, 2.4);
+  cool.position.copy(ballCenter).add(new THREE.Vector3(-2, 0.8, -1.6));
+  cool.target = key.target;
+  const front = new THREE.PointLight(0xffffff, 0.55, BALL_RADIUS * 3.2, 1.4);
+  front.position.copy(ballCenter).add(new THREE.Vector3(-0.1, 0.02, 0.42));
+  scene.add(key, key.target, warm, cool, inside, front);
 
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 20);
   const eye = ballCenter.clone().add(new THREE.Vector3(0.08, 0.17, 2.14));
@@ -141,20 +149,20 @@ export async function createHeroScene(
   resizeObserver.observe(container);
   resize();
 
-  // ---- Drag to spin the contents of the ball, with inertia ----
-  const X = new THREE.Vector3(1, 0, 0);
-  const Y = new THREE.Vector3(0, 1, 0);
-  const turn = new THREE.Quaternion();
-  const parent = new THREE.Quaternion();
-  const axis = new THREE.Vector3();
+  // ---- Drag like a turntable: free yaw, limited tilt, so the city never ends up upside down ----
+  const hang = robot.ball.getWorldQuaternion(new THREE.Quaternion()).invert();
+  const orientation = new THREE.Quaternion();
+  const angles = new THREE.Euler();
+  let yaw = 0.5;
+  let elevation = 0.37;
   const rotate = (dx: number, dy: number) => {
-    // Rotate about screen axes although the ball hangs from a tilted gripper.
-    robot.ball.getWorldQuaternion(parent).invert();
-    spin.quaternion.premultiply(turn.setFromAxisAngle(axis.copy(Y).applyQuaternion(parent), dx));
-    spin.quaternion.premultiply(turn.setFromAxisAngle(axis.copy(X).applyQuaternion(parent), dy));
+    yaw += dx;
+    elevation = THREE.MathUtils.clamp(elevation + dy, 0.12, 0.95);
+    orientation.setFromEuler(angles.set(elevation - Math.PI / 2, 0, yaw));
+    stand.quaternion.copy(hang).multiply(orientation);
     dirty = true;
   };
-  rotate(0.5, 0.3);
+  rotate(0, 0);
 
   let dragging = false;
   let lastX = 0;
@@ -242,7 +250,7 @@ export async function createHeroScene(
       velocityX *= friction;
       velocityY *= friction;
     } else if (!dragging && !reducedMotion) {
-      rotate(0.16 * dt, 0.04 * dt);
+      rotate(0.11 * dt, 0);
     }
     if (!reducedMotion) {
       elapsed += dt;
@@ -253,7 +261,7 @@ export async function createHeroScene(
       pose[2] = POSE[2] - sway * 0.9;
       pose[4] = POSE[4] + sway * 0.4;
       robot.setPose(pose);
-      components.update(elapsed);
+      city.update(elapsed);
       drift.lerp(pointer, 1 - 0.94 ** frames);
       dirty = true;
     }

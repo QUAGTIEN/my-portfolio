@@ -18,6 +18,8 @@ export function collectParts(root: THREE.Object3D): Map<string, PartSource> {
   return parts;
 }
 
+export type Track = <T extends { dispose: () => void }>(resource: T) => T;
+
 type Vec3 = [number, number, number];
 
 /** Joint origins and axes of the HIWIN RA620-1621, in metres, Z up (from its URDF). */

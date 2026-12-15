@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Cánh tay robot công nghiệp (CAD thật) kẹp quả cầu kính chứa linh kiện rời.
+ * Cánh tay robot công nghiệp (CAD thật) kẹp quả cầu kính, bên trong là thành phố thông minh.
  * Three.js chỉ tải sau khi trang hiển thị, nên chữ và nút của Hero không phải chờ.
  */
 export function HeroRobot() {
@@ -46,7 +46,7 @@ export function HeroRobot() {
     <div
       ref={ref}
       role="img"
-      aria-label="Cánh tay robot công nghiệp màu bạc kẹp một quả cầu kính, bên trong là nhiều vi xử lý, bo mạch và linh kiện điện tử rời"
+      aria-label="Cánh tay robot công nghiệp kẹp một quả cầu kính, bên trong là thành phố thông minh đứng trên bo mạch điện tử"
       className={`absolute inset-0 touch-pan-y transition-opacity duration-700 select-none ${ready ? "opacity-100" : "opacity-0"}`}
     />
   );
