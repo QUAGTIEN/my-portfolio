@@ -41,7 +41,7 @@ Token nằm trong `src/app/globals.css`. Bố cục tham khảo typeform.com; he
 | `--color-line` | `#e3e6ec` | Đường kẻ |
 | `--color-mist` | `#d5e4f8` | Nền phần Dự án, nhạt dần xuống `mist-soft` |
 | `--color-mist-well` | `#e3ebf6` | Khung ảnh trong thẻ dự án |
-| `--color-graphite` | `#1b1f28` | Nút, biểu tượng kỹ năng, chân trang |
+| `--color-graphite` | `#1b1f28` | Than đặc (dự phòng); nút và chân trang dùng kính lỏng `liquid*` |
 | `--color-accent` | `#c93400` | Chữ nhỏ màu cam |
 | `--color-accent-display` | `#f04e00` | Chữ lớn màu cam |
 | `--color-highlight` | `#ff5f00` | Nền nút cam, trang trí |

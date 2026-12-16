@@ -47,19 +47,19 @@ function Brand({ name, role }: { name: string; role: string }) {
   );
 }
 
-/** Nút liên hệ có đèn LED xanh (sẵn sàng nhận việc). */
+/** Nút liên hệ, chấm trắng nhấp nháy khi sẵn sàng nhận việc. */
 function ContactButton({ available }: { available: boolean }) {
   return (
     <Link
       href="/#contact"
-      className="group inline-flex items-center gap-2.5 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink/85 group-data-[tone=dark]/hdr:bg-highlight group-data-[tone=dark]/hdr:hover:brightness-110"
+      className="liquid liquid-orange liquid-press group inline-flex items-center gap-2.5 rounded-full px-4.5 py-2.5 text-sm font-semibold"
       title={available ? "Sẵn sàng nhận việc" : undefined}
     >
       <span className="relative inline-flex size-2" aria-hidden>
         {available ? (
-          <span className="absolute inset-0 rounded-full bg-online opacity-70 motion-safe:animate-ping" />
+          <span className="absolute inset-0 rounded-full bg-white opacity-60 motion-safe:animate-ping" />
         ) : null}
-        <span className={available ? "relative size-2 rounded-full bg-online" : "relative size-2 rounded-full bg-white/40"} />
+        <span className={available ? "relative size-2 rounded-full bg-white" : "relative size-2 rounded-full bg-white/40"} />
       </span>
       Liên hệ
     </Link>

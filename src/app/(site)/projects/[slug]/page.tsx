@@ -74,7 +74,7 @@ async function ProjectDetail({ params }: Pick<PageProps<"/projects/[slug]">, "pa
         <div>
           <p className="mb-6 text-lg leading-relaxed text-muted">{project.summary}</p>
           <div className="flex flex-wrap gap-2.5">
-            {project.repo_url ? <ButtonLink href={project.repo_url}>GitHub ↗</ButtonLink> : null}
+            {project.repo_url ? <ButtonLink href={project.repo_url} variant="highlight">GitHub ↗</ButtonLink> : null}
             {project.demo_url ? (
               <ButtonLink href={project.demo_url} variant="light">
                 Xem demo ↗

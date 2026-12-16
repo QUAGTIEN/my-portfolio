@@ -22,7 +22,7 @@
   --color-mist: #d5e4f8;            /* nền phần Dự án: xanh sương, nhạt dần xuống mist-soft */
   --color-mist-soft: #e9f1fc;
   --color-mist-well: #e3ebf6;       /* khung ảnh trong thẻ dự án */
-  --color-graphite: #1b1f28;        /* chân trang, nút, biểu tượng kỹ năng */
+  --color-graphite: #1b1f28;        /* than đặc, dùng khi không cần kính lỏng */
   --color-hero-end: #0b0d12;        /* màu mép dưới hero, dùng cho đường cong */
 
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
@@ -41,6 +41,71 @@
   box-shadow:
     0 1px 2px rgb(10 10 10 / 0.05),
     0 28px 56px -26px rgb(10 10 10 / 0.32);
+}
+
+/*
+ * Kính lỏng: khối kính dày, viền bắt sáng ở cạnh trên và dưới, ánh sáng trắng trung tính, không loang màu.
+ * `liquid` = đen (chân trang, biểu tượng, bộ lọc), `liquid-orange` = cam đậm (nút hành động, chữ trắng ≥ 4.5:1).
+ */
+@utility liquid {
+  --lq-top: #2b303a;
+  --lq-mid: #12151b;
+  --lq-low: #1d222b;
+  --lq-shine: 0.34;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  /* lớp trên: vệt bắt sáng ở mép trên, dừng trước dòng chữ */
+  background:
+    radial-gradient(46% 34% at 50% 0, rgb(255 255 255 / var(--lq-shine)), transparent),
+    linear-gradient(180deg, var(--lq-top), var(--lq-mid) 52%, var(--lq-low));
+  box-shadow:
+    inset 1px 1.5px 1px rgb(255 255 255 / 0.5),
+    inset -1px -1.5px 1px rgb(255 255 255 / 0.3),
+    inset 0 -10px 16px -10px rgb(255 255 255 / 0.22),
+    0 10px 22px -12px rgb(10 14 24 / 0.55);
+}
+
+@utility liquid-orange {
+  --lq-top: #ee4c00;
+  --lq-mid: #cc3600;
+  --lq-low: #dc4000;
+  --lq-shine: 0.5;
+  box-shadow:
+    inset 1px 1.5px 1px rgb(255 225 200 / 0.75),
+    inset -1px -1.5px 1px rgb(255 205 165 / 0.6),
+    inset 0 -9px 14px -9px rgb(255 190 140 / 0.75),
+    inset 0 7px 10px -8px rgb(255 225 200 / 0.7),
+    0 12px 22px -12px rgb(201 52 0 / 0.65);
+}
+
+/* Tấm kính lớn (chân trang): đen sâu hơn, ánh sáng trải rộng ở mép trên và viền dày hơn */
+@utility liquid-panel {
+  background:
+    radial-gradient(62% 84px at 50% 0, rgb(214 226 250 / 0.3), transparent),
+    radial-gradient(70% 70px at 50% 100%, rgb(214 226 250 / 0.14), transparent),
+    linear-gradient(180deg, #14171d, #08090c 34%, #0b0d11);
+  box-shadow:
+    inset 1px 2px 1.5px rgb(255 255 255 / 0.55),
+    inset -1px -2px 1.5px rgb(255 255 255 / 0.32),
+    inset 0 0 26px rgb(214 226 250 / 0.2),
+    0 24px 48px -30px rgb(10 14 24 / 0.7);
+}
+
+/* Nút kính lỏng: sáng lên khi rê chuột, lún nhẹ khi bấm */
+@utility liquid-press {
+  transition:
+    filter 0.25s ease,
+    transform 0.25s ease;
+  &:hover {
+    filter: brightness(1.07);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      transform: scale(0.97);
+    }
+  }
 }
 
 /* Viền sáng cam dưới đường cong của hero */

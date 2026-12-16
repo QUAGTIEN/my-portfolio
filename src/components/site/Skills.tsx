@@ -35,7 +35,7 @@ export function Skills({ groups }: { groups: SkillGroupWithSkills[] }) {
                 className="min-w-0 border-line lg:grid lg:grid-rows-subgrid lg:border-l lg:px-6 lg:[grid-row:span_calc(var(--rows)+1)] lg:first:border-l-0 lg:first:pl-2 lg:last:pr-0"
               >
                 <div className="pb-5 lg:pb-7">
-                  <span className="grid size-[46px] place-items-center rounded-xl bg-graphite text-white">
+                  <span className="grid size-[46px] place-items-center liquid rounded-[14px]">
                     <Icon className="size-[22px]" strokeWidth={1.7} aria-hidden />
                   </span>
                   <h3 className="mt-5 font-display text-2xl leading-tight font-medium tracking-[-0.03em]">{group.name}</h3>

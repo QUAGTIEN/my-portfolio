@@ -45,8 +45,8 @@ export function ProjectGrid({
                 onClick={() => setFilter(f.id)}
                 aria-pressed={active}
                 className={cn(
-                  "cursor-pointer rounded-[10px] px-4 py-2.5 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight md:px-5",
-                  active ? "bg-graphite text-white" : "text-muted hover:bg-surface/60 hover:text-ink",
+                  "cursor-pointer rounded-full px-4 py-2.5 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight md:px-5",
+                  active ? "liquid" : "text-muted hover:bg-surface/60 hover:text-ink",
                 )}
               >
                 {f.label}

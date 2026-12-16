@@ -30,7 +30,7 @@ export async function Footer() {
             <>
               <a
                 href={email.url}
-                className="mt-8 inline-flex rounded-xl bg-graphite px-7 py-4 text-[17px] font-medium text-white transition-colors hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
+                className="liquid liquid-orange liquid-press mt-8 inline-flex rounded-full px-8 py-4 text-[17px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
               >
                 Gửi email cho tôi
               </a>
@@ -40,7 +40,7 @@ export async function Footer() {
         </div>
       </section>
 
-      <footer data-surface="dark" className="bg-graphite text-white">
+      <footer data-surface="dark" className="liquid liquid-panel mx-2 mb-2 rounded-[32px] md:mx-5 md:mb-5 md:rounded-[64px]">
         <div className="mx-auto max-w-[1240px] px-5 pt-16 pb-9 md:px-12 md:pt-18">
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.6fr_1fr_1.3fr_1fr] lg:gap-10">
             <div className="col-span-2 lg:col-span-1">

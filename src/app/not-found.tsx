@@ -10,7 +10,7 @@ export default function NotFound() {
       <p className="mt-5 text-lg text-muted">Đường dẫn này không tồn tại hoặc đã được đổi.</p>
       <Link
         href="/"
-        className="mt-8 self-start rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-white"
+        className="mt-8 self-start liquid liquid-orange liquid-press rounded-full px-6 py-3.5 text-sm font-semibold"
       >
         Về trang chủ
       </Link>

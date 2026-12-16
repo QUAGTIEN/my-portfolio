@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils";
 type Variant = "dark" | "light" | "muted" | "highlight";
 
 const VARIANTS: Record<Variant, string> = {
-  dark: "bg-ink text-white hover:bg-ink/85",
-  light: "bg-surface text-ink hover:bg-surface/70",
-  muted: "bg-tint text-ink hover:bg-line",
-  highlight: "bg-highlight text-on-highlight hover:bg-highlight/90",
+  dark: "liquid liquid-press",
+  light: "bg-surface text-ink ring-1 ring-line transition-colors hover:bg-tint",
+  muted: "bg-tint text-ink transition-colors hover:bg-line",
+  highlight: "liquid liquid-orange liquid-press",
 };
 
 type ButtonLinkProps = ComponentProps<typeof Link> & { variant?: Variant };
@@ -16,8 +16,8 @@ type ButtonLinkProps = ComponentProps<typeof Link> & { variant?: Variant };
 /** Link có dạng nút. Link ngoài (http, mailto) tự mở bằng thẻ <a>. */
 export function ButtonLink({ variant = "dark", className, href, ...props }: ButtonLinkProps) {
   const classes = cn(
-    "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-[15px] font-semibold transition",
-    "motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight",
+    "inline-flex items-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight",
     VARIANTS[variant],
     className,
   );
