@@ -18,7 +18,7 @@ const FILTERS: { id: "all" | ProjectDomain; label: string }[] = [
   { id: "web", label: "Web" },
 ];
 
-/** Lưới dự án 3 cột, các thẻ bằng nhau, có bộ lọc Tất cả · Edge AI · IoT · Web. `heading` nằm cùng hàng với bộ lọc. */
+/** Lưới dự án 3 cột, các thẻ bằng nhau, có bộ lọc Tất cả · Edge AI · IoT · Web. `heading` nằm giữa, phía trên bộ lọc. */
 export function ProjectGrid({
   items,
   heading,
@@ -33,9 +33,9 @@ export function ProjectGrid({
 
   return (
     <>
-      <div className="mb-8 flex flex-col gap-5 md:mb-11 md:flex-row md:items-end md:justify-between">
+      <div className="mb-9 flex flex-col items-center gap-7 md:mb-11 md:gap-8">
         {heading}
-        <div className="flex flex-wrap gap-x-7 gap-y-2" role="group" aria-label="Lọc dự án theo lĩnh vực">
+        <div className="flex flex-wrap justify-center gap-1 md:gap-2" role="group" aria-label="Lọc dự án theo lĩnh vực">
           {FILTERS.map((f) => {
             const active = filter === f.id;
             return (
@@ -45,8 +45,8 @@ export function ProjectGrid({
                 onClick={() => setFilter(f.id)}
                 aria-pressed={active}
                 className={cn(
-                  "cursor-pointer border-b-[3px] py-1.5 text-base font-semibold transition-colors md:text-[17px]",
-                  active ? "border-highlight text-ink" : "border-transparent text-muted hover:text-ink",
+                  "cursor-pointer rounded-[10px] px-4 py-2.5 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight md:px-5",
+                  active ? "bg-graphite text-white" : "text-muted hover:bg-surface/60 hover:text-ink",
                 )}
               >
                 {f.label}
@@ -69,7 +69,7 @@ export function ProjectGrid({
       )}
 
       {showAllLink ? (
-        <p className="mt-12">
+        <p className="mt-12 text-center">
           <Link href="/projects" className="font-semibold underline underline-offset-4 hover:text-accent">
             Xem tất cả dự án
           </Link>

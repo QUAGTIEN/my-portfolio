@@ -1,24 +1,29 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — bảng màu "Safety Orange" (đã chốt).
+ * Design tokens — cam + xanh sương + than (chốt 16/12/2026).
  * Đổi bảng màu: chỉ sửa các giá trị dưới đây. Xem docs/PLAN.md mục 3.
  */
 @theme {
-  --color-bg: #ffffff;                  /* trắng tinh */
+  --color-bg: #f7f8fb;                  /* trắng ngà lạnh */
   --color-surface: #ffffff;
-  --color-ink: #0a0a0a;
-  --color-muted: #4a4a4e;
-  --color-line: #dcdce0;
+  --color-ink: #171a21;
+  --color-muted: #4f5561;
+  --color-line: #e3e6ec;
   --color-accent: #c93400;          /* chữ nhỏ: đạt > 4.5:1 trên nền trắng */
   --color-accent-display: #f04e00;  /* chữ lớn (tiêu đề, số liệu): cam đậm */
   --color-highlight: #ff5f00;       /* nền, pill, khối highlight, chi tiết trang trí */
   --color-on-highlight: #ffffff;
-  --color-tint: #f1f1f3;
+  --color-tint: #eef0f5;
   --color-screen: #0f0f0f;
   --color-online: #16a34a;          /* chấm "sẵn sàng nhận việc" */
-  --color-steel: #f4f4f5;           /* khung menu sáng */
-  --color-steel-line: #e2e2e5;
+  --color-steel: #eff1f5;           /* khung menu sáng */
+  --color-steel-line: #e0e3ea;
+  --color-mist: #d5e4f8;            /* nền phần Dự án: xanh sương, nhạt dần xuống mist-soft */
+  --color-mist-soft: #e9f1fc;
+  --color-mist-well: #e3ebf6;       /* khung ảnh trong thẻ dự án */
+  --color-graphite: #1b1f28;        /* chân trang, nút, biểu tượng kỹ năng */
+  --color-hero-end: #0b0d12;        /* màu mép dưới hero, dùng cho đường cong */
 
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
@@ -36,6 +41,13 @@
   box-shadow:
     0 1px 2px rgb(10 10 10 / 0.05),
     0 28px 56px -26px rgb(10 10 10 / 0.32);
+}
+
+/* Viền sáng cam dưới đường cong của hero */
+@utility shadow-horizon {
+  box-shadow:
+    0 3px 10px color-mix(in srgb, var(--color-highlight) 70%, transparent),
+    0 16px 60px color-mix(in srgb, var(--color-highlight) 42%, transparent);
 }
 
 /* Chữ trồi lên từ dưới mặt nạ (dùng cho tên và chức danh ở hero). Chạy bằng CSS, không cần JS. */

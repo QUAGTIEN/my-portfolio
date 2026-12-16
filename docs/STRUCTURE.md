@@ -40,8 +40,8 @@ porfolio/
     │               └── [id]/page.tsx      # "/admin/projects/:id"
     ├── components/
     │   ├── site/              # Header (HeaderShell, NavPills, SocialIcon), Hero (ProfileCard), FeaturedProject,
-    │   │                      # Skills, ProjectCard, ProjectGrid (lọc), ProjectCover (ảnh lồng nhau), ProjectMedia, DeviceScreen, ProjectFlow,
-    │   │                      # PersonJsonLd, Footer (FooterClock, kiêm #contact), CursorGlow
+    │   │                      # Skills, ProjectCard, HeroCurve (đường cong dưới hero), MistPanel (nền xanh sương), ProjectGrid (lọc), ProjectCover (ảnh lồng nhau), ProjectMedia, DeviceScreen, ProjectFlow,
+    │   │                      # PersonJsonLd, Footer (kiêm #contact), CursorGlow
     │   ├── admin/             # Component admin (Sidebar, forms…)
     │   └── ui/                # Button, StatusPill/LiveDot, Emphasis, Markdown, Reveal, Tilt
     │       └── Placeholder.tsx  # Khung tạm cho trang admin chưa làm, xoá dần theo tiến độ

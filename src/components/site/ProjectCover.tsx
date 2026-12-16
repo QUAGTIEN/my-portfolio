@@ -48,14 +48,14 @@ const COVERS: Record<string, Shot[]> = {
 /** Ảnh bìa của thẻ dự án: khung cùng kích thước, ảnh xếp chồng lên nhau. Dự án mới dùng `cover_url`. */
 export function ProjectCover({ project }: { project: Project }) {
   const shots = COVERS[project.slug];
-  if (!shots) return <ProjectMedia project={project} className="aspect-[4/3] rounded-[18px]" />;
+  if (!shots) return <ProjectMedia project={project} className="aspect-[4/3] rounded-[16px]" />;
   return (
-    <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-steel-line">
+    <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] bg-mist-well">
       {shots.map((shot) => (
         <div
           key={shot.name}
           className={cn(
-            "absolute overflow-hidden rounded-[10px] bg-surface shadow-[0_14px_30px_-12px_rgb(10_10_10/0.5)] ring-[3px] ring-surface",
+            "absolute overflow-hidden rounded-[10px] bg-surface shadow-[0_14px_30px_-12px_rgb(10_10_10/0.5)]",
             shot.className,
           )}
         >

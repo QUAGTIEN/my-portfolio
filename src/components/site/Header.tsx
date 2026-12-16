@@ -81,10 +81,8 @@ export async function Header() {
           </div>
         }
       />
-      <div className="hidden items-center gap-3 md:flex">
-        <div className="hidden lg:block">
-          <SocialButtons links={links} />
-        </div>
+      <div className="hidden items-center gap-3 lg:flex">
+        <SocialButtons links={links} />
         {cta}
       </div>
     </HeaderShell>

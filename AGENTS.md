@@ -41,13 +41,14 @@ Supabase (Postgres, Auth, Storage) via `@supabase/ssr` · react-hook-form + zod 
 
 - UI text is **Vietnamese**. Code, identifiers and commit messages are English.
 - Use the design tokens from `src/app/globals.css` (`bg-bg`, `bg-surface`, `text-ink`, `text-muted`,
-  `border-line`, `text-accent`, `text-accent-display`, `bg-highlight`, `text-on-highlight`, `bg-tint`).
+  `border-line`, `text-accent`, `text-accent-display`, `bg-highlight`, `text-on-highlight`, `bg-tint`, `bg-mist`, `bg-graphite`).
   Never hard-code hex colours in components (exception: `src/lib/og.tsx`, because ImageResponse cannot read CSS variables).
 - Contrast: `text-accent` (#c93400) for small orange text, `text-accent-display` (#f04e00) only for large text
   (≥ 24px, or ≥ 18.66px bold 700; semibold 600 does not count). `#ff5f00` (`highlight`) is for backgrounds and decoration, not small text.
-- Visual style: light, editorial, flat. Large tight headings (Be Vietnam Pro 600), rounded cards
-  (`rounded-3xl`), pill nav, black buttons, a highlight colour for status pills. **No neon, no glow,
-  no decorative gradients.** Reference: `mockups/v2/index.html`.
+- Visual style (approved 2026-12-16, inspired by typeform.com): dark hero, then light sections. Centred headings
+  (Be Vietnam Pro 500, 42/60px), large rounded panels (`rounded-[32px] md:rounded-[64px]`), white cards, `graphite`
+  buttons and footer, `mist` pastel panel behind projects, orange as the only accent. The only glow allowed is the thin
+  orange line of `HeroCurve` (`shadow-horizon`); no other neon, glow or decorative gradients, no small ornaments around text.
 - Motion: purposeful and subtle (import from `motion/react`). Avoid gimmicks that look AI-generated (floating binary, glows, spinning orbits). Every animation must respect prefers-reduced-motion; keep server HTML readable without JS.
 - Font: Be Vietnam Pro (supports Vietnamese diacritics). Do not switch to a font without the `vietnamese` subset.
 - Data access goes through `src/lib/data/*`. Mutations go through Server Actions in `src/lib/actions/*`.

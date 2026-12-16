@@ -48,7 +48,7 @@ async function ProjectDetail({ params }: Pick<PageProps<"/projects/[slug]">, "pa
   const next = all.length > 1 ? all[(index + 1) % all.length] : null;
 
   return (
-    <article className="pt-10 pb-16 md:pt-16">
+    <article className="pt-10 md:pt-16">
       <p className="mb-8 text-[13px] text-muted">
         <Link href="/" className="font-medium text-ink underline underline-offset-4">
           Trang chủ
@@ -67,7 +67,7 @@ async function ProjectDetail({ params }: Pick<PageProps<"/projects/[slug]">, "pa
             <StatusPill>{PROJECT_STATUS_LABEL[project.status]}</StatusPill>
             <span className="text-sm font-medium text-muted uppercase">{project.category}</span>
           </div>
-          <h1 className="font-display text-[clamp(44px,6.5vw,84px)] leading-[1.02] font-semibold tracking-[-0.035em]">
+          <h1 className="font-display text-[clamp(44px,6.5vw,84px)] leading-[1.04] font-medium tracking-[-0.04em]">
             {project.title}
           </h1>
         </div>
@@ -104,7 +104,7 @@ async function ProjectDetail({ params }: Pick<PageProps<"/projects/[slug]">, "pa
           {project.metrics.map((m) => (
             <div key={m.label} className="flex flex-col bg-surface p-6">
               <dt className="order-2 mt-1 text-sm text-muted">{m.label}</dt>
-              <dd className="font-display text-4xl font-semibold tracking-[-0.03em] text-accent-display">{m.value}</dd>
+              <dd className="font-display text-4xl font-medium tracking-[-0.03em] text-accent-display">{m.value}</dd>
             </div>
           ))}
         </dl>

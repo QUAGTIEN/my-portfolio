@@ -63,10 +63,7 @@ export function ProjectFlow({ steps }: { steps: string[] }) {
 
   return (
     <div ref={ref} className="shadow-soft rounded-[26px] border border-line bg-surface p-6 md:p-9">
-      <p className="mb-7 flex items-center gap-2.5 font-mono text-[12px] font-medium tracking-[0.16em] text-accent uppercase">
-        <span className="size-2 bg-highlight" aria-hidden />
-        Luồng hệ thống
-      </p>
+      <h2 className="mb-7 font-display text-lg font-semibold">Luồng hệ thống</h2>
       <div className="relative">
         {/* Đường nối: ngang trên desktop, dọc trên mobile */}
         <span aria-hidden style={inset} className="absolute top-5 hidden h-[2px] bg-line md:block" />

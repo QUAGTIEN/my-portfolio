@@ -1,4 +1,6 @@
 import { Hero } from "@/components/site/Hero";
+import { HeroCurve } from "@/components/site/HeroCurve";
+import { MistPanel } from "@/components/site/MistPanel";
 import { PersonJsonLd } from "@/components/site/PersonJsonLd";
 import { getProjectDomains, ProjectCard } from "@/components/site/ProjectCard";
 import { ProjectGrid } from "@/components/site/ProjectGrid";
@@ -24,20 +26,23 @@ export default async function HomePage() {
     <>
       <PersonJsonLd profile={profile} links={links} />
       <Hero profile={profile} />
+      <HeroCurve />
       <Skills groups={groups} />
 
-      <section id="projects" className="scroll-mt-28 py-16 md:py-22">
-        <ProjectGrid
-          heading={
-            <h2 className="font-display text-5xl leading-none font-bold tracking-[-0.045em] md:text-7xl">Dự án</h2>
-          }
-          items={shown.map((p) => ({
-            id: p.id,
-            domains: getProjectDomains(p),
-            card: <ProjectCard project={p} />,
-          }))}
-          showAllLink={projects.length > shown.length}
-        />
+      <section id="projects" className="scroll-mt-[68px]">
+        <MistPanel>
+          <ProjectGrid
+            heading={
+              <h2 className="font-display text-[42px] leading-[1.08] font-medium tracking-[-0.04em] md:text-[60px]">Dự án</h2>
+            }
+            items={shown.map((p) => ({
+              id: p.id,
+              domains: getProjectDomains(p),
+              card: <ProjectCard project={p} />,
+            }))}
+            showAllLink={projects.length > shown.length}
+          />
+        </MistPanel>
       </section>
     </>
   );

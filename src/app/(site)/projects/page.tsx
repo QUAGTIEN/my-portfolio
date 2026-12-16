@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MistPanel } from "@/components/site/MistPanel";
 import { getProjectDomains, ProjectCard } from "@/components/site/ProjectCard";
 import { ProjectGrid } from "@/components/site/ProjectGrid";
 import { getProjects } from "@/lib/data/projects";
@@ -18,30 +19,29 @@ export const metadata: Metadata = {
 export default async function ProjectsPage() {
   const projects = await getProjects();
   return (
-    <section className="pt-10 pb-16 md:pt-16">
-      <p className="mb-8 text-[13px] text-muted">
+    <section className="pt-10 md:pt-14">
+      <p className="text-center text-sm text-muted">
         <Link href="/" className="font-medium text-ink underline underline-offset-4">
           Trang chủ
         </Link>
         <span className="mx-2">/</span>Dự án
       </p>
-      <p className="mb-3 text-sm font-semibold text-accent">{projects.length} dự án</p>
-      <div className="mb-12 grid items-end gap-8 border-b border-line pb-10 lg:grid-cols-[1.2fr_0.8fr]">
-        <h1 className="font-display text-[clamp(44px,6.5vw,84px)] leading-[1.02] font-semibold tracking-[-0.035em]">
-          Dự án tôi đã thiết kế, build và <span className="text-accent-display">triển khai</span>
-        </h1>
-        <p className="text-lg leading-relaxed text-muted">
-          AI chạy trên vi điều khiển, computer vision và các web app thực tế. Bấm vào từng dự án để xem
-          cách hoạt động, công nghệ và kết quả đo được.
-        </p>
-      </div>
-      <ProjectGrid
-        items={projects.map((p) => ({
-          id: p.id,
-          domains: getProjectDomains(p),
-          card: <ProjectCard project={p} />,
-        }))}
-      />
+      <h1 className="mx-auto mt-8 max-w-[900px] text-center font-display text-[clamp(38px,5.4vw,68px)] leading-[1.08] font-medium tracking-[-0.04em] text-balance">
+        Dự án tôi đã thiết kế, build và triển khai
+      </h1>
+      <p className="mx-auto mt-5 mb-12 max-w-[620px] text-center text-[17px] leading-relaxed text-balance text-muted md:mb-16 md:text-[19px]">
+        AI chạy trên vi điều khiển, computer vision và các web app thực tế. Bấm vào từng dự án để xem cách hoạt động,
+        công nghệ và kết quả đo được.
+      </p>
+      <MistPanel className="md:pt-16">
+        <ProjectGrid
+          items={projects.map((p) => ({
+            id: p.id,
+            domains: getProjectDomains(p),
+            card: <ProjectCard project={p} />,
+          }))}
+        />
+      </MistPanel>
     </section>
   );
 }

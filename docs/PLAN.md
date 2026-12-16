@@ -28,23 +28,23 @@ Website portfolio cá nhân cho định hướng **AIoT Engineer**:
 | Nội dung dự án | Markdown → `react-markdown` | |
 | Deploy | **Vercel** | Biến môi trường ở mục 7 |
 
-## 3. Bảng màu: **Safety Orange** (đã chốt 27/11/2026)
+## 3. Bảng màu: **Cam, xanh sương, than** (chốt 16/12/2026)
 
-Ảnh tham chiếu: `mockups/v2/screenshots/4-safety-orange.png`. Token nằm trong `src/app/globals.css`.
+Token nằm trong `src/app/globals.css`. Bố cục tham khảo typeform.com; hero giữ nền tối.
 
 | Token | Giá trị | Dùng cho |
 |---|---|---|
-| `--color-bg` | `#ededeb` | Nền trang |
-| `--color-surface` | `#ffffff` | Thẻ, menu |
-| `--color-ink` | `#0a0a0a` | Chữ chính, nút đen, khối liên hệ |
-| `--color-muted` | `#5c5c5c` | Chữ phụ |
-| `--color-line` | `#dadad6` | Đường kẻ |
-| `--color-accent` | `#b83f00` | Chữ nhỏ màu cam (nhãn section, trạng thái): tương phản 4.78:1 |
-| `--color-accent-display` | `#e65400` | Chữ lớn màu cam (tiêu đề, số liệu): tương phản 3.18:1 |
-| `--color-highlight` | `#ff5f00` | Nền pill, khối highlight, menu đang chọn, trang trí |
-| `--color-on-highlight` | `#ffffff` | Chữ trên nền highlight |
-| `--color-tint` | `#e2e2df` | Nền khung ảnh dự án |
-| `--color-screen` | `#0f0f0f` | Màn hình dashboard minh hoạ |
+| `--color-bg` | `#f7f8fb` | Nền trang |
+| `--color-surface` | `#ffffff` | Thẻ, tấm trắng |
+| `--color-ink` | `#171a21` | Chữ chính |
+| `--color-muted` | `#4f5561` | Chữ phụ |
+| `--color-line` | `#e3e6ec` | Đường kẻ |
+| `--color-mist` | `#d5e4f8` | Nền phần Dự án, nhạt dần xuống `mist-soft` |
+| `--color-mist-well` | `#e3ebf6` | Khung ảnh trong thẻ dự án |
+| `--color-graphite` | `#1b1f28` | Nút, biểu tượng kỹ năng, chân trang |
+| `--color-accent` | `#c93400` | Chữ nhỏ màu cam |
+| `--color-accent-display` | `#f04e00` | Chữ lớn màu cam |
+| `--color-highlight` | `#ff5f00` | Nền nút cam, trang trí |
 
 ## 4. Sơ đồ trang
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegment } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
@@ -31,11 +31,11 @@ function Led({ on, hot }: { on: boolean; hot?: boolean }) {
  * `extra` là phần hiển thị thêm trong menu mobile (icon mạng xã hội, nút liên hệ).
  */
 export function NavPills({ extra }: { extra?: React.ReactNode }) {
-  const pathname = usePathname();
+  const segment = useSelectedLayoutSegment();
   const [active, setActive] = useState("");
   const [hovered, setHovered] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
-  const onHome = pathname === "/";
+  const onHome = segment === null;
 
   useEffect(() => {
     if (!onHome) return;
@@ -58,14 +58,14 @@ export function NavPills({ extra }: { extra?: React.ReactNode }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [onHome]);
 
-  const current = onHome ? active : pathname.startsWith("/projects") ? "projects" : "";
+  const current = onHome ? active : segment === "projects" ? "projects" : "";
 
   return (
     <>
       <nav
         aria-label="Điều hướng chính"
         onMouseLeave={() => setHovered(null)}
-        className="isolate mx-auto hidden items-center gap-0.5 rounded-[14px] border border-steel-line bg-steel p-[5px] shadow-[inset_0_1px_3px_rgb(10_10_10/0.12),inset_0_-1px_0_rgb(255_255_255/0.7)] transition-colors duration-300 group-data-[tone=dark]/hdr:border-white/15 group-data-[tone=dark]/hdr:bg-white/10 group-data-[tone=dark]/hdr:shadow-none md:flex"
+        className="isolate mx-auto hidden items-center gap-0.5 rounded-[14px] border border-steel-line bg-steel p-[5px] shadow-[inset_0_1px_3px_rgb(10_10_10/0.12),inset_0_-1px_0_rgb(255_255_255/0.7)] transition-colors duration-300 group-data-[tone=dark]/hdr:border-white/15 group-data-[tone=dark]/hdr:bg-white/10 group-data-[tone=dark]/hdr:shadow-none lg:flex"
       >
         {NAV_ITEMS.map((item) => {
           const isActive = current === item.id;
@@ -106,7 +106,7 @@ export function NavPills({ extra }: { extra?: React.ReactNode }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? "Đóng menu" : "Mở menu"}
-        className="ml-auto grid size-10 place-items-center rounded-xl border border-steel-line bg-steel text-ink transition-colors group-data-[tone=dark]/hdr:border-white/15 group-data-[tone=dark]/hdr:bg-white/10 group-data-[tone=dark]/hdr:text-white md:hidden"
+        className="ml-auto grid size-10 place-items-center rounded-xl border border-steel-line bg-steel text-ink transition-colors group-data-[tone=dark]/hdr:border-white/15 group-data-[tone=dark]/hdr:bg-white/10 group-data-[tone=dark]/hdr:text-white lg:hidden"
       >
         {open ? <X className="size-5" /> : <Menu className="size-5" />}
       </button>
@@ -118,7 +118,7 @@ export function NavPills({ extra }: { extra?: React.ReactNode }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="absolute inset-x-3 top-full mt-2 rounded-2xl border border-steel-line bg-steel p-2 shadow-[0_20px_40px_-16px_rgb(10_10_10/0.3)] md:hidden"
+            className="absolute inset-x-3 top-full mt-2 rounded-2xl border border-steel-line bg-steel p-2 shadow-[0_20px_40px_-16px_rgb(10_10_10/0.3)] lg:hidden"
           >
             <nav aria-label="Điều hướng chính" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (

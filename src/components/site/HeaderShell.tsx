@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegment } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -8,11 +8,11 @@ import { cn } from "@/lib/utils";
 /**
  * Khung header:
  * - Trên trang chủ khi đang ở vùng Hero tối: trong suốt, chữ trắng (data-tone="dark").
- * - Khi cuộn xuống qua Hero hoặc ở các trang con nền sáng: nền kem đặc (không để hero tối lộ xám qua lớp mờ), chữ đen.
+ * - Khi cuộn xuống qua Hero hoặc ở các trang con nền sáng: nền sáng đặc (không để hero tối lộ xám qua lớp mờ), chữ đen.
  */
 export function HeaderShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
+  // Dựa vào cây route thay vì URL: khi Vercel làm mới trang tĩnh, usePathname() của trang chủ không còn là "/".
+  const isHome = useSelectedLayoutSegment() === null;
   const [scrolled, setScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const { scrollYProgress } = useScroll();

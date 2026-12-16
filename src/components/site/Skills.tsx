@@ -1,51 +1,59 @@
-import type { Skill, SkillGroupWithSkills } from "@/lib/types";
+import { BrainCircuit, Cloud, Cpu, ScanEye, Wrench, type LucideIcon } from "lucide-react";
+import type { SkillGroupWithSkills } from "@/lib/types";
 import { Reveal } from "@/components/ui/Reveal";
 
-/** Danh sách kỹ năng dạng bảng: mỗi nhóm một hàng, tên nhóm bên trái, kỹ năng chia 2 cột bên phải. */
+/** Biểu tượng theo tên nhóm; nhóm mới chưa có biểu tượng dùng `Wrench`. */
+const GROUP_ICON: Record<string, LucideIcon> = {
+  Embedded: Cpu,
+  "Edge AI": BrainCircuit,
+  "Computer Vision": ScanEye,
+  "Web & Cloud": Cloud,
+};
+
+/** Kỹ năng: một tấm trắng, mỗi nhóm một cột. Trên desktop các hàng kỹ năng thẳng nhau giữa các cột (subgrid). */
 export function Skills({ groups }: { groups: SkillGroupWithSkills[] }) {
+  const rows = Math.max(1, ...groups.map((g) => g.skills.length));
   return (
-    <section id="skills" className="scroll-mt-28 py-16 md:py-22">
-      <Reveal className="mb-8 flex flex-col gap-4 md:mb-11 md:flex-row md:items-end md:justify-between">
-        <h2 className="font-display text-5xl leading-none font-bold tracking-[-0.045em] md:text-7xl">Kỹ năng</h2>
-        <p className="max-w-[380px] text-lg leading-normal text-balance text-muted">
+    <section id="skills" className="scroll-mt-24 pt-2 pb-18 md:pt-5 md:pb-30">
+      <Reveal className="text-center">
+        <h2 className="font-display text-[42px] leading-[1.08] font-medium tracking-[-0.04em] md:text-[60px]">Kỹ năng</h2>
+        <p className="mx-auto mt-4 max-w-[560px] text-[17px] leading-relaxed text-balance text-muted md:text-[19px]">
           Bốn mảng mình dùng để đưa một ý tưởng thành thiết bị chạy thật.
         </p>
       </Reveal>
 
-      <div className="border-t-2 border-ink">
-        {groups.map((group) => (
-          <SkillRow key={group.id} group={group} />
-        ))}
-      </div>
+      <Reveal className="mt-9 md:mt-14">
+        <div
+          className="grid gap-y-10 rounded-[32px] bg-surface px-6 py-8 sm:grid-cols-2 sm:gap-x-8 md:rounded-[64px] md:px-12 md:py-14 lg:grid-cols-4 lg:gap-0"
+          style={{ "--rows": rows } as React.CSSProperties}
+        >
+          {groups.map((group) => {
+            const Icon = GROUP_ICON[group.name] ?? Wrench;
+            return (
+              <div
+                key={group.id}
+                className="min-w-0 border-line lg:grid lg:grid-rows-subgrid lg:border-l lg:px-6 lg:[grid-row:span_calc(var(--rows)+1)] lg:first:border-l-0 lg:first:pl-2 lg:last:pr-0"
+              >
+                <div className="pb-5 lg:pb-7">
+                  <span className="grid size-[46px] place-items-center rounded-xl bg-graphite text-white">
+                    <Icon className="size-[22px]" strokeWidth={1.7} aria-hidden />
+                  </span>
+                  <h3 className="mt-5 font-display text-2xl leading-tight font-medium tracking-[-0.03em]">{group.name}</h3>
+                  <p className="mt-2 text-base leading-normal text-pretty text-muted">{group.description}</p>
+                </div>
+                <ul className="grid gap-5 lg:grid-rows-subgrid lg:gap-0 lg:[grid-row:span_var(--rows)]">
+                  {group.skills.map((skill) => (
+                    <li key={skill.id} className="lg:pb-5">
+                      <p className="text-[16.5px] leading-snug font-semibold tracking-[-0.01em]">{skill.name}</p>
+                      <p className="mt-0.5 text-[15px] leading-snug text-balance text-muted">{skill.detail}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </Reveal>
     </section>
-  );
-}
-
-function SkillRow({ group }: { group: SkillGroupWithSkills }) {
-  const half = Math.ceil(group.skills.length / 2);
-  return (
-    <Reveal className="grid gap-x-12 gap-y-5 border-b border-line py-8 last:border-b-0 md:grid-cols-2 md:py-10 lg:grid-cols-[1.1fr_1fr_1fr]">
-      <div className="md:col-span-2 lg:col-span-1">
-        <h3 className="font-display text-[29px] leading-tight font-bold tracking-[-0.03em] md:text-[34px]">
-          {group.name}
-        </h3>
-        <p className="mt-2 max-w-[320px] text-[17px] leading-normal text-balance text-muted">{group.description}</p>
-      </div>
-      <SkillList skills={group.skills.slice(0, half)} />
-      <SkillList skills={group.skills.slice(half)} />
-    </Reveal>
-  );
-}
-
-function SkillList({ skills }: { skills: Skill[] }) {
-  return (
-    <ul className="grid content-start gap-5 md:gap-6">
-      {skills.map((skill) => (
-        <li key={skill.id}>
-          <p className="text-[19px] leading-snug font-bold tracking-[-0.01em]">{skill.name}</p>
-          <p className="mt-0.5 text-base leading-snug text-muted">{skill.detail}</p>
-        </li>
-      ))}
-    </ul>
   );
 }
